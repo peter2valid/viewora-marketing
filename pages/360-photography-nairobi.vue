@@ -1,6 +1,7 @@
 <template>
   <div>
     <SeoHero
+      quote=""
       title="360° Photography Nairobi | Virtual Tour Photographer Near You"
       subtitle="An affordable professional 360° photography service in Nairobi. We dispatch a photographer to your property anywhere in Nairobi — Westlands, Karen, Kilimani, CBD, Kasarani, Ngong Road and beyond. From KES 5,000."
       badge="Nairobi 360° Photographer"

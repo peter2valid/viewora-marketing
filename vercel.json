@@ -32,6 +32,16 @@
       "permanent": true
     },
     {
+      "source": "/quote",
+      "destination": "https://app.viewora.software/quote",
+      "permanent": false
+    },
+    {
+      "source": "/q/:code",
+      "destination": "https://app.viewora.software/q/:code",
+      "permanent": false
+    },
+    {
       "source": "/embed/:slug",
       "destination": "https://app.viewora.software/embed/:slug",
       "permanent": true

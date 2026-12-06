@@ -1,6 +1,7 @@
 <template>
   <div>
     <SeoHero
+      quote="vehicles"
       title="Car Dealership Virtual Tours Kenya | Sell More Cars Online"
       subtitle="Let serious buyers walk through your showroom, inspect every vehicle in 360°, and arrive ready to buy. The virtual tour solution built for car dealerships in Kenya."
       badge="Automotive Innovation"

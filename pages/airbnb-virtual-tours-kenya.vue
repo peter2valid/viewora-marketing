@@ -1,6 +1,7 @@
 <template>
   <div>
-    <SeoHero 
+    <SeoHero
+      quote="airbnb" 
       title="Airbnb Virtual Tours Kenya | Boost Your Bookings"
       subtitle="The secret weapon for Kenyan Airbnb hosts. Transform your listing with 360° virtual tours and see a dramatic increase in host trust and guest reviews."
       badge="Airbnb Domination"

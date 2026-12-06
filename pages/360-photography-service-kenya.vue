@@ -18,14 +18,13 @@
             Available in Nairobi, Mombasa, and Kisumu.
           </p>
           <div class="capture-hero__actions">
+            <GetPriceButton />
             <WhatsAppBookButton
+              variant="outline"
               message="Hi Viewora, I'd like to book a 360° photo shoot. Can you tell me availability and pricing?"
-              label="Book a Shoot — From KES 5,000"
+              label="Book via WhatsApp"
               sublabel="No account needed — reply in minutes"
             />
-            <NuxtLink to="/demo" class="btn btn-outline btn-lg">
-              See Example Tours →
-            </NuxtLink>
           </div>
           <p class="capture-hero__proof">✓ 48-hr delivery &nbsp; ✓ 25 property types covered &nbsp; ✓ Uploaded straight to your space</p>
         </div>
@@ -136,11 +135,13 @@
         <div class="capture-cta__inner">
           <span class="capture-cta__dot" />
           <h2 class="capture-cta__title">Ready to get your property shot?</h2>
-          <p class="capture-cta__sub">Message us on WhatsApp. We'll confirm your date within 24 hours and deliver your tour in 48.</p>
-          <div style="display: flex; justify-content: center;">
+          <p class="capture-cta__sub">See your price in about a minute, or message us on WhatsApp. We'll confirm your date within 24 hours and deliver your tour in 48.</p>
+          <div style="display: flex; justify-content: center; flex-wrap: wrap; gap: 1rem; align-items: center;">
+            <GetPriceButton />
             <WhatsAppBookButton
+              variant="outline"
               message="Hi Viewora, I'd like to book a 360° photo shoot. Can you tell me availability and pricing?"
-              label="Book a Shoot — From KES 5,000"
+              label="Book via WhatsApp"
               sublabel="No account needed — reply in minutes"
             />
           </div>

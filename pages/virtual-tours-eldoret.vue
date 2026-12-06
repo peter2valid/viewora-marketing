@@ -1,6 +1,7 @@
 <template>
   <div>
     <SeoHero
+      quote=""
       title="Virtual Tours Eldoret | 360° Property & Business Marketing"
       subtitle="A virtual tour platform for real estate, schools, and businesses in Eldoret, Kenya. Reach buyers and customers across North Rift and beyond with immersive 360° technology."
       badge="Eldoret Specialization"

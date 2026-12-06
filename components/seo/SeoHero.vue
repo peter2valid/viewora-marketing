@@ -9,7 +9,19 @@
         <p class="hero-subtitle">
           <slot name="subtitle">{{ subtitle }}</slot>
         </p>
-        <div class="hero-actions">
+        <!-- Pages about getting a space shot: the price form first, WhatsApp second -->
+        <template v-if="quote !== undefined">
+          <div class="hero-actions">
+            <GetPriceButton :industry="quote" />
+            <WhatsAppBookButton
+              variant="outline"
+              message="Hi Viewora, I'd like a price for a 360° shoot."
+              label="Book via WhatsApp"
+            />
+          </div>
+          <p class="hero-alt">Want to make tours yourself? <a href="https://app.viewora.software/register">Start free →</a></p>
+        </template>
+        <div v-else class="hero-actions">
           <a href="https://app.viewora.software/register" class="btn btn-primary btn-lg">Get Started Free</a>
           <NuxtLink to="/product" class="btn btn-outline btn-lg">View Features</NuxtLink>
         </div>
@@ -24,6 +36,8 @@ defineProps<{
   title?: string
   subtitle?: string
   badge?: string
+  // The quote form's industry ('' for none). Set on pages about getting a shoot.
+  quote?: string
 }>()
 </script>
 
@@ -62,6 +76,8 @@ defineProps<{
 
 .hero-actions {
   display: flex;
+  flex-wrap: wrap;
+  align-items: center;
   gap: 1rem;
   animation: fade-up 0.8s 0.2s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
@@ -111,5 +127,15 @@ defineProps<{
     opacity: 1;
     transform: translateY(0);
   }
+}
+.hero-alt {
+  margin-top: 1rem;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+.hero-alt a {
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: underline;
 }
 </style>

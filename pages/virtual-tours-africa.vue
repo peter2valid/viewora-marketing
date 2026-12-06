@@ -1,6 +1,7 @@
 <template>
   <div>
     <SeoHero
+      quote=""
       title="Virtual Tours Africa | 360° Marketing for the Entire Continent"
       subtitle="From Nigeria to South Africa, Kenya to Morocco—Viewora is the pan-African virtual tour platform built to showcase Africa's properties, businesses, and destinations to the world."
       badge="Pan-African Platform"

@@ -1,6 +1,7 @@
 <template>
   <div>
-    <SeoHero 
+    <SeoHero
+      quote="" 
       title="Virtual Tour Software in Kenya"
       subtitle="Transform your properties with immersive 360° virtual tours. Built for Kenyan real estate agents, Airbnb hosts, and property developers to close more deals faster."
       badge="Viewora Kenya"

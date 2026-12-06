@@ -1,6 +1,7 @@
 <template>
   <div>
     <SeoHero
+      quote=""
       title="Virtual Tours East Africa | Kenya, Uganda, Tanzania & Beyond"
       subtitle="A 360° virtual tour platform built for East Africa. From Nairobi to Kampala, Dar es Salaam to Kigali—immersive property and business marketing for the entire region."
       badge="East Africa Coverage"

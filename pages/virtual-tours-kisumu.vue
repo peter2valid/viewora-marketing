@@ -1,6 +1,7 @@
 <template>
   <div>
-    <SeoHero 
+    <SeoHero
+      quote="" 
       title="Virtual Tours Kisumu | Lake Victoria Property Tech"
       subtitle="Transform your real estate listings in Kisumu with immersive 360° tours. The definitive property marketing solution for Western Kenya."
       badge="Western Kenya Hub"

@@ -1,6 +1,7 @@
 <template>
   <div>
     <SeoHero
+      quote="airbnb"
       title="Airbnb Photography Kenya | 360° Virtual Tour for Your Short-Let Property"
       subtitle="Professional Airbnb photography and 360° virtual tours for short-let properties across Kenya. Boost your bookings with immersive visual content. From KES 5,000. Nairobi, Mombasa & Kisumu."
       badge="Kenya's Airbnb Photographer"

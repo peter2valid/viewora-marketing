@@ -1,6 +1,7 @@
 <template>
   <div>
     <SeoHero
+      quote=""
       title="Virtual Tours Nairobi — Create & Publish in Minutes"
       subtitle="The virtual tour platform for Nairobi real estate agents, Airbnb hosts, hotels, and businesses. Photograph your property, upload to Viewora, and share on WhatsApp before you leave the building."
       badge="Nairobi, Kenya"

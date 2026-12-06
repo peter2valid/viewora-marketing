@@ -1,6 +1,7 @@
 <template>
   <div>
-    <SeoHero 
+    <SeoHero
+      quote="" 
       title="Virtual Tours Mombasa | Coastal Property Marketing"
       subtitle="Elevate your beachside villas, resorts, and apartments in Mombasa with stunning 360° tours — built for coastal real estate marketing in Kenya."
       badge="Coastal Expertise"

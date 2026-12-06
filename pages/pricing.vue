@@ -7,6 +7,15 @@
           Free to start, with paid plans a fraction of the cost of alternatives like Matterport. No hidden setup fees or surprise charges.
         </p>
 
+        <!-- The shoot itself is priced by the quote form, from the live rate table -->
+        <div class="shoot-price">
+          <div class="shoot-price__text">
+            <strong>Want us to shoot it for you?</strong>
+            <span>Answer a few questions and see your price in about a minute. No account needed.</span>
+          </div>
+          <GetPriceButton />
+        </div>
+
         <!-- Toggle -->
         <div class="mb-12" style="display: flex; justify-content: center; align-items: center; gap: 1rem;">
           <span :class="{'font-bold': billingFreq === 'monthly', 'text-muted': billingFreq !== 'monthly'}">Monthly</span>
@@ -173,5 +182,23 @@ useHead({
     align-items: flex-start;
     text-align: left;
   }
+}
+.shoot-price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  max-width: 760px;
+  margin: 0 auto 3rem;
+  padding: 1.25rem 1.5rem;
+  border: 1px solid var(--border);
+  border-radius: 0.625rem;
+  text-align: left;
+}
+.shoot-price__text { display: grid; gap: 0.25rem; }
+.shoot-price__text span { color: var(--text-muted); font-size: 0.95rem; }
+@media (max-width: 640px) {
+  .shoot-price .btn { width: 100%; justify-content: center; }
 }
 </style>

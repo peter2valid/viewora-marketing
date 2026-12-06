@@ -1,6 +1,7 @@
 <template>
   <div>
-    <SeoHero 
+    <SeoHero
+      quote="homes" 
       title="Real Estate Virtual Tours Kenya | Sell Properties Faster"
       subtitle="The ultimate tool for property marketing in East Africa. Capture, create, and share professional 360° virtual tours for every property in your portfolio."
       badge="Real Estate Mastery"

@@ -1,6 +1,7 @@
 <template>
   <div>
     <SeoHero
+      quote="homes"
       title="Real Estate Photography Kenya | 360° Property Photographer Nairobi"
       subtitle="Professional real estate photography and 360° virtual tours for properties across Kenya. Apartments, houses, villas, estates, and commercial listings. From KES 5,000. Sell faster with immersive visuals."
       badge="Real Estate Photography"

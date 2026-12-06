@@ -1,6 +1,7 @@
 <template>
   <div>
     <SeoHero
+      quote="malls"
       title="Gym Virtual Tours Kenya | Get More Members Online"
       subtitle="Showcase your equipment, classes, and facilities with a 360° virtual gym tour. A membership marketing tool built for fitness studios in Kenya."
       badge="Fitness Marketing"

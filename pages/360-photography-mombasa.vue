@@ -1,6 +1,7 @@
 <template>
   <div>
     <SeoHero
+      quote=""
       title="360° Photography Mombasa | Virtual Tour Photographer Coastal Kenya"
       subtitle="Professional 360° virtual tour photography across Mombasa, Diani, Malindi, Watamu, and the Kenyan Coast. Hotels, Airbnbs, restaurants, and real estate — from KES 5,000. Delivered in 48 hours."
       badge="Mombasa 360° Photographer"

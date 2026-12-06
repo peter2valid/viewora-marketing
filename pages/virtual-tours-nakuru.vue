@@ -1,6 +1,7 @@
 <template>
   <div>
     <SeoHero
+      quote=""
       title="Virtual Tours Nakuru | 360° Property & Business Marketing"
       subtitle="The premium virtual tour platform for real estate agents, hotels, and businesses in Nakuru, Kenya. Showcase your property or space to buyers and visitors across East Africa."
       badge="Nakuru Specialization"

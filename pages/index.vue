@@ -13,12 +13,12 @@
             Upload panoramas, connect rooms, and build trust before they visit — free to start, with premium results at a fraction of the cost of platforms like Matterport. Perfect for real estate, hospitality, showrooms, and events.
           </p>
           <div class="hero-actions">
-            <NuxtLink to="https://app.viewora.software/register" class="btn btn-primary btn-lg btn-float">Start Free — No Card Needed</NuxtLink>
-            <NuxtLink to="/request-demo" class="btn btn-outline btn-lg">Request a Demo →</NuxtLink>
+            <GetPriceButton label="Get your shoot price →" />
+            <NuxtLink to="https://app.viewora.software/register" class="btn btn-outline btn-lg">Start Free — No Card Needed</NuxtLink>
           </div>
           <p style="margin-top: 1rem; font-size: 0.8rem; color: var(--text-muted);">✓ Free forever plan &nbsp;&nbsp; ✓ No credit card &nbsp;&nbsp; ✓ Publish in 5 minutes</p>
           <p style="margin-top: 0.75rem; font-size: 0.85rem; color: var(--text-muted);">
-            Just need photos taken, not the software? <NuxtLink to="/360-photography-service-kenya" style="color: var(--accent); font-weight: 600;">Book a photo shoot →</NuxtLink>
+            Want us to show you around? <NuxtLink to="/request-demo" style="color: var(--ink); font-weight: 600; text-decoration: underline;">Request a demo →</NuxtLink>
           </p>
         </div>
         <div style="position: relative; display: flex; align-items: center; justify-content: center; padding: 1rem 0;">
