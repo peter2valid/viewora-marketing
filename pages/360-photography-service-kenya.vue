@@ -18,7 +18,8 @@
             Available in Nairobi, Mombasa, and Kisumu.
           </p>
           <div class="capture-hero__actions">
-            <GetPriceButton />
+            <GetPriceButton placement="capture" />
+            <QuoteStickyBar />
             <WhatsAppBookButton
               variant="outline"
               message="Hi Viewora, I'd like to book a 360° photo shoot. Can you tell me availability and pricing?"
@@ -137,7 +138,7 @@
           <h2 class="capture-cta__title">Ready to get your property shot?</h2>
           <p class="capture-cta__sub">See your price in about a minute, or message us on WhatsApp. We'll confirm your date within 24 hours and deliver your tour in 48.</p>
           <div style="display: flex; justify-content: center; flex-wrap: wrap; gap: 1rem; align-items: center;">
-            <GetPriceButton />
+            <GetPriceButton placement="capture-end" />
             <WhatsAppBookButton
               variant="outline"
               message="Hi Viewora, I'd like to book a 360° photo shoot. Can you tell me availability and pricing?"

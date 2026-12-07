@@ -53,7 +53,7 @@
 
           <!-- A shoot price needs no conversation: the form gives it in about a minute -->
           <p class="contact-price">
-            Want a price for a 360° shoot? <GetPriceButton placement="contact" size="md" label="Get it in about a minute →" />
+            Want a price for a 360° shoot? <GetPriceButton placement="contact" size="md" />
           </p>
 
           <!-- WhatsApp Button -->

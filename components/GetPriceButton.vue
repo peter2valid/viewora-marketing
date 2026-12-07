@@ -16,7 +16,7 @@ const props = withDefaults(defineProps<{
   placement?: string
 }>(), {
   industry: '',
-  label: 'Get your price →',
+  label: 'Get a quote →',
   size: 'lg',
   placement: 'page',
 })

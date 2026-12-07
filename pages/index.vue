@@ -13,7 +13,7 @@
             Upload panoramas, connect rooms, and build trust before they visit — free to start, with premium results at a fraction of the cost of platforms like Matterport. Perfect for real estate, hospitality, showrooms, and events.
           </p>
           <div class="hero-actions">
-            <GetPriceButton label="Get your shoot price →" placement="home" />
+            <GetPriceButton placement="home" />
             <NuxtLink to="https://app.viewora.software/register" class="btn btn-outline btn-lg">Start Free — No Card Needed</NuxtLink>
           </div>
           <p style="margin-top: 1rem; font-size: 0.8rem; color: var(--text-muted);">✓ Free forever plan &nbsp;&nbsp; ✓ No credit card &nbsp;&nbsp; ✓ Publish in 5 minutes</p>
@@ -39,6 +39,9 @@
         </div>
       </div>
     </section>
+
+    <!-- What do you want shot? Each tile opens the quote form at that industry -->
+    <QuoteStarter />
 
     <!-- Stats Bar -->
     <section style="background: var(--ink); padding: 2.5rem 0; border-top: 1px solid var(--border-dark); border-bottom: 1px solid var(--border-dark); position: relative;">
@@ -166,8 +169,8 @@
       </div>
     </section>
 
-    <!-- Who It's For -->
-    <section class="section">
+    <!-- Who It's For (clip: the art's glow reaches 2rem past it, which made phones scroll sideways) -->
+    <section class="section" style="overflow-x: clip;">
       <div class="container grid-2 who-its-for" style="align-items: center;">
         <div class="who-its-for__art" style="position: relative; aspect-ratio: 800 / 376; max-width: 480px; margin: 0 auto; width: 100%;">
           <!-- blueprint subtle backdrop -->

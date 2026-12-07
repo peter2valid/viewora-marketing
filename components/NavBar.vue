@@ -57,7 +57,6 @@
           </Transition>
         </div>
         <NuxtLink to="/360-photography-service-kenya" class="nav-link nav-link--capture">📸 Capture</NuxtLink>
-        <a href="https://app.viewora.software/quote?src=site-header" class="nav-link" @click="trackCta('nav_shoot_price')">Shoot price</a>
         <NuxtLink to="/blog" class="nav-link">Blog</NuxtLink>
         <NuxtLink to="/pricing" class="nav-link">Pricing</NuxtLink>
         <NuxtLink to="/about" class="nav-link">About</NuxtLink>
@@ -66,6 +65,8 @@
 
         <div class="nav-actions">
           <NuxtLink to="https://app.viewora.software/login" class="nav-link">Log in</NuxtLink>
+          <!-- Our shoot service: outlined, so Start Free stays the one filled button -->
+          <a href="https://app.viewora.software/quote?src=site-header" class="btn btn-outline nav-quote" @click="trackCta('nav_get_quote')">Get a quote</a>
           <NuxtLink to="https://app.viewora.software/register" class="btn btn-dark" style="padding: 0.5rem 1rem; font-size: 0.875rem;" @click="trackCta('nav_start_free')">Start Free</NuxtLink>
         </div>
 
@@ -79,11 +80,11 @@
     <Transition name="mobile-menu">
       <div v-show="isMobileMenuOpen" class="mobile-menu-overlay" style="position: absolute; top: 100%; left: 0; right: 0; background: var(--paper); padding: 1.25rem; border-bottom: 1px solid var(--border); box-shadow: var(--shadow-float); z-index: 99; transform-origin: top;">
         <div style="display: flex; flex-direction: column; gap: 1rem;">
+          <a href="https://app.viewora.software/quote?src=site-header" class="btn btn-primary btn-block nav-quote-mobile" @click="isMobileMenuOpen = false; trackCta('nav_get_quote_mobile')">Get a quote</a>
           <NuxtLink to="/product" class="nav-link" @click="isMobileMenuOpen = false">Product</NuxtLink>
           <NuxtLink to="/demo" class="nav-link" style="padding-left: 1rem; font-size: 0.9rem;" @click="isMobileMenuOpen = false">Live Demo</NuxtLink>
           <NuxtLink to="/photo-gallery-software" class="nav-link" style="padding-left: 1rem; font-size: 0.9rem;" @click="isMobileMenuOpen = false">Photo Galleries</NuxtLink>
           <NuxtLink to="/360-photography-service-kenya" class="nav-link" style="color: #25d366; font-weight: 700;" @click="isMobileMenuOpen = false">📸 Capture Service</NuxtLink>
-          <a href="https://app.viewora.software/quote?src=site-header" class="nav-link" style="padding-left: 1rem; font-size: 0.9rem;" @click="isMobileMenuOpen = false; trackCta('nav_shoot_price_mobile')">Get a shoot price</a>
           <NuxtLink to="/pricing" class="nav-link" @click="isMobileMenuOpen = false">Pricing</NuxtLink>
           <NuxtLink to="/about" class="nav-link" @click="isMobileMenuOpen = false">About</NuxtLink>
           <NuxtLink to="/contact" class="nav-link" @click="isMobileMenuOpen = false">Contact</NuxtLink>
@@ -150,6 +151,9 @@ onBeforeUnmount(() => {
 </script>
 
 <style scoped>
+.nav-quote { padding: 0.5rem 1rem; font-size: 0.875rem; }
+.nav-quote:focus-visible, .nav-quote-mobile:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.nav-quote-mobile { min-height: 48px; }
 .nav-dropdown {
   position: relative;
   display: flex;

@@ -19,6 +19,7 @@
               label="Book via WhatsApp"
             />
           </div>
+          <QuoteStickyBar :industry="quote" />
           <p class="hero-alt">Want to make tours yourself? <a href="https://app.viewora.software/register">Start free →</a></p>
         </template>
         <div v-else class="hero-actions">
