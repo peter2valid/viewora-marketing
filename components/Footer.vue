@@ -56,6 +56,7 @@
         <div>
           <p class="footer-heading">📸 Capture Service</p>
           <ul class="footer-links">
+            <li><a href="https://app.viewora.software/quote?src=site-footer">Get a shoot price</a></li>
             <li><NuxtLink to="/360-photography-service-kenya">Photography Service Kenya</NuxtLink></li>
             <li><NuxtLink to="/360-photography-nairobi">Photography Nairobi</NuxtLink></li>
             <li><NuxtLink to="/360-photography-mombasa">Photography Mombasa & Diani</NuxtLink></li>

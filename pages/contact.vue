@@ -51,6 +51,11 @@
             </div>
           </div>
 
+          <!-- A shoot price needs no conversation: the form gives it in about a minute -->
+          <p class="contact-price">
+            Want a price for a 360° shoot? <GetPriceButton placement="contact" size="md" label="Get it in about a minute →" />
+          </p>
+
           <!-- WhatsApp Button -->
           <a href="https://wa.me/254117537025?text=Hi%20Viewora%2C%20I'm%20interested%20in%20your%20virtual%20tour%20platform.%20I'd%20like%20to%20learn%20more%20about%20your%20services%20and%20pricing.%20Thank%20you!" target="_blank" rel="noopener noreferrer" class="card" style="margin-top: 1.5rem; padding: 1.5rem; display: flex; align-items: center; gap: 1rem; text-decoration: none; color: inherit; cursor: pointer; border: 2px solid #25D366; transition: all 0.2s;">
             <div style="background: #25D366; padding: 0.75rem; border-radius: 0.5rem; color: white; display: flex; align-items: center; justify-content: center;">
@@ -183,3 +188,6 @@ useHead({
   }]
 })
 </script>
+<style scoped>
+.contact-price { margin-top: 1.5rem; display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; }
+</style>

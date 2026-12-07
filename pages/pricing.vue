@@ -13,7 +13,7 @@
             <strong>Want us to shoot it for you?</strong>
             <span>Answer a few questions and see your price in about a minute. No account needed.</span>
           </div>
-          <GetPriceButton />
+          <GetPriceButton placement="pricing" />
         </div>
 
         <!-- Toggle -->

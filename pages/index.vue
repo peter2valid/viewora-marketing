@@ -13,7 +13,7 @@
             Upload panoramas, connect rooms, and build trust before they visit — free to start, with premium results at a fraction of the cost of platforms like Matterport. Perfect for real estate, hospitality, showrooms, and events.
           </p>
           <div class="hero-actions">
-            <GetPriceButton label="Get your shoot price →" />
+            <GetPriceButton label="Get your shoot price →" placement="home" />
             <NuxtLink to="https://app.viewora.software/register" class="btn btn-outline btn-lg">Start Free — No Card Needed</NuxtLink>
           </div>
           <p style="margin-top: 1rem; font-size: 0.8rem; color: var(--text-muted);">✓ Free forever plan &nbsp;&nbsp; ✓ No credit card &nbsp;&nbsp; ✓ Publish in 5 minutes</p>

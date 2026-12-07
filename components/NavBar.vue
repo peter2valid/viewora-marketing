@@ -57,6 +57,7 @@
           </Transition>
         </div>
         <NuxtLink to="/360-photography-service-kenya" class="nav-link nav-link--capture">📸 Capture</NuxtLink>
+        <a href="https://app.viewora.software/quote?src=site-header" class="nav-link" @click="trackCta('nav_shoot_price')">Shoot price</a>
         <NuxtLink to="/blog" class="nav-link">Blog</NuxtLink>
         <NuxtLink to="/pricing" class="nav-link">Pricing</NuxtLink>
         <NuxtLink to="/about" class="nav-link">About</NuxtLink>
@@ -82,6 +83,7 @@
           <NuxtLink to="/demo" class="nav-link" style="padding-left: 1rem; font-size: 0.9rem;" @click="isMobileMenuOpen = false">Live Demo</NuxtLink>
           <NuxtLink to="/photo-gallery-software" class="nav-link" style="padding-left: 1rem; font-size: 0.9rem;" @click="isMobileMenuOpen = false">Photo Galleries</NuxtLink>
           <NuxtLink to="/360-photography-service-kenya" class="nav-link" style="color: #25d366; font-weight: 700;" @click="isMobileMenuOpen = false">📸 Capture Service</NuxtLink>
+          <a href="https://app.viewora.software/quote?src=site-header" class="nav-link" style="padding-left: 1rem; font-size: 0.9rem;" @click="isMobileMenuOpen = false; trackCta('nav_shoot_price_mobile')">Get a shoot price</a>
           <NuxtLink to="/pricing" class="nav-link" @click="isMobileMenuOpen = false">Pricing</NuxtLink>
           <NuxtLink to="/about" class="nav-link" @click="isMobileMenuOpen = false">About</NuxtLink>
           <NuxtLink to="/contact" class="nav-link" @click="isMobileMenuOpen = false">Contact</NuxtLink>

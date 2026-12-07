@@ -12,7 +12,7 @@
         <!-- Pages about getting a space shot: the price form first, WhatsApp second -->
         <template v-if="quote !== undefined">
           <div class="hero-actions">
-            <GetPriceButton :industry="quote" />
+            <GetPriceButton :industry="quote" placement="hero" />
             <WhatsAppBookButton
               variant="outline"
               message="Hi Viewora, I'd like a price for a 360° shoot."

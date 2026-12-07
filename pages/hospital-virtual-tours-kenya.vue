@@ -1,7 +1,7 @@
 <template>
   <div>
     <SeoHero
-      quote="institutions"
+      quote="healthcare"
       title="Hospital Virtual Tours Kenya | Build Patient Trust Online"
       subtitle="Give patients and their families confidence with immersive 360° walkthroughs of your wards, theatres, and facilities. A healthcare virtual tour platform built for Africa."
       badge="Healthcare Innovation"
