@@ -267,6 +267,8 @@ export default defineNuxtConfig({
         { rel: 'manifest', href: '/site.webmanifest' },
         { rel: 'dns-prefetch', href: 'https://fonts.googleapis.com' },
         { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' },
+        // The quote form lives on the app; look its address up early (plugins/quote-warmup.client.ts connects on intent)
+        { rel: 'dns-prefetch', href: 'https://app.viewora.software' },
       ],
     },
   },
