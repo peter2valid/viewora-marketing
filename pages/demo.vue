@@ -5,9 +5,8 @@
         <p class="demo-eyebrow">Live demo</p>
         <h1 class="demo-title">Real tours, live on Viewora</h1>
         <p class="demo-lead">
-          {{ TOURS.filter(t => !t.sample).length }} real places we've published, from apartments to car showrooms, plus a sample
-          hospital tour that shows how guided journeys work. Pick one, press play, and walk through it the way your own
-          visitors would.
+          {{ TOURS.filter(t => !t.sample).length }} real places we've published, from apartments and hospitals to car
+          showrooms. Pick one, press play, and walk through it the way your own visitors would.
         </p>
       </div>
     </section>

@@ -6,13 +6,13 @@
       badge="Help Center"
     />
 
-    <section class="section">
-      <div class="container" style="max-width: 800px;">
+    <section class="fq">
+      <div class="container">
 
         <div class="faq-group">
           <h2 class="faq-section-title">General Questions</h2>
           <details v-for="(item, i) in general" :key="i" class="faq-item">
-            <summary class="faq-summary">{{ item.q }}</summary>
+            <summary class="faq-summary"><span>{{ item.q }}</span><span class="faq-plus" aria-hidden="true" /></summary>
             <div class="faq-answer" v-html="item.a"></div>
           </details>
         </div>
@@ -20,7 +20,7 @@
         <div class="faq-group">
           <h2 class="faq-section-title">Pricing & Plans</h2>
           <details v-for="(item, i) in pricing" :key="i" class="faq-item">
-            <summary class="faq-summary">{{ item.q }}</summary>
+            <summary class="faq-summary"><span>{{ item.q }}</span><span class="faq-plus" aria-hidden="true" /></summary>
             <div class="faq-answer" v-html="item.a"></div>
           </details>
         </div>
@@ -28,7 +28,7 @@
         <div class="faq-group">
           <h2 class="faq-section-title">Technical Questions</h2>
           <details v-for="(item, i) in technical" :key="i" class="faq-item">
-            <summary class="faq-summary">{{ item.q }}</summary>
+            <summary class="faq-summary"><span>{{ item.q }}</span><span class="faq-plus" aria-hidden="true" /></summary>
             <div class="faq-answer" v-html="item.a"></div>
           </details>
         </div>
@@ -36,7 +36,7 @@
         <div class="faq-group">
           <h2 class="faq-section-title">Industry-Specific Questions</h2>
           <details v-for="(item, i) in industries" :key="i" class="faq-item">
-            <summary class="faq-summary">{{ item.q }}</summary>
+            <summary class="faq-summary"><span>{{ item.q }}</span><span class="faq-plus" aria-hidden="true" /></summary>
             <div class="faq-answer" v-html="item.a"></div>
           </details>
         </div>
@@ -44,15 +44,17 @@
         <div class="faq-group">
           <h2 class="faq-section-title">Integrations & Features</h2>
           <details v-for="(item, i) in integrations" :key="i" class="faq-item">
-            <summary class="faq-summary">{{ item.q }}</summary>
+            <summary class="faq-summary"><span>{{ item.q }}</span><span class="faq-plus" aria-hidden="true" /></summary>
             <div class="faq-answer" v-html="item.a"></div>
           </details>
         </div>
 
-        <div class="card text-center" style="margin-top: 4rem; padding: 2.5rem;">
-          <h3 class="mb-3">Still have questions?</h3>
-          <p class="text-muted mb-6">Our team is based in Nairobi and happy to help with anything not covered here.</p>
-          <NuxtLink to="/contact" class="btn btn-primary">Contact Us →</NuxtLink>
+        <div class="fq-more">
+          <div>
+            <h3 class="fq-more__h">Still have questions?</h3>
+            <p class="fq-more__p">Our team is based in Nairobi and happy to help with anything not covered here.</p>
+          </div>
+          <NuxtLink to="/contact" class="ip-btn ip-btn--secondary">Contact us</NuxtLink>
         </div>
 
       </div>
@@ -149,67 +151,60 @@ useHead({
 </script>
 
 <style scoped>
-.faq-group { margin-bottom: 3rem; }
-
-.faq-section-title {
-  font-size: 1.25rem;
-  font-weight: 700;
-  color: var(--text-primary);
-  margin-bottom: 1rem;
-  padding-bottom: 0.75rem;
-  border-bottom: 1px solid var(--border-color);
+.fq { background: #fff; padding: 96px 0; color: #101010; }
+.faq-group {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  column-gap: 80px;
+  padding-top: 32px;
+  border-top: 1px solid #101010;
+  margin-bottom: 80px;
 }
-
-.faq-item {
-  border: 1px solid var(--border-color);
-  border-radius: 0.75rem;
-  margin-bottom: 0.5rem;
-  background: var(--paper);
-  box-shadow: var(--shadow-float);
-  overflow: hidden;
-  transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
-}
-
-.faq-item:hover {
-  box-shadow: var(--shadow-lift);
-  border-color: var(--border-sharp);
-  transform: translateY(-2px);
-}
-
-.faq-item[open] {
-  border-color: var(--primary);
-  box-shadow: var(--shadow-lift);
-}
-
+.faq-group:last-child { margin-bottom: 0; }
+.faq-section-title { grid-row: span 99; margin: 0; font-family: var(--font-sans); font-size: clamp(26px, 2.6vw, 34px); font-weight: 700; letter-spacing: -0.03em; line-height: 1.1; color: inherit; }
+.faq-item { grid-column: 2; border-bottom: 1px solid var(--nv-divider, #e5e6e3); }
+.faq-item:first-of-type { border-top: 1px solid var(--nv-divider, #e5e6e3); }
 .faq-summary {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 1.25rem 1.5rem;
+  gap: 24px;
+  min-height: 68px;
+  padding: 16px 4px;
   cursor: pointer;
-  font-weight: 700;
-  color: var(--ink);
+  font-size: 17.5px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.35;
   list-style: none;
-  user-select: none;
 }
-
 .faq-summary::-webkit-details-marker { display: none; }
-
-.faq-summary::after {
-  content: '+';
-  font-size: 1.25rem;
-  color: var(--primary);
-  flex-shrink: 0;
-  margin-left: 1rem;
-  transition: transform 0.2s;
+.faq-summary:focus-visible { outline: 2px solid #101010; outline-offset: -2px; border-radius: 8px; }
+.faq-plus { position: relative; width: 14px; height: 14px; flex-shrink: 0; }
+.faq-plus::before, .faq-plus::after { content: ''; position: absolute; left: 0; top: 6.25px; width: 14px; height: 1.5px; background: currentColor; transition: transform 180ms ease; }
+.faq-plus::after { transform: rotate(90deg); }
+.faq-item[open] .faq-plus::after { transform: rotate(0deg); }
+.faq-answer { padding: 0 4px 24px; font-size: 16px; line-height: 1.65; color: var(--nv-secondary, #5f6360); max-width: 62ch; }
+.faq-answer :deep(a) { color: #101010; text-decoration: underline; text-underline-offset: 3px; }
+.fq-more {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin-top: 80px;
+  padding: 32px 0;
+  border-top: 1px solid #101010;
+  border-bottom: 1px solid var(--nv-divider, #e5e6e3);
 }
-
-.faq-item[open] .faq-summary::after { transform: rotate(45deg); }
-
-.faq-answer {
-  padding: 1rem 1.5rem 1.25rem;
-  color: var(--slate);
-  line-height: 1.7;
-  border-top: 1px solid var(--border-color);
+.fq-more__h { margin: 0 0 6px; font-size: 22px; letter-spacing: -0.02em; }
+.fq-more__p { margin: 0; font-size: 16px; color: var(--nv-secondary, #5f6360); }
+@media (max-width: 900px) {
+  .fq { padding: 64px 0; }
+  .faq-group { grid-template-columns: 1fr; margin-bottom: 56px; }
+  .faq-section-title { grid-row: auto; margin-bottom: 16px; }
+  .faq-item { grid-column: 1; }
+  .faq-summary { font-size: 16.5px; min-height: 64px; }
 }
+@media (prefers-reduced-motion: reduce) { .faq-plus::before, .faq-plus::after { transition: none; } }
 </style>

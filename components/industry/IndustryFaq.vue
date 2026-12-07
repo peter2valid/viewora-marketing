@@ -1,9 +1,10 @@
 <template>
-  <section id="faq" class="ip-section" aria-labelledby="if-title">
-    <div class="ip-wrap if">
+  <section id="faq" class="ip-section if-section" aria-labelledby="if-title">
+    <div class="if" :class="seoWidth ? 'container' : 'ip-wrap'">
       <div>
         <p class="ip-eyebrow">Questions</p>
         <h2 id="if-title" class="ip-h2 if__h">{{ heading }}</h2>
+        <p v-if="subheading" class="if__sub">{{ subheading }}</p>
         <p class="if__more">
           Something else?
           <NuxtLink to="/contact">Ask us</NuxtLink>
@@ -25,9 +26,13 @@
 
 <script setup lang="ts">
 // Answers are written in this repo (never user input), so v-html is safe.
-const props = withDefaults(defineProps<{ heading?: string; faqs: { q: string; a: string }[] }>(), {
-  heading: 'Frequently asked questions',
-})
+const props = withDefaults(defineProps<{
+  heading?: string
+  subheading?: string
+  faqs: { q: string; a: string }[]
+  /** Match the older SEO pages' 1200px container instead of the wider industry grid. */
+  seoWidth?: boolean
+}>(), { heading: 'Frequently asked questions', seoWidth: false })
 
 useHead({
   script: [{
@@ -46,8 +51,10 @@ useHead({
 </script>
 
 <style scoped>
+.if-section { background: #fff; }
 .if { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 48px 80px; align-items: start; }
 .if__h { font-size: clamp(32px, 3.6vw, 48px); }
+.if__sub { margin: 16px 0 0; font-size: 16.5px; line-height: 1.6; color: var(--nv-secondary); max-width: 40ch; }
 .if__more { margin: 20px 0 0; font-size: 16px; color: var(--nv-secondary); }
 .if__more a { color: var(--nv-ink); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 .if__more a:hover { opacity: 1; }

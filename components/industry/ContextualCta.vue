@@ -2,7 +2,7 @@
   <!-- Closing section: the two ways to get a tour, worded for this industry.
        Capture (we shoot it) is the main action; Platform (build it) second. -->
   <section id="get-started" class="ip-section cc" aria-labelledby="cc-title">
-    <div class="ip-wrap">
+    <div :class="seoWidth ? 'container' : 'ip-wrap'">
       <h2 id="cc-title" class="cc__title">{{ heading }}</h2>
       <div class="cc__paths">
         <div class="cc__path cc__path--capture">
@@ -38,16 +38,21 @@ const props = defineProps<{
   whatsappMessage: string
   capture: { title: string; text: string }
   platform: { title: string; text: string }
+  /** Match the older SEO pages' 1200px container instead of the wider industry grid. */
+  seoWidth?: boolean
+  /** Analytics placement name. */
+  placement?: string
 }>()
 
 const route = useRoute()
 const { $posthog } = useNuxtApp() as any
 const quoteHref = computed(() => {
-  const q = new URLSearchParams({ src: 'site-page-cta', industry: props.quoteIndustry })
+  const q = new URLSearchParams({ src: `site-${props.placement ?? 'page-cta'}` })
+  if (props.quoteIndustry) q.set('industry', props.quoteIndustry)
   return `https://app.viewora.software/quote?${q}`
 })
 function trackQuote() {
-  $posthog?.capture('quote_cta_click', { page: route.path, industry: props.quoteIndustry, placement: 'page-cta' })
+  $posthog?.capture('quote_cta_click', { page: route.path, industry: props.quoteIndustry, placement: props.placement ?? 'page-cta' })
 }
 function trackFree() {
   $posthog?.capture('nav_cta_clicked', { button: 'industry_cta_start_free' })
@@ -55,6 +60,7 @@ function trackFree() {
 </script>
 
 <style scoped>
+.cc { background: #fff; }
 .cc__title { margin: 0 0 48px; font-size: clamp(38px, 5.4vw, 72px); font-weight: 700; letter-spacing: -0.045em; line-height: 1; max-width: 16ch; text-wrap: balance; }
 .cc__paths { display: grid; grid-template-columns: 1.15fr 1fr; gap: 16px; }
 .cc__path { display: flex; flex-direction: column; border-radius: 24px; padding: 40px; min-height: 340px; }

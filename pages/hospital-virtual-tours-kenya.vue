@@ -4,8 +4,8 @@
     <IndustryImmersiveExperience
       :tour="halcyon"
       eager
-      start-label="Walk through the sample hospital"
-      caption="A sample hospital tour, built on Viewora with a guided journey."
+      start-label="Walk through Halcyon Health Care Centre"
+      caption="A live hospital tour with a narrated guided journey, built on Viewora."
     />
 
     <IndustrySubnav :label="P.subnavLabel" :quote-industry="P.quoteIndustry" :links="subnav" />

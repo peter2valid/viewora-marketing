@@ -33,13 +33,16 @@
 </template>
 
 <script setup lang="ts">
-defineProps<{
+const props = defineProps<{
   title?: string
   subtitle?: string
   badge?: string
   // The quote form's industry ('' for none). Set on pages about getting a shoot.
   quote?: string
 }>()
+
+// SeoCTA, further down the page, words its closing offer for this industry.
+useState<string | null>('seo-quote-industry').value = props.quote ?? null
 </script>
 
 <style scoped>

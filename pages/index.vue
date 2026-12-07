@@ -43,25 +43,8 @@
     <!-- What do you want shot? Each tile opens the quote form at that industry -->
     <QuoteStarter />
 
-    <!-- Stats Bar -->
-    <section style="background: var(--ink); padding: 2.5rem 0; border-top: 1px solid var(--border-dark); border-bottom: 1px solid var(--border-dark); position: relative;">
-      <div class="container">
-        <div class="stats-grid">
-          <div style="color: var(--paper);">
-            <div style="font-size: 2.25rem; font-weight: 900; font-family: var(--font-display); letter-spacing: -0.04em;">5 min</div>
-            <div style="font-size: 0.7rem; opacity: 0.6; margin-top: 0.25rem; font-family: var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase;">To Publish</div>
-          </div>
-          <div style="color: var(--paper);">
-            <div style="font-size: 2.25rem; font-weight: 900; font-family: var(--font-display); letter-spacing: -0.04em;">$0</div>
-            <div style="font-size: 0.7rem; opacity: 0.6; margin-top: 0.25rem; font-family: var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase;">Free Plan, No Card</div>
-          </div>
-          <div style="color: var(--paper);">
-            <div style="font-size: 2.25rem; font-weight: 900; font-family: var(--font-display); letter-spacing: -0.04em;">360°</div>
-            <div style="font-size: 0.7rem; opacity: 0.6; margin-top: 0.25rem; font-family: var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase;">Tours &amp; Photo Galleries</div>
-          </div>
-        </div>
-      </div>
-    </section>
+    <!-- Client logos, gliding on a dark band -->
+    <ClientMarquee />
 
     <!-- How It Works -->
     <section class="section">

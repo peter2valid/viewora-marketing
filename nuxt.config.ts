@@ -2,7 +2,7 @@ import { defineNuxtConfig } from 'nuxt/config'
 
 export default defineNuxtConfig({
   compatibilityDate: '2026-04-13',
-  css: ['@/assets/css/main.css'],
+  css: ['@/assets/css/main.css', '@/assets/css/industry.css'],
   
   runtimeConfig: {
     resendApiKey: process.env.RESEND_API_KEY || '',

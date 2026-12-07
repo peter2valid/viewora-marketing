@@ -6,37 +6,21 @@
       badge="Reference Guide"
     />
 
-    <section class="section">
-      <div class="container" style="max-width: 860px;">
+    <section class="gl">
+      <div class="container">
+        <nav class="alpha-nav" aria-label="Jump to a letter">
+          <a v-for="letter in alphabet" :key="letter" :href="`#${letter}`" class="alpha-link">{{ letter }}</a>
+        </nav>
 
-        <!-- Alphabet quick nav -->
-        <div class="card" style="padding: 1.25rem 1.75rem; margin-bottom: 3rem;">
-          <div class="alpha-nav">
-            <a
-              v-for="letter in alphabet"
-              :key="letter"
-              :href="`#${letter}`"
-              class="alpha-link"
-            >{{ letter }}</a>
-          </div>
-        </div>
-
-        <!-- Terms by letter -->
-        <div v-for="group in termGroups" :key="group.letter" :id="group.letter" style="margin-bottom: 3rem;">
+        <div v-for="group in termGroups" :id="group.letter" :key="group.letter" class="gl-group">
           <h2 class="glossary-letter">{{ group.letter }}</h2>
-          <div class="card" style="padding: 0;">
-            <div
-              v-for="(term, i) in group.terms"
-              :key="term.term"
-              class="glossary-term"
-              :style="i < group.terms.length - 1 ? 'border-bottom: 1px solid var(--border-color);' : ''"
-            >
-              <h3 class="glossary-term-title">{{ term.term }}</h3>
-              <p class="glossary-term-def">{{ term.def }}</p>
+          <dl class="gl-terms">
+            <div v-for="term in group.terms" :key="term.term" class="glossary-term">
+              <dt class="glossary-term-title">{{ term.term }}</dt>
+              <dd class="glossary-term-def">{{ term.def }}</dd>
             </div>
-          </div>
+          </dl>
         </div>
-
       </div>
     </section>
 
@@ -204,59 +188,40 @@ const termGroups = [
 </script>
 
 <style scoped>
-.alpha-nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-}
-
+.gl { background: #fff; padding: 72px 0 96px; color: #101010; }
+.alpha-nav { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 56px; }
 .alpha-link {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 2.25rem;
-  height: 2.25rem;
-  border-radius: 0.5rem;
-  border: 1px solid var(--border-color);
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
-  font-weight: 700;
-  color: var(--text-muted);
+  min-width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--nv-secondary, #5f6360);
   text-decoration: none;
-  transition: all 0.15s ease;
 }
-
-.alpha-link:hover {
-  border-color: var(--primary);
-  color: var(--primary);
-  background: var(--accent-dim);
+.alpha-link:hover { background: var(--nv-hover, #f1f2ef); color: #101010; opacity: 1; }
+.alpha-link:focus-visible { outline: 2px solid #101010; outline-offset: 0; }
+.gl-group {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  column-gap: 80px;
+  padding-top: 24px;
+  border-top: 1px solid #101010;
+  margin-bottom: 64px;
+  scroll-margin-top: 110px;
 }
-
-.glossary-letter {
-  font-family: var(--font-mono);
-  font-size: 1.75rem;
-  font-weight: 700;
-  color: var(--primary);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  margin-bottom: 0.75rem;
-}
-
-.glossary-term {
-  padding: 1.5rem 1.75rem;
-}
-
-.glossary-term-title {
-  font-size: 1rem;
-  font-weight: 700;
-  color: var(--ink);
-  margin-bottom: 0.375rem;
-}
-
-.glossary-term-def {
-  font-size: 0.9375rem;
-  line-height: 1.7;
-  color: var(--slate);
-  margin: 0;
+.glossary-letter { margin: 0; font-family: var(--font-sans); font-size: clamp(48px, 6vw, 80px); font-weight: 700; letter-spacing: -0.05em; line-height: 0.9; color: inherit; }
+.gl-terms { margin: 0; }
+.glossary-term { padding: 20px 0; border-bottom: 1px solid var(--nv-divider, #e5e6e3); }
+.glossary-term:first-child { padding-top: 4px; }
+.glossary-term-title { margin: 0 0 6px; font-size: 18px; font-weight: 650; letter-spacing: -0.015em; }
+.glossary-term-def { margin: 0; font-size: 16px; line-height: 1.65; color: #3d413e; max-width: 62ch; }
+@media (max-width: 900px) {
+  .gl { padding: 48px 0 64px; }
+  .gl-group { grid-template-columns: 1fr; margin-bottom: 48px; }
+  .glossary-letter { margin-bottom: 8px; }
 }
 </style>

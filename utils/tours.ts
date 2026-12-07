@@ -52,9 +52,8 @@ export const TOURS: Tour[] = [
   { slug: 'toyota', name: 'Toyota at Akira', industry: 'automotive', type: 'Car tour', alt: 'A black Toyota SUV in the Akira showroom, seen in 360°' },
   { slug: 'lexus', name: 'Lexus at Akira', industry: 'automotive', type: 'Car tour', alt: 'A white Lexus SUV in the Akira showroom, seen in 360°' },
   { slug: 'tour-18aca03c', name: 'Zelha Spin & Fitness', industry: 'fitness', type: 'Gym', alt: 'Street entrance of Zelha Spin & Fitness, seen in 360°', featured: true },
-  // Sample panoramas assembled into a hospital tour with a guided journey.
-  // Shown as a sample, never as a client facility.
-  { slug: 'halcyon-hospital', name: 'Halcyon Hospital', industry: 'healthcare', type: 'Sample tour with a guided journey', alt: 'Treatment room with a surgical light in the Halcyon Hospital sample tour, seen in 360°', sample: true },
+  // Client hospital, with a narrated guided journey (outpatient visit).
+  { slug: 'halcyon-hospital', name: 'Halcyon Health Care Centre', industry: 'healthcare', type: 'Hospital tour with a guided journey', alt: 'Treatment room with a surgical light at Halcyon Health Care Centre, seen in 360°' },
   { slug: 'bbs-mall', name: 'BBS Mall', industry: 'retail', type: 'Shopping mall', alt: 'Front of BBS Mall from the street, seen in 360°', featured: true },
 ]
 

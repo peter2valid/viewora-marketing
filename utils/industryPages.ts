@@ -39,7 +39,7 @@ export const HEALTHCARE: IndustryPageCopy & { journey: { heading: string; lead: 
     eyebrow: 'Hospital virtual tours · Kenya',
     title: 'Let patients know your hospital before they arrive.',
     lead: 'A 360° tour shows patients and families the way in, the consultation rooms and the wards before their first visit. We photograph your facility and publish a tour you can share on your website and on WhatsApp.',
-    secondary: { label: 'Walk through a sample', href: '#experience' },
+    secondary: { label: 'Walk through Halcyon', href: '#experience' },
   },
   journey: {
     heading: 'Walk a patient through the visit, room by room.',
@@ -49,7 +49,7 @@ export const HEALTHCARE: IndustryPageCopy & { journey: { heading: string; lead: 
         label: 'Arrival', room: 'Entrance', icon: 'pin',
         title: 'Find the way in',
         text: 'Show the driveway, the parking and the door patients should use, including the closest space for people with limited mobility.',
-        image: `${H}/1.jpg`, alt: 'Driveway and main entrance of the sample hospital, seen in 360°',
+        image: `${H}/1.jpg`, alt: 'Driveway and main entrance of Halcyon Health Care Centre, seen in 360°',
         narration: [
           'Follow the paved driveway straight ahead. The main entrance is the glass doors at the centre of the building.',
           'There’s a marked space for patients with limited mobility, right by the entrance, so you won’t have far to walk.',
@@ -100,11 +100,11 @@ export const HEALTHCARE: IndustryPageCopy & { journey: { heading: string; lead: 
   useCases: {
     heading: 'Tours for every kind of healthcare facility.',
     items: [
-      { title: 'Private hospitals', text: 'Show each department, from maternity to the wards, so patients can see where they will be treated.', image: `${H}/4.jpg`, alt: 'Hospital ward, seen in 360°', caption: 'Sample tour · Ward' },
-      { title: 'Specialist clinics', text: 'Dental, eye, fertility and physiotherapy clinics can show the treatment room before the booking.', image: `${H}/2.jpg`, alt: 'Consultation room, seen in 360°', caption: 'Sample tour · Consultation room' },
-      { title: 'Diagnostic centres', text: 'Radiology suites, MRI and laboratories look less daunting once patients have seen them.', image: `${H}/3.jpg`, alt: 'Operating theatre, seen in 360°', caption: 'Sample tour · Operating room' },
-      { title: 'Rehabilitation and wellness', text: 'Families comparing recovery centres can see the rooms and shared spaces for themselves.', image: `${H}/1.jpg`, alt: 'Hospital entrance and grounds, seen in 360°', caption: 'Sample tour · Entrance' },
-      { title: 'Pharmacies and medical retail', text: 'Show the dispensary, the layout and the range before customers visit.', image: `${H}/5.jpg`, alt: 'Pharmacy, seen in 360°', caption: 'Sample tour · Pharmacy' },
+      { title: 'Private hospitals', text: 'Show each department, from maternity to the wards, so patients can see where they will be treated.', image: `${H}/4.jpg`, alt: 'Hospital ward, seen in 360°', caption: 'Halcyon · Ward' },
+      { title: 'Specialist clinics', text: 'Dental, eye, fertility and physiotherapy clinics can show the treatment room before the booking.', image: `${H}/2.jpg`, alt: 'Consultation room, seen in 360°', caption: 'Halcyon · Consultation room' },
+      { title: 'Diagnostic centres', text: 'Radiology suites, MRI and laboratories look less daunting once patients have seen them.', image: `${H}/3.jpg`, alt: 'Operating theatre, seen in 360°', caption: 'Halcyon · Operating room' },
+      { title: 'Rehabilitation and wellness', text: 'Families comparing recovery centres can see the rooms and shared spaces for themselves.', image: `${H}/1.jpg`, alt: 'Hospital entrance and grounds, seen in 360°', caption: 'Halcyon · Entrance' },
+      { title: 'Pharmacies and medical retail', text: 'Show the dispensary, the layout and the range before customers visit.', image: `${H}/5.jpg`, alt: 'Pharmacy, seen in 360°', caption: 'Halcyon · Pharmacy' },
     ],
   },
   faqHeading: 'Hospital virtual tours: questions',
