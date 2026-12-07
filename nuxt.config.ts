@@ -9,6 +9,7 @@ export default defineNuxtConfig({
     public: {
       posthogKey: process.env.NUXT_PUBLIC_POSTHOG_KEY || '',
       apiBaseUrl: process.env.NUXT_PUBLIC_API_BASE_URL || '',
+      salesWhatsapp: process.env.NUXT_PUBLIC_SALES_WHATSAPP || '254117537025',
     },
   },
 

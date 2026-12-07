@@ -62,6 +62,11 @@ const paths: Record<string, string> = {
   info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.8v.1"/>',
   mail: '<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 7.5 8.5 6 8.5-6"/>',
   calendar: '<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
+  // Viewora assistant: a spatial globe held inside a conversation bubble.
+  assistant: '<path d="M20.5 11.2a8.5 8.5 0 1 1-3.2-6.6 8.4 8.4 0 0 1 3.2 6.6Z"/><path d="m7 19.2-3.3 1.1 1.1-3.4"/><ellipse cx="12" cy="11.5" rx="3.2" ry="7.1"/><path d="M5.2 9.3h13.6M5.2 13.7h13.6"/>',
+  close: '<path d="M5.5 5.5 18.5 18.5M18.5 5.5 5.5 18.5"/>',
+  send: '<path d="m4 11 16-7-6.8 16-2.1-6.7z"/><path d="m11.1 13.3 4-4"/>',
+  chat: '<path d="M20.5 11.5a8.5 8.5 0 0 1-9 8.5 9.6 9.6 0 0 1-4-.9L3 20.7l1.6-4.2a8.5 8.5 0 1 1 15.9-5Z"/><path d="M8 11.5h.01M12 11.5h.01M16 11.5h.01"/>',
   // Controls
   'arrow-up-right': '<path d="M7 17 17 7M8.5 7H17v8.5"/>',
   'arrow-right': '<path d="M4.5 12h15M13.5 6l6 6-6 6"/>',
