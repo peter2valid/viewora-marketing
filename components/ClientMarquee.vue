@@ -3,17 +3,8 @@
        The first set is the real list (read by screen readers); the copies that
        make the loop seamless are hidden from them. -->
   <section class="cm" aria-labelledby="cm-title">
-    <div class="container cm__head">
-      <div>
-        <p class="cm__eyebrow">Our clients</p>
-        <h2 id="cm-title" class="cm__title">
-          Hospitals, developers, gyms and energy companies across Kenya show their spaces on Viewora.
-        </h2>
-      </div>
-      <NuxtLink to="/demo" class="cm__link">
-        See the tours
-        <NavSpatialIcon name="arrow-right" :size="18" :stroke="1.75" />
-      </NuxtLink>
+    <div class="container">
+      <h2 id="cm-title" class="cm__label"><span>Featured by</span></h2>
     </div>
 
     <div class="cm__viewport">
@@ -60,36 +51,28 @@ const COPIES = [0, 1, 2, 3]
   position: relative;
   background: #070707;
   color: #fff;
-  padding: 72px 0 0;
+  padding: 48px 0 0;
   border-top: 1px solid #1c1c1c;
   border-bottom: 1px solid #1c1c1c;
   overflow: hidden;
 }
-.cm__head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px 48px; flex-wrap: wrap; margin-bottom: 48px; }
-.cm__eyebrow { margin: 0 0 14px; font-size: 13px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #8b8f8b; }
-.cm__title {
-  margin: 0;
-  max-width: 30ch;
-  font-family: var(--font-sans);
-  font-size: clamp(22px, 2.4vw, 30px);
-  font-weight: 600;
-  letter-spacing: -0.025em;
-  line-height: 1.25;
-  color: #f4f5f3;
-  text-wrap: balance;
-}
-.cm__link {
-  display: inline-flex;
+/* "Featured by": one bold line, ruled out to both edges. */
+.cm__label {
+  display: flex;
   align-items: center;
-  gap: 8px;
-  min-height: 48px;
-  font-size: 15.5px;
-  font-weight: 600;
-  color: #fff;
+  gap: 24px;
+  margin: 0 0 36px;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: #f4f5f3;
   white-space: nowrap;
 }
-.cm__link:hover { opacity: 1; text-decoration: underline; text-underline-offset: 4px; }
-.cm__link:focus-visible { outline: 2px solid #fff; outline-offset: 2px; border-radius: 8px; }
+.cm__label::before, .cm__label::after { content: ''; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, #3a3a3a); }
+.cm__label::after { background: linear-gradient(90deg, #3a3a3a, transparent); }
+.cm__label span { padding-left: 0.28em; } /* balances the trailing letter-spacing */
 
 /* The band: edges fade to black so logos glide in and out instead of being cut. */
 .cm__viewport {
@@ -99,7 +82,8 @@ const COPIES = [0, 1, 2, 3]
   mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
 }
 .cm__track { display: flex; width: max-content; animation: cm-glide 48s linear infinite; }
-.cm:hover .cm__track, .cm:focus-within .cm__track { animation-play-state: paused; }
+/* Keeps gliding under a mouse or a tap; only keyboard focus pauses it. */
+.cm:focus-within .cm__track { animation-play-state: paused; }
 .cm__set { display: flex; margin: 0; padding: 0; list-style: none; }
 .cm__cell {
   display: grid;
@@ -130,14 +114,14 @@ const COPIES = [0, 1, 2, 3]
 .cm__lit .cm__cell { border-right-color: transparent; }
 .cm__logo--lit { opacity: 1; }
 /* Both layers pause together. */
-.cm:hover .cm__lit .cm__track, .cm:focus-within .cm__lit .cm__track { animation-play-state: paused; }
+.cm:focus-within .cm__lit .cm__track { animation-play-state: paused; }
 
 /* Two of the four sets = exactly half the track, so the loop is seamless. */
 @keyframes cm-glide { to { transform: translateX(-50%); } }
 
 @media (max-width: 767px) {
-  .cm { padding-top: 56px; }
-  .cm__head { margin-bottom: 32px; }
+  .cm { padding-top: 36px; }
+  .cm__label { margin-bottom: 24px; gap: 16px; font-size: 12.5px; }
   .cm__cell { width: 200px; height: 120px; padding: 0 24px; }
   .cm__logo { height: calc(var(--h) * 0.85); }
   .cm__lit { -webkit-mask-image: linear-gradient(90deg, transparent 18%, #000 38%, #000 62%, transparent 82%); mask-image: linear-gradient(90deg, transparent 18%, #000 38%, #000 62%, transparent 82%); }
