@@ -10,12 +10,9 @@
       :data-label="copy.launcher"
       @click="openAssistant"
     >
-      <svg class="marketing-assistant__brand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M20.5 11.2a8.5 8.5 0 1 1-3.2-6.6 8.4 8.4 0 0 1 3.2 6.6Z" />
-        <path d="m7 19.2-3.3 1.1 1.1-3.4" />
-        <ellipse cx="12" cy="11.5" rx="3.2" ry="7.1" />
-        <path d="M5.2 9.3h13.6M5.2 13.7h13.6" />
-      </svg>
+      <span class="marketing-assistant__brand-mark" aria-hidden="true">
+        <NuxtImg src="/globe-icon.png" width="128" height="142" format="webp" alt="" class="marketing-assistant__brand-image" />
+      </span>
     </button>
 
     <Transition name="assistant-panel">
@@ -30,12 +27,9 @@
           <header class="marketing-assistant__header">
             <div class="marketing-assistant__identity">
               <span class="marketing-assistant__mark" aria-hidden="true">
-                <svg class="marketing-assistant__brand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M20.5 11.2a8.5 8.5 0 1 1-3.2-6.6 8.4 8.4 0 0 1 3.2 6.6Z" />
-                  <path d="m7 19.2-3.3 1.1 1.1-3.4" />
-                  <ellipse cx="12" cy="11.5" rx="3.2" ry="7.1" />
-                  <path d="M5.2 9.3h13.6M5.2 13.7h13.6" />
-                </svg>
+                <span class="marketing-assistant__brand-mark">
+                  <NuxtImg src="/globe-icon.png" width="128" height="142" format="webp" alt="" class="marketing-assistant__brand-image" />
+                </span>
               </span>
               <div>
                 <p>{{ copy.eyebrow }}</p>
@@ -73,7 +67,7 @@
                   <SpatialIcon name="arrow-right" :size="16" />
                 </NuxtLink>
               </article>
-              <button class="marketing-assistant__ask-another" type="button" @click="resetAnswer">Ask another question</button>
+              <button class="marketing-assistant__ask-another" type="button" @click="resetAnswer">{{ copy.askAnother }}</button>
             </div>
           </div>
 
@@ -285,8 +279,25 @@ onBeforeUnmount(() => {
 }
 
 .marketing-assistant__launcher:active { transform: scale(0.97); }
-.marketing-assistant__brand-icon { width: 27px; height: 27px; display: block; }
-.marketing-assistant__mark .marketing-assistant__brand-icon { width: 23px; height: 23px; }
+.marketing-assistant__brand-mark {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  display: block;
+  overflow: hidden;
+  border-radius: 50%;
+  background: #fff;
+}
+.marketing-assistant__brand-image {
+  position: absolute;
+  width: 69px;
+  height: auto;
+  max-width: none;
+  left: -14.5px;
+  top: -14px;
+}
+.marketing-assistant__mark .marketing-assistant__brand-mark { width: 34px; height: 34px; }
+.marketing-assistant__mark .marketing-assistant__brand-image { width: 59px; left: -12.5px; top: -12px; }
 
 .marketing-assistant__launcher:focus-visible,
 .marketing-assistant__panel :focus-visible {
