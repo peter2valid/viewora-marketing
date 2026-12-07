@@ -7,6 +7,9 @@
       badge="Fitness Marketing"
     />
 
+    <!-- Real tours from utils/tours.ts -->
+    <SeoRealTours industry="fitness" heading="A real gym tour we've published" />
+
     <SeoContent>
       <h2>Convert Online Browsers Into Gym Members With 360° Tours</h2>
       <p>

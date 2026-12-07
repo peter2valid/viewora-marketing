@@ -10,6 +10,9 @@
     <!-- Real cars listed on Viewora: the spin itself, not a description of it. -->
     <SeoCarSpinShowcase />
 
+    <!-- Real tours from utils/tours.ts -->
+    <SeoRealTours industry="automotive" heading="More from a real showroom" :exclude="['toyota', 'lexus']" />
+
     <SeoContent>
       <h2>The Smartest Way to Sell Cars in Kenya in 2026</h2>
       <p>

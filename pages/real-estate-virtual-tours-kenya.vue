@@ -7,6 +7,9 @@
       badge="Real Estate Mastery"
     />
 
+    <!-- Real tours from utils/tours.ts -->
+    <SeoRealTours industry="real-estate" />
+
     <SeoContent>
       <h2>The Future of Real Estate Marketing in Kenya</h2>
       <p>

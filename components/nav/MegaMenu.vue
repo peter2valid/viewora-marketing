@@ -54,6 +54,7 @@
                 <span class="mm-row__text">
                   <span class="mm-row__title">{{ link.label }}</span>
                   <span v-if="group.style === 'rich' && link.description" class="mm-row__desc">{{ link.description }}</span>
+                  <span v-if="link.meta" class="mm-row__meta">{{ link.meta }}</span>
                 </span>
               </NuxtLink>
             </li>
@@ -161,6 +162,12 @@ const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-')
 .mm-row__text { display: grid; gap: 3px; min-width: 0; }
 .mm-row__title { font-size: 15.5px; font-weight: 600; letter-spacing: -0.012em; line-height: 1.3; }
 .mm-list--compact .mm-row__title { font-size: 15px; font-weight: 550; }
+.mm-row__meta {
+  font-size: 12.5px;
+  color: var(--nv-tertiary);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
 .mm-row__desc { font-size: 13.5px; font-weight: 400; color: var(--nv-secondary); line-height: 1.45; }
 
 /* Featured: a neutral surface with large type; the only "card" in the panel. */
@@ -266,16 +273,16 @@ const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-')
 .mm-intro { display: flex; flex-direction: column; }
 .mm-intro .mm-headline { font-size: 34px; }
 .mm-intro .mm-list { margin-top: auto; margin-left: -12px; }
-.mm-tours { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.mm-tours { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px 20px; }
 .mm-tour { display: flex; flex-direction: column; gap: 4px; color: var(--nv-ink); text-decoration: none; border-radius: 16px; }
 .mm-tour:hover { opacity: 1; }
 .mm-tour:focus-visible { outline: 2px solid var(--nv-ink); outline-offset: 4px; }
-.mm-tour__frame { position: relative; display: block; overflow: hidden; border-radius: 14px; margin-bottom: 10px; background: #e6e7e4; }
+.mm-tour__frame { position: relative; display: block; overflow: hidden; border-radius: 14px; margin-bottom: 8px; background: #e6e7e4; }
 .mm-tour__img {
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 2 / 1;
   object-fit: cover;
   transform: scale(1.001);
   transition: transform 220ms ease-out;

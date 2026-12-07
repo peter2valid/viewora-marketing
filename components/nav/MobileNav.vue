@@ -81,6 +81,7 @@
               <NuxtLink :to="link.to" class="mn-link" @click="$emit('navigate')">
                 <NavSpatialIcon v-if="link.icon" :name="link.icon" :size="20" class="mn-link__icon" />
                 <span>{{ link.label }}</span>
+                <span v-if="link.meta" class="mn-link__meta">{{ link.meta }}</span>
               </NuxtLink>
             </li>
           </ul>
@@ -278,6 +279,7 @@ void props
 .mn-link:active { background: var(--nv-hover); }
 .mn-link:focus-visible { outline: 2px solid var(--nv-ink); outline-offset: -2px; }
 .mn-link__icon { color: var(--nv-secondary); }
+.mn-link__meta { margin-left: auto; font-size: 13px; font-weight: 400; color: var(--nv-tertiary); font-variant-numeric: tabular-nums; }
 
 .mn-chips { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 0; padding: 0; }
 .mn-chip {

@@ -129,10 +129,10 @@ function trackCta(button: string) {
 // ── Which section the current page belongs to (small dot under the label) ──
 const activeSection = computed(() => {
   const p = route.path
-  for (const m of menus) {
-    if (m.groups.some(g => g.links.some(l => l.to === p)) || m.overview?.to === p) return m.id
-  }
-  return null
+  // A section's own landing page wins over a cross-link from another menu.
+  return menus.find(m => m.overview?.to === p)?.id
+    ?? menus.find(m => m.groups.some(g => g.links.some(l => l.to.split('?')[0] === p)))?.id
+    ?? null
 })
 
 // ── Desktop mega menu ──

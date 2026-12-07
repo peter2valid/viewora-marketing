@@ -1,3 +1,5 @@
+import { TOURS, TOUR_INDUSTRIES, tourCount, tourImage, tourUrl, type TourIndustry } from './tours'
+
 // One source for the site header. Desktop mega menus and the phone drill-down
 // both read this, so a new page is added here once and appears in both.
 //
@@ -18,6 +20,8 @@ export interface NavLink {
   icon?: NavIcon
   /** Opens app.viewora.software or a live tour, not a marketing page. */
   external?: boolean
+  /** Small fact on the right, e.g. "4 live tours". */
+  meta?: string
 }
 
 export interface NavGroup {
@@ -64,34 +68,20 @@ export const QUOTE_URL = `${APP_URL}/quote?src=site-header`
 export const LOGIN_URL = `${APP_URL}/login`
 export const REGISTER_URL = `${APP_URL}/register`
 
-// Real, published tours. The same three as /demo; pictures are each tour's
-// own share image (public/images/tours), not stock photos.
-export const NAV_TOURS: NavTour[] = [
-  {
-    name: 'Onyx Apartments',
-    industry: 'Real estate',
-    type: 'Residential walkthrough',
-    href: `${APP_URL}/p/onyx-apartmentshouse-and-homes`,
-    image: '/images/tours/onyx-apartmentshouse-and-homes.jpg',
-    alt: 'Open-air corridor at Onyx Apartments, seen in 360°',
-  },
-  {
-    name: 'Azari Suites',
-    industry: 'Hospitality',
-    type: 'Hotel and suites tour',
-    href: `${APP_URL}/p/azari-suites`,
-    image: '/images/tours/azari-suites.jpg',
-    alt: 'Kitchen in a suite at Azari Suites, seen in 360°',
-  },
-  {
-    name: 'Thika Green Holiday Homes',
-    industry: 'Short-term rentals',
-    type: 'Holiday home tour',
-    href: `${APP_URL}/p/thika-green-holiday-homes`,
-    image: '/images/tours/thika-green-holiday-homes.jpg',
-    alt: 'Street outside Thika Green Holiday Homes, seen in 360°',
-  },
-]
+// The Explore menu shows the tours marked `featured` in utils/tours.ts.
+export const NAV_TOURS: NavTour[] = TOURS.filter(t => t.featured).map(t => ({
+  name: t.name,
+  industry: TOUR_INDUSTRIES[t.industry].label,
+  type: t.type,
+  href: tourUrl(t),
+  image: tourImage(t),
+  alt: t.alt,
+}))
+
+const liveTours = (industry: TourIndustry) => {
+  const n = tourCount(industry)
+  return n ? `${n} live ${n === 1 ? 'tour' : 'tours'}` : undefined
+}
 
 export const NAV_MENUS: NavMenu[] = [
   {
@@ -175,9 +165,9 @@ export const NAV_MENUS: NavMenu[] = [
         label: 'Property and stays',
         style: 'compact',
         links: [
-          { label: 'Real estate', to: '/real-estate-virtual-tours-kenya', icon: 'house' },
-          { label: 'Airbnb and short-lets', to: '/airbnb-virtual-tours-kenya', icon: 'key' },
-          { label: 'Hotels and resorts', to: '/hotel-virtual-tours-kenya', icon: 'bed' },
+          { label: 'Real estate', to: '/real-estate-virtual-tours-kenya', icon: 'house', meta: liveTours('real-estate') },
+          { label: 'Airbnb and short-lets', to: '/airbnb-virtual-tours-kenya', icon: 'key', meta: liveTours('short-term-rentals') },
+          { label: 'Hotels and resorts', to: '/hotel-virtual-tours-kenya', icon: 'bed', meta: liveTours('hospitality') },
         ],
       },
       {
@@ -192,9 +182,10 @@ export const NAV_MENUS: NavMenu[] = [
         label: 'Commercial and leisure',
         style: 'compact',
         links: [
-          { label: 'Car dealerships', to: '/car-dealership-virtual-tours-kenya', icon: 'car' },
-          { label: 'Gyms and fitness', to: '/gym-virtual-tours-kenya', icon: 'gym' },
+          { label: 'Car dealerships', to: '/car-dealership-virtual-tours-kenya', icon: 'car', meta: liveTours('automotive') },
+          { label: 'Gyms and fitness', to: '/gym-virtual-tours-kenya', icon: 'gym', meta: liveTours('fitness') },
           { label: 'Tourism and safari', to: '/tourism-virtual-tours-kenya', icon: 'tourism' },
+          { label: 'Retail and malls', to: '/demo?industry=retail', icon: 'tag', meta: liveTours('retail') },
         ],
       },
     ],
@@ -234,7 +225,7 @@ export const NAV_MENUS: NavMenu[] = [
     feature: {
       eyebrow: 'Live tours',
       headline: 'Step inside.',
-      body: 'Real places, published on Viewora. Each one opens the full tour.',
+      body: `${TOURS.length} real places, published on Viewora. Each one opens the full tour.`,
       cta: { label: 'Explore all tours', to: '/demo' },
     },
   },
@@ -284,6 +275,6 @@ export const FUTURE_NAV_PAGES = [
   '/platform (hub)', '/platform/guided-tours', '/platform/custom-branding', '/platform/hosting',
   '/services/360-video', '/services/google-street-view', '/services/multi-location',
   '/industries (hub)', '/industries/restaurants', '/industries/offices', '/industries/retail',
-  '/industries/events', '/industries/industrial', '/industries/museums',
+  '/industries/events', '/industries/industrial', '/industries/museums', '/retail-virtual-tours-kenya',
   '/case-studies', '/explore/guided-experiences', '/explore/360-videos', '/help', '/docs',
 ]

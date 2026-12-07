@@ -7,6 +7,9 @@
       badge="Airbnb Domination"
     />
 
+    <!-- Real tours from utils/tours.ts -->
+    <SeoRealTours industry="short-term-rentals" heading="A real holiday-home tour we've published" />
+
     <SeoContent>
       <h2>The Game-Changer for Airbnb Marketing in Kenya</h2>
       <p>

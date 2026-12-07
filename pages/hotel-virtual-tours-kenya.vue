@@ -7,6 +7,9 @@
       badge="Hospitality Excellence"
     />
 
+    <!-- Real tours from utils/tours.ts -->
+    <SeoRealTours industry="hospitality" heading="Real hotel and hospitality tours we've published" />
+
     <SeoContent>
       <h2>Hotel Virtual Tours in Kenya and East Africa</h2>
       <p>
