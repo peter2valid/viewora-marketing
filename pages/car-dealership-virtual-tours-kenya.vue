@@ -1,95 +1,76 @@
 <template>
-  <div>
-    <SeoHero
-      quote="vehicles"
-      title="Car Dealership Virtual Tours Kenya | Sell More Cars Online"
-      subtitle="Let serious buyers walk through your showroom, inspect every vehicle in 360°, and arrive ready to buy. The virtual tour solution built for car dealerships in Kenya."
-      badge="Automotive Innovation"
+  <IndustryPage>
+    <IndustryIntro v-bind="P.intro" :quote-industry="P.quoteIndustry" />
+    <IndustryImmersiveExperience
+      :tour="akira"
+      eager
+      start-label="Walk the Akira showroom"
+      caption="A live showroom tour, shot by Viewora."
+      hint="Drag to look around. Tap the arrows on the floor to walk the showroom."
     />
 
-    <!-- Real cars listed on Viewora: the spin itself, not a description of it. -->
+    <IndustrySubnav :label="P.subnavLabel" :quote-industry="P.quoteIndustry" :links="subnav" />
+
+    <!-- Real cars: spins and interiors, loaded only when asked for -->
     <SeoCarSpinShowcase />
 
-    <!-- Real tours from utils/tours.ts -->
+    <IndustryUseCaseShowcase :heading="P.useCases.heading" :items="P.useCases.items" soft flip />
+
+    <IndustryBenefits v-bind="P.benefits" />
+
+    <IndustryEditorial heading="Selling cars online in Kenya">
+      <h3>Buyers start on their phones</h3>
+      <p>
+        Buyers in Nairobi, Mombasa and Eldoret research their next car on their phone long before they visit a yard.
+        A <NuxtLink to="/virtual-tours-kenya">360° virtual tour</NuxtLink> turns that research into a visit to your showroom:
+        they can look over each car from every side, step inside and see the rest of your stock.
+      </p>
+      <h3>New, used, hire and import</h3>
+      <p>
+        New car showrooms can show model variants and trims. Used car dealers can show the real condition of each car to back
+        up the price. Car hire companies can let corporate clients review the fleet before they sign, and importers can show
+        cars waiting in bonded yards.
+      </p>
+      <h3>Standing out on Mombasa Road</h3>
+      <p>
+        With hundreds of dealers competing for the same buyers, a listing with a few flat photos looks like every other one.
+        A tour of the actual car, and of the showroom it sits in, gives buyers a reason to call you first.
+      </p>
+      <h3>Run a marketplace or dealer group?</h3>
+      <p>
+        Add 360° views to every listing on your own site and app. Your system uploads the photos through our API and Viewora
+        builds the view. <NuxtLink to="/partners">See the Viewora Partner API</NuxtLink>.
+      </p>
+    </IndustryEditorial>
+
     <SeoRealTours industry="automotive" heading="More from a real showroom" :exclude="['toyota', 'lexus']" />
 
-    <SeoContent>
-      <h2>The Smartest Way to Sell Cars in Kenya in 2026</h2>
-      <p>
-        Kenya's automotive market is shifting online. Buyers in Nairobi, Mombasa, and Eldoret increasingly research their next vehicle purchase on their phones before ever walking into a showroom. <strong>Viewora</strong> gives your dealership an <span class="highlight">immersive 360° car showroom tour</span>, letting customers inspect every angle of every vehicle from anywhere—day or night.
-      </p>
-      <p>
-        Whether you sell new cars, certified pre-owned vehicles, or run a car hire business, a 360° virtual tour transforms your digital presence into a 24/7 showroom that never closes.
-      </p>
-
-      <h3>Why Car Dealerships Choose Viewora</h3>
-      <ul>
-        <li><strong>Sell to Upcountry Buyers:</strong> Reach customers in Nakuru, Kisumu, and Eldoret who can't easily travel to Nairobi's Industrial Area to browse. Let them do a full walkthrough online and arrive ready to sign.</li>
-        <li><strong>Showcase Interior Details:</strong> Place interactive hotspots on dashboard features, leather upholstery, infotainment systems, and boot space—answer every question before it's asked.</li>
-        <li><strong>Build Trust Before the Test Drive:</strong> A buyer who has already done a virtual inspection tends to arrive at the showroom with more serious intent.</li>
-        <li><strong>Differentiate from OLX and Jiji:</strong> While competitors post a handful of flat photos, your listing has a full immersive walkthrough that commands premium pricing.</li>
-        <li><strong>Fleet and Car Hire Marketing:</strong> Allow corporate clients to inspect your entire rental fleet online and book instantly.</li>
-      </ul>
-
-
-
-      <h2>360° Car Showroom Tours That Convert</h2>
-      <p>
-        A traditional car listing gives you 4–6 photos. A <span class="highlight">360° virtual car tour in Kenya</span> gives your buyer complete spatial awareness—they can spin the car, check the undercarriage details, sit virtually in the driver seat, and examine every panel for blemishes. This level of transparency builds massive buyer confidence.
-      </p>
-      <p>
-        Viewora's platform is optimized for Kenya's mobile networks. Tours load fast on Safaricom and Airtel connections, ensuring no buyer bounces due to slow loading. Your online showroom is always open and always fast.
-      </p>
-
-      <h3>Use Cases for Kenyan Automotive Businesses</h3>
-      <ul>
-        <li><strong>New Car Dealerships:</strong> Showcase model variants, color options, and trim levels in dedicated virtual spaces.</li>
-        <li><strong>Used Car Dealers:</strong> Provide full transparency on vehicle condition to justify your pricing and eliminate trust barriers.</li>
-        <li><strong>Car Hire Companies:</strong> Give corporate clients a virtual fleet inspection to accelerate contract approvals.</li>
-        <li><strong>Car Import Businesses:</strong> Show clients vehicles still in transit or in bonded warehouses with professional tours.</li>
-        <li><strong>Car Auction Houses:</strong> Replace static bid sheets with immersive pre-auction tours that drive higher bids.</li>
-      </ul>
-
-      <h2>How Viewora Works for Your Dealership</h2>
-      <p>
-        Getting started with <NuxtLink to="/virtual-tours-kenya" class="highlight">virtual tours in Kenya</NuxtLink> is simple. Our professional capture team visits your showroom, photographs every vehicle in stunning 360° detail, and delivers fully interactive tours within 48 hours. You embed them on your website, WhatsApp Business, and social media—and start receiving more qualified inquiries immediately.
-      </p>
-
-      <h3>Kenya's Competitive Automotive Market</h3>
-      <p>
-        With hundreds of dealerships competing for the same buyers in Nairobi's Industrial Area and along Mombasa Road, differentiation is everything. <strong>Car dealership virtual tours</strong> are a powerful way to stand out, command attention, and close deals faster in Kenya's fast-moving automotive market.
-      </p>
-
-      <h3>Run a car marketplace or dealer group?</h3>
-      <p>
-        Add 360° car spins to every listing on your own site and app. Your system uploads the photos through our API and Viewora builds the spin. <NuxtLink to="/partners" class="highlight">See the Viewora Partner API</NuxtLink>.
-      </p>
-
-      <h2>Start Your Free Automotive Virtual Tour Today</h2>
-      <p>
-        Give your dealership a 24/7 online showroom. Attract serious buyers, reduce wasted site visits, and sell more cars—all with immersive 360° technology.
-      </p>
-    </SeoContent>
-
-    <SeoFAQ
-      heading="Car Dealership Virtual Tours — FAQ"
-      :faqs="[
-        { q: 'How long does it take to get a virtual tour of my showroom?', a: 'Our capture team photographs every vehicle in 360° and delivers fully interactive tours within 48 hours of the shoot.' },
-        { q: 'Can I add a tour to individual vehicles, not just the whole showroom?', a: 'Yes. Each vehicle can have its own tour with hotspots on the dashboard, upholstery, infotainment system, and boot space, in addition to a full showroom walkthrough.' },
-        { q: 'Can buyers view the tour on WhatsApp?', a: 'Yes. Share a tour link on WhatsApp and it shows a full preview image before the buyer even taps through, which works well for the way most vehicle enquiries happen in Kenya.' },
-        { q: 'Do I need special equipment to photograph my vehicles?', a: 'Any 360° camera works. You can shoot it yourself, or book Viewora\'s capture service and have a professional photograph your showroom for you.' },
-        { q: 'Can I use this for a car hire or fleet business, not just sales?', a: 'Yes. Car hire companies use Viewora to give corporate clients a virtual fleet inspection before renting, which speeds up approvals.' },
-      ]"
+    <IndustryCaptureWorkflow
+      heading="From showroom floor to a published tour."
+      lead="When you book a shoot, our photographer captures the showroom and each car, and we build and publish the tours. You check them before they go live."
     />
 
-    <SeoCTA />
-  </div>
+    <IndustryFaq :heading="P.faqHeading" :faqs="P.faqs" />
+
+    <IndustryContextualCta v-bind="P.cta" :quote-industry="P.quoteIndustry" />
+  </IndustryPage>
 </template>
 
 <script setup lang="ts">
-definePageMeta({
-  layout: 'default'
-})
+import { AUTOMOTIVE as P } from '~/utils/industryPages'
+import { TOURS } from '~/utils/tours'
+
+definePageMeta({ layout: 'default' })
+
+const akira = TOURS.find(t => t.slug === 'akira-showroom')!
+const subnav = [
+  { id: 'experience', label: 'Showroom' },
+  { id: 'vehicles', label: 'Cars' },
+  { id: 'use-cases', label: 'Who it is for' },
+  { id: 'benefits', label: 'Benefits' },
+  { id: 'how-it-works', label: 'How it works' },
+  { id: 'faq', label: 'FAQ' },
+]
 
 useSeoMeta({
   title: 'Car Dealership Virtual Tours Kenya',

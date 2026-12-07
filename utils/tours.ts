@@ -7,11 +7,11 @@
 // https://api.viewora.software/p/<slug>/share), then add a row below.
 //
 // Left out on purpose (Dec 2026): "House" and "shamba" (test tours), the second
-// "Onyx Apartment" (duplicate), "Halcyon Hospital" (draft in the dashboard),
+// "Onyx Apartment" (duplicate),
 // "Lean Energy Solutions" (not public), and "KICC" (its picture carries a
 // "CAMPUS 360" watermark; confirm it is our capture before adding it).
 
-export type TourIndustry = 'real-estate' | 'hospitality' | 'short-term-rentals' | 'automotive' | 'fitness' | 'retail'
+export type TourIndustry = 'real-estate' | 'hospitality' | 'short-term-rentals' | 'automotive' | 'fitness' | 'healthcare' | 'retail'
 
 export interface Tour {
   slug: string
@@ -23,6 +23,8 @@ export interface Tour {
   alt: string
   /** Shown in the Explore menu (keep to six, one per industry where possible). */
   featured?: boolean
+  /** A demonstration tour, not a client's facility. Always labelled as such. */
+  sample?: boolean
 }
 
 export const TOUR_INDUSTRIES: Record<TourIndustry, { label: string; page?: string }> = {
@@ -31,6 +33,7 @@ export const TOUR_INDUSTRIES: Record<TourIndustry, { label: string; page?: strin
   'short-term-rentals': { label: 'Short-term rentals', page: '/airbnb-virtual-tours-kenya' },
   automotive: { label: 'Car dealerships', page: '/car-dealership-virtual-tours-kenya' },
   fitness: { label: 'Gyms and fitness', page: '/gym-virtual-tours-kenya' },
+  healthcare: { label: 'Healthcare', page: '/hospital-virtual-tours-kenya' },
   retail: { label: 'Retail and malls' },
 }
 
@@ -49,6 +52,9 @@ export const TOURS: Tour[] = [
   { slug: 'toyota', name: 'Toyota at Akira', industry: 'automotive', type: 'Car tour', alt: 'A black Toyota SUV in the Akira showroom, seen in 360°' },
   { slug: 'lexus', name: 'Lexus at Akira', industry: 'automotive', type: 'Car tour', alt: 'A white Lexus SUV in the Akira showroom, seen in 360°' },
   { slug: 'tour-18aca03c', name: 'Zelha Spin & Fitness', industry: 'fitness', type: 'Gym', alt: 'Street entrance of Zelha Spin & Fitness, seen in 360°', featured: true },
+  // Sample panoramas assembled into a hospital tour with a guided journey.
+  // Shown as a sample, never as a client facility.
+  { slug: 'halcyon-hospital', name: 'Halcyon Hospital', industry: 'healthcare', type: 'Sample tour with a guided journey', alt: 'Treatment room with a surgical light in the Halcyon Hospital sample tour, seen in 360°', sample: true },
   { slug: 'bbs-mall', name: 'BBS Mall', industry: 'retail', type: 'Shopping mall', alt: 'Front of BBS Mall from the street, seen in 360°', featured: true },
 ]
 

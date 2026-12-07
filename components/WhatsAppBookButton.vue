@@ -4,7 +4,7 @@
     target="_blank"
     rel="noopener noreferrer"
     class="wa-book-btn"
-    :class="{ 'wa-book-btn--outline': variant === 'outline' }"
+    :class="{ 'wa-book-btn--outline': variant === 'outline', 'wa-book-btn--quiet': variant === 'quiet' }"
     @click="track"
   >
     <span class="wa-book-btn__icon">
@@ -12,7 +12,7 @@
     </span>
     <span class="wa-book-btn__text">
       <strong>{{ label }}</strong>
-      <small>{{ sublabel }}</small>
+      <small v-if="variant !== 'quiet'">{{ sublabel }}</small>
     </span>
   </a>
 </template>
@@ -22,7 +22,8 @@ const props = withDefaults(defineProps<{
   message: string
   label?: string
   sublabel?: string
-  variant?: 'solid' | 'outline'
+  /** quiet: a plain bordered button that takes its colour from where it sits. */
+  variant?: 'solid' | 'outline' | 'quiet'
   eventName?: string
 }>(), {
   label: 'Book via WhatsApp',
@@ -68,6 +69,24 @@ function track() {
 .wa-book-btn--outline:hover {
   background: rgba(37, 211, 102, 0.1);
 }
+
+.wa-book-btn--quiet {
+  min-height: 52px;
+  padding: 0 1.25rem;
+  border: 1px solid currentColor;
+  border-color: color-mix(in srgb, currentColor 32%, transparent);
+  border-radius: 14px;
+  background: transparent;
+  color: inherit;
+  font-size: 16px;
+}
+.wa-book-btn--quiet:hover {
+  background: color-mix(in srgb, currentColor 8%, transparent);
+  border-color: color-mix(in srgb, currentColor 50%, transparent);
+  transform: none;
+  opacity: 1;
+}
+.wa-book-btn--quiet strong { font-weight: 600; }
 
 .wa-book-btn__icon {
   display: flex;

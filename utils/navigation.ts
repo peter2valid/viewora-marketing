@@ -225,7 +225,7 @@ export const NAV_MENUS: NavMenu[] = [
     feature: {
       eyebrow: 'Live tours',
       headline: 'Step inside.',
-      body: `${TOURS.length} real places, published on Viewora. Each one opens the full tour.`,
+      body: `${TOURS.filter(t => !t.sample).length} real places, published on Viewora. Each one opens the full tour.`,
       cta: { label: 'Explore all tours', to: '/demo' },
     },
   },

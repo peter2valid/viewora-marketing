@@ -1,7 +1,7 @@
 <template>
   <!-- Real tours for this industry, from utils/tours.ts. Renders nothing when
        we have none yet, rather than filling the gap with stock pictures. -->
-  <section v-if="tours.length" class="section rt" :aria-labelledby="`rt-${industry}`">
+  <section v-if="tours.length" id="projects" class="section rt" :aria-labelledby="`rt-${industry}`">
     <div class="container">
       <div class="rt__head">
         <div>
@@ -21,7 +21,7 @@
               <NuxtImg :src="tourImage(t)" :alt="t.alt" width="600" height="300" fit="cover" format="webp" loading="lazy" class="rt__img" />
               <span class="rt__badge" aria-hidden="true">360°</span>
             </span>
-            <span class="rt__type">{{ t.type }}</span>
+            <span class="rt__type">{{ t.sample ? 'Sample tour' : t.type }}</span>
             <span class="rt__name">
               {{ t.name }}
               <NavSpatialIcon name="arrow-up-right" :size="16" :stroke="1.75" class="rt__arrow" />
@@ -49,6 +49,7 @@ const tours = toursFor(props.industry).filter(t => !props.exclude?.includes(t.sl
 </script>
 
 <style scoped>
+.rt { scroll-margin-top: 150px; }
 .rt__head {
   display: flex;
   align-items: flex-end;
@@ -65,7 +66,7 @@ const tours = toursFor(props.industry).filter(t => !props.exclude?.includes(t.sl
   text-transform: uppercase;
   color: var(--slate);
 }
-.rt__title { margin: 0; font-size: 2rem; font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; max-width: 24ch; }
+.rt__title { margin: 0; font-size: clamp(30px, 3.6vw, 48px); font-weight: 700; letter-spacing: -0.04em; line-height: 1.05; max-width: 20ch; }
 .rt__all {
   display: inline-flex;
   align-items: center;

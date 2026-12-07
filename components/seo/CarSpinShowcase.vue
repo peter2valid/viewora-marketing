@@ -1,9 +1,12 @@
 <template>
-  <section class="section cars" aria-labelledby="cars-title">
-    <div class="container">
-      <div class="cars__head">
-        <h2 id="cars-title" class="cars__title">Try it on a real car</h2>
-        <p class="cars__sub">These cars are live on Viewora. Drag to turn one, zoom in on the details, then step inside.</p>
+  <section id="vehicles" class="ip-section cars" aria-labelledby="cars-title">
+    <div class="ip-wrap">
+      <div class="ip-head ip-head--split">
+        <div>
+          <p class="ip-eyebrow">Vehicle experience</p>
+          <h2 id="cars-title" class="ip-h2">Try it on a real car.</h2>
+        </div>
+        <p class="ip-lead">These cars are live on Viewora. Drag to turn one, zoom in on the details, then step inside.</p>
       </div>
 
       <div class="cars__pick" role="tablist" aria-label="Choose a car">
@@ -42,7 +45,7 @@
           />
           <button v-else type="button" class="cars__poster" :aria-label="`Load the 360° view of the ${c.name}`" @click="load(c.slug)">
             <img
-              v-if="c.image"
+              v-if="c.image && !failed.has(c.slug)"
               :src="c.image"
               :alt="`${c.name}, front view`"
               width="1200"
@@ -51,6 +54,7 @@
               :fetchpriority="i === 0 ? 'high' : 'auto'"
               decoding="async"
               referrerpolicy="no-referrer"
+              @error="failed.add(c.slug)"
             />
             <span class="cars__play">
               <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -78,14 +82,15 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed, reactive, ref } from 'vue'
 
 const APP = 'https://app.viewora.software'
 
 /** The cars shown, in order. Names, pictures and descriptions come from the live listing at build time. */
-const SLUGS: Array<{ slug: string; name: string }> = [
-  { slug: 'toyota', name: 'Toyota' },
-  { slug: 'lexus', name: 'Lexus' },
+const SLUGS: Array<{ slug: string; name: string; local?: string }> = [
+  // Pictures saved in /public load reliably; the rest come from the tour's share image.
+  { slug: 'toyota', name: 'Toyota', local: '/images/tours/toyota.jpg' },
+  { slug: 'lexus', name: 'Lexus', local: '/images/tours/lexus.jpg' },
   { slug: 'jetour-hargeisa', name: 'Jetour G700' },
 ]
 
@@ -110,19 +115,21 @@ const { data } = await useAsyncData('car-showcase', () => Promise.all(SLUGS.map(
     return {
       slug: s.slug,
       name: s.name,
-      image: t.share_image?.url ?? null,
+      image: s.local ?? t.share_image?.url ?? null,
       hasSpin: frames > 0,
       facts: facts || '360° tour',
       description: desc ? (desc.length > 220 ? `${desc.slice(0, 217).replace(/\s+\S*$/, '')}…` : desc) : null,
     }
   } catch {
-    return { slug: s.slug, name: s.name, image: null, hasSpin: true, facts: '360° tour', description: null }
+    return { slug: s.slug, name: s.name, image: s.local ?? null, hasSpin: true, facts: '360° tour', description: null }
   }
 })))
 
 const cars = computed<Car[]>(() => data.value ?? SLUGS.map(s => ({ ...s, image: null, hasSpin: true, facts: '360° tour', description: null })))
 
 const active = ref(0)
+/** Pictures that failed to load are hidden rather than shown broken. */
+const failed = reactive(new Set<string>())
 const loaded = ref(new Set<string>())
 function load(slug: string) { loaded.value = new Set(loaded.value).add(slug) }
 /** Once someone has turned one car, the next one they pick loads straight away. */
@@ -169,35 +176,36 @@ useHead(() => ({
 .cars__pick { display: flex; gap: 0.5rem; margin-bottom: 1rem; overflow-x: auto; scrollbar-width: none; }
 .cars__pick::-webkit-scrollbar { display: none; }
 .cars__tab {
-  flex: none; min-height: 48px; padding: 0 1.125rem; border-radius: 999px; cursor: pointer;
+  flex: none; min-height: 48px; padding: 0 1.125rem; border-radius: 12px; cursor: pointer;
   border: 1px solid var(--border); background: var(--paper); color: var(--ink);
   font: 600 0.9375rem var(--font-sans); transition: border-color 150ms ease, background 150ms ease, transform 120ms ease;
 }
 .cars__tab:hover { border-color: var(--border-sharp); }
 .cars__tab:active { transform: scale(0.97); }
-.cars__tab.is-on { background: var(--ink); border-color: var(--ink); color: var(--paper); }
-.cars__tab:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.cars__tab.is-on { background: #101010; border-color: #101010; color: #fff; }
+.cars__tab:focus-visible { outline: 2px solid #101010; outline-offset: 2px; }
 
 /* Wide enough to look at the car properly, short enough to keep the page moving. */
-.cars__panel { max-width: min(100%, 1000px, calc(70vh * 16 / 9)); }
+.cars__panel { max-width: 100%; }
+.cars { scroll-margin-top: 150px; }
 .cars__stage {
-  position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden;
-  background: #0b0b0c; border: 1px solid var(--border);
+  position: relative; width: 100%; aspect-ratio: 2.1 / 1; border-radius: 22px; overflow: hidden;
+  background: #0b0b0c;
 }
 .cars__frame { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; }
 .cars__poster {
   position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; cursor: pointer; background: #0b0b0c;
-  display: grid; place-items: end center; padding-bottom: 1.25rem;
+  display: grid; place-items: end center; padding-bottom: 1.5rem;
 }
 .cars__poster img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .cars__play {
   position: relative; display: inline-flex; align-items: center; gap: 0.5rem; min-height: 48px; padding: 0 1.25rem;
-  border-radius: 999px; background: var(--accent); color: var(--ink); font: 700 0.9375rem var(--font-sans);
+  border-radius: 16px; background: #101010; color: #fff; font: 600 1rem var(--font-sans); min-height: 56px; padding: 0 1.5rem;
   transition: transform 120ms ease;
 }
-.cars__poster:hover .cars__play { background: var(--primary-hover, #00c972); }
+.cars__poster:hover .cars__play { background: #2a2a2a; }
 .cars__poster:active .cars__play { transform: scale(0.97); }
-.cars__poster:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
+.cars__poster:focus-visible { outline: 3px solid #fff; outline-offset: -6px; }
 
 .cars__info { display: flex; align-items: flex-start; justify-content: space-between; gap: 1.5rem; margin-top: 1rem; }
 .cars__name { margin: 0; font-family: var(--font-display); font-size: 1.25rem; font-weight: 700; color: var(--ink); }
@@ -207,10 +215,9 @@ useHead(() => ({
   flex: none; display: inline-flex; align-items: center; gap: 0.375rem; min-height: 48px; padding: 0 0.25rem;
   color: var(--ink); font-weight: 600; font-size: 0.9375rem; text-decoration: underline; text-underline-offset: 3px;
 }
-.cars__open:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.cars__open:focus-visible { outline: 2px solid #101010; outline-offset: 2px; }
 
 @media (max-width: 640px) {
-  .cars__title { font-size: 1.625rem; }
   .cars__stage { aspect-ratio: 4 / 5; }
   .cars__info { flex-direction: column; gap: 0.25rem; }
 }
