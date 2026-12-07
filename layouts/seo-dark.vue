@@ -19,26 +19,7 @@
   color: #f5f5f5;
 }
 
-/* Override global styles for dark mode */
-:deep(header.nav) {
-  background-color: rgba(5, 5, 5, 0.8) !important;
-  border-bottom: 1px solid var(--border-dark) !important;
-  backdrop-filter: blur(16px) !important;
-}
-
-:deep(.nav-link) {
-  color: #9ca3af !important;
-}
-
-:deep(.nav-link:hover),
-:deep(.nav-link.router-link-active) {
-  color: #ffffff !important;
-}
-
-:deep(.logo) {
-  color: #ffffff !important;
-}
-
+/* Override global styles for dark mode. The header keeps its own white glass. */
 :deep(footer) {
   background-color: #000000 !important;
   border-top: 1px solid var(--border-dark) !important;

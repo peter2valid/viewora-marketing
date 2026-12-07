@@ -59,19 +59,20 @@ const headScripts: object[] = [
     children: JSON.stringify({
       '@context': 'https://schema.org',
       '@type': 'SiteNavigationElement',
+      // The header's top-level destinations (utils/navigation.ts).
       name: [
-        'Product', 'Pricing', 'Blog', 'About', 'Contact',
-        'Virtual Tours Kenya', 'Real Estate Virtual Tours', 'FAQ'
+        'How Viewora Works', '360° Photography Service', 'Virtual Tours Kenya',
+        'Live Tours', 'Blog and Guides', 'Pricing', 'About', 'Contact'
       ],
       url: [
         `${baseUrl}/product`,
-        `${baseUrl}/pricing`,
-        `${baseUrl}/blog`,
-        `${baseUrl}/about`,
-        `${baseUrl}/contact`,
+        `${baseUrl}/360-photography-service-kenya`,
         `${baseUrl}/virtual-tours-kenya`,
-        `${baseUrl}/real-estate-virtual-tours-kenya`,
-        `${baseUrl}/faq`
+        `${baseUrl}/demo`,
+        `${baseUrl}/blog`,
+        `${baseUrl}/pricing`,
+        `${baseUrl}/about`,
+        `${baseUrl}/contact`
       ]
     })
   }
