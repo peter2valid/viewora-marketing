@@ -123,6 +123,18 @@
 import { ref } from 'vue'
 
 const form = ref({ name: '', email: '', subject: '', message: '' })
+
+// Pages can open this form ready for their topic, e.g. /contact?subject=sales&topic=self-hosting
+const route = useRoute()
+const TOPIC_STARTERS: Record<string, string> = {
+  'self-hosting': 'Self-hosting: which tours, and which website or domain they should run on: ',
+}
+onMounted(() => {
+  const subject = String(route.query.subject ?? '')
+  if (['sales', 'support', 'billing', 'other'].includes(subject)) form.value.subject = subject
+  const starter = TOPIC_STARTERS[String(route.query.topic ?? '')]
+  if (starter && !form.value.message) form.value.message = starter
+})
 const submitting = ref(false)
 const submitted = ref(false)
 const formError = ref<string | null>(null)
