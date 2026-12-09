@@ -3,16 +3,16 @@ const CAL_ORIGIN = 'https://app.cal.com'
 
 export const CAL_NAMESPACE = 'meeting-or-consultation'
 export const CAL_LINK = 'viewora/meeting-or-consultation'
-export const CAL_DIRECT_URL = `https://cal.com/${CAL_LINK}`
 export const CAL_BOOKING_COMPLETE_PATH = '/booking-confirmed'
-export const CAL_ELEMENT_CONFIG = JSON.stringify({
+const CAL_MODAL_CONFIG = {
   layout: 'month_view',
   useSlotsViewOnSmallScreen: 'true',
-})
+}
 
 /**
  * Load and initialise Cal only on pages that render a booking trigger.
- * The public URL remains on the trigger as a progressive-enhancement fallback.
+ * Booking controls are buttons, so Cal always opens in-page and never falls
+ * back to navigating away from Viewora.
  */
 export function initCalEmbed() {
   if (typeof window === 'undefined') return
@@ -64,6 +64,7 @@ export function initCalEmbed() {
   Cal('init', CAL_NAMESPACE, { origin: CAL_ORIGIN })
   Cal.config = Cal.config || {}
   Cal.config.forwardQueryParams = true
+  Cal.ns[CAL_NAMESPACE]('preload', { calLink: CAL_LINK })
   Cal.ns[CAL_NAMESPACE]('ui', {
     hideEventTypeDetails: false,
     layout: 'month_view',
@@ -78,4 +79,20 @@ export function initCalEmbed() {
   })
 
   calWindow.__vieworaCalInitialised = true
+}
+
+/**
+ * Queue an in-page modal open, even when the visitor clicks before Cal's
+ * external script has finished loading. There is deliberately no URL fallback.
+ */
+export function openCalEmbed() {
+  if (typeof window === 'undefined') return
+
+  initCalEmbed()
+
+  const Cal = (window as typeof window & { Cal?: any }).Cal
+  Cal?.ns?.[CAL_NAMESPACE]?.('modal', {
+    calLink: CAL_LINK,
+    config: CAL_MODAL_CONFIG,
+  })
 }

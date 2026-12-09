@@ -1,25 +1,19 @@
 <template>
-  <a
+  <button
     v-bind="$attrs"
-    :href="CAL_DIRECT_URL"
-    target="_blank"
-    rel="noopener noreferrer"
-    :data-cal-link="CAL_LINK"
-    :data-cal-namespace="CAL_NAMESPACE"
-    :data-cal-config="CAL_ELEMENT_CONFIG"
-    @click="trackOpen"
+    type="button"
+    aria-haspopup="dialog"
+    data-booking-trigger="cal"
+    @click="openBooking"
   >
     <slot>{{ label }}</slot>
-  </a>
+  </button>
 </template>
 
 <script setup lang="ts">
 import {
-  CAL_DIRECT_URL,
-  CAL_ELEMENT_CONFIG,
-  CAL_LINK,
-  CAL_NAMESPACE,
   initCalEmbed,
+  openCalEmbed,
 } from '~/utils/calEmbed'
 
 defineOptions({ inheritAttrs: false })
@@ -36,10 +30,21 @@ const { $posthog } = useNuxtApp() as any
 
 onMounted(initCalEmbed)
 
-function trackOpen() {
+function openBooking() {
   $posthog?.capture('cal_booking_opened', {
     source: props.source,
     page: route.path,
   })
+
+  openCalEmbed()
 }
 </script>
+
+<style scoped>
+button {
+  appearance: none;
+  border: 0;
+  font: inherit;
+  cursor: pointer;
+}
+</style>
