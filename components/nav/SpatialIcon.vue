@@ -55,6 +55,8 @@ const paths: Record<string, string> = {
   school: '<path d="M2.5 9.5 12 5l9.5 4.5L12 14z"/><path d="M6.5 11.6V16c1.5 1.3 3.5 2 5.5 2s4-.7 5.5-2v-4.4M21.5 9.5V14"/>',
   gym: '<path d="M6.5 7v10M17.5 7v10M3.5 9.5v5M20.5 9.5v5M6.5 12h11"/>',
   hospital: '<rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M12 8v8M8 12h8"/>',
+  building: '<path d="M5 21V5.5A1.5 1.5 0 0 1 6.5 4h11A1.5 1.5 0 0 1 19 5.5V21M3 21h18M9 8h1M14 8h1M9 12h1M14 12h1M10 21v-5h4v5"/>',
+  shapes: '<circle cx="7.5" cy="7.5" r="3.5"/><path d="m16.5 4 4 7h-8z"/><rect x="4" y="14" width="7" height="7" rx="1.5"/><path d="M15 15.5h5.5M17.75 12.75v5.5"/>',
   tourism: '<path d="m3 19 6-9 4 5 2.5-3L21 19z"/><circle cx="16.5" cy="6.5" r="1.8"/>',
   book: '<path d="M12 6.5C10.5 5 8 4.5 4 4.5v14c4 0 6.5.5 8 2 1.5-1.5 4-2 8-2v-14c-4 0-6.5.5-8 2zM12 6.5v14"/>',
   question: '<circle cx="12" cy="12" r="9"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.4 2.4c-.6.3-1 .8-1 1.5v.4"/><path d="M12 16.8v.1"/>',
