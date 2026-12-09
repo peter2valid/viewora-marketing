@@ -13,12 +13,13 @@
             Upload panoramas, connect rooms, and build trust before they visit — free to start, with premium results at a fraction of the cost of platforms like Matterport. Perfect for real estate, hospitality, showrooms, and events.
           </p>
           <div class="hero-actions">
-            <GetPriceButton placement="home" />
-            <NuxtLink to="https://app.viewora.software/register" class="btn btn-outline btn-lg">Start Free — No Card Needed</NuxtLink>
+            <NuxtLink to="https://app.viewora.software/register" class="btn btn-primary btn-lg">Start free</NuxtLink>
+            <CalBookingButton source="home_hero" class="btn btn-outline btn-lg">Book a walkthrough</CalBookingButton>
           </div>
-          <p style="margin-top: 1rem; font-size: 0.8rem; color: var(--text-muted);">✓ Free forever plan &nbsp;&nbsp; ✓ No credit card &nbsp;&nbsp; ✓ Publish in 5 minutes</p>
-          <p style="margin-top: 0.75rem; font-size: 0.85rem; color: var(--text-muted);">
-            Want us to show you around? <NuxtLink to="/request-demo" style="color: var(--ink); font-weight: 600; text-decoration: underline;">Request a demo →</NuxtLink>
+          <p class="hero-proof">Free forever · No card · Publish in 5 minutes</p>
+          <p class="hero-capture-link">
+            Need us to photograph your space?
+            <a href="https://app.viewora.software/quote?src=site-home">Get a capture quote</a>
           </p>
         </div>
         <div style="position: relative; display: flex; align-items: center; justify-content: center; padding: 1rem 0;">
@@ -378,6 +379,33 @@ onMounted(() => {
 </script>
 
 <style scoped>
+.hero-proof {
+  margin-top: 1rem;
+  color: var(--text-muted);
+  font-size: 0.82rem;
+  letter-spacing: -0.01em;
+}
+
+.hero-capture-link {
+  margin-top: 0.75rem;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.hero-capture-link a {
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+.hero-capture-link a:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+  border-radius: 0.15rem;
+}
+
 /* On mobile, .grid-2 stacks in DOM order — read the heading before the
    illustration instead of seeing an image before knowing what it's for. */
 @media (max-width: 767px) {

@@ -1,20 +1,11 @@
 <template>
   <div>
-    <section class="section section-bg">
+    <section class="section section-bg pricing-page">
       <div class="container text-center">
         <h1 class="section-title">Simple, Transparent Pricing</h1>
-        <p class="section-subtitle mb-12" style="max-width: 600px; margin-left: auto; margin-right: auto;">
+        <p class="section-subtitle pricing-intro">
           Free to start, with paid plans a fraction of the cost of alternatives like Matterport. No hidden setup fees or surprise charges.
         </p>
-
-        <!-- The shoot itself is priced by the quote form, from the live rate table -->
-        <div class="shoot-price">
-          <div class="shoot-price__text">
-            <strong>Want us to shoot it for you?</strong>
-            <span>Answer a few questions and see your price in about a minute. No account needed.</span>
-          </div>
-          <GetPriceButton placement="pricing" />
-        </div>
 
         <!-- Toggle -->
         <div class="mb-12" style="display: flex; justify-content: center; align-items: center; gap: 1rem;">
@@ -44,14 +35,14 @@
         </div>
 
         <!-- Enterprise -->
-        <div v-if="enterprisePlan" class="card enterprise-card">
+        <div v-if="enterprisePlan" class="enterprise-card">
           <div class="enterprise-card-text">
-            <h3 class="mb-2">{{ enterprisePlan.name }}</h3>
-            <p class="text-muted" style="margin: 0;">{{ enterprisePlan.description }}</p>
+            <p class="enterprise-kicker">For larger teams</p>
+            <h2>{{ enterprisePlan.name }}</h2>
+            <p>{{ enterprisePlan.description }}</p>
           </div>
           <div class="enterprise-card-cta">
-            <span class="enterprise-price">Custom pricing</span>
-            <NuxtLink to="/contact" class="btn btn-dark" @click="trackPricingCta('enterprise')">{{ enterprisePlan.cta_label }}</NuxtLink>
+            <CalBookingButton source="pricing_enterprise" class="btn btn-primary btn-lg" @click="trackPricingCta('enterprise')">Talk to sales</CalBookingButton>
           </div>
         </div>
 
@@ -142,10 +133,21 @@ useHead({
 </script>
 
 <style scoped>
+.pricing-page .section-title {
+  font-family: 'Outfit', var(--font-sans);
+  font-size: clamp(2.5rem, 6vw, 4.75rem);
+  letter-spacing: -0.055em;
+}
+
+.pricing-intro {
+  max-width: 620px;
+  margin: 1rem auto 3.5rem;
+}
+
 .pricing-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 1.5rem;
+  gap: 2rem;
 }
 
 .enterprise-card {
@@ -155,7 +157,11 @@ useHead({
   gap: 1.5rem;
   flex-wrap: wrap;
   text-align: left;
-  margin-top: 1.5rem;
+  margin-top: 2rem;
+  padding: clamp(1.5rem, 4vw, 2.75rem);
+  border-radius: 1rem;
+  background: var(--ink);
+  color: var(--paper);
 }
 
 .enterprise-card-text {
@@ -163,42 +169,18 @@ useHead({
   min-width: 240px;
 }
 
-.enterprise-card-cta {
-  display: flex;
-  align-items: center;
-  gap: 1.25rem;
-  flex-wrap: wrap;
-}
-
-.enterprise-price {
-  font-weight: 700;
-  color: var(--ink);
-  white-space: nowrap;
-}
+.enterprise-card-text h2 { margin: 0.25rem 0 0.5rem; color: inherit; font-family: 'Outfit', var(--font-sans); font-size: clamp(1.75rem, 3vw, 2.5rem); letter-spacing: -0.035em; }
+.enterprise-card-text > p:last-child { margin: 0; color: var(--slate-light); max-width: 540px; }
+.enterprise-kicker { margin: 0; color: var(--accent); font-size: 0.85rem; font-weight: 600; }
+.enterprise-card-cta { flex-shrink: 0; }
+.enterprise-card .btn { min-width: 150px; }
 
 @media (max-width: 640px) {
   .enterprise-card {
     flex-direction: column;
-    align-items: flex-start;
+    align-items: stretch;
     text-align: left;
   }
-}
-.shoot-price {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  max-width: 760px;
-  margin: 0 auto 3rem;
-  padding: 1.25rem 1.5rem;
-  border: 1px solid var(--border);
-  border-radius: 0.625rem;
-  text-align: left;
-}
-.shoot-price__text { display: grid; gap: 0.25rem; }
-.shoot-price__text span { color: var(--text-muted); font-size: 0.95rem; }
-@media (max-width: 640px) {
-  .shoot-price .btn { width: 100%; justify-content: center; }
+  .enterprise-card .btn { width: 100%; }
 }
 </style>
