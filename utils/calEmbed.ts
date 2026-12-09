@@ -4,6 +4,7 @@ const CAL_ORIGIN = 'https://app.cal.com'
 export const CAL_NAMESPACE = 'meeting-or-consultation'
 export const CAL_LINK = 'viewora/meeting-or-consultation'
 export const CAL_DIRECT_URL = `https://cal.com/${CAL_LINK}`
+export const CAL_BOOKING_COMPLETE_PATH = '/booking-confirmed'
 export const CAL_ELEMENT_CONFIG = JSON.stringify({
   layout: 'month_view',
   useSlotsViewOnSmallScreen: 'true',
@@ -66,6 +67,14 @@ export function initCalEmbed() {
   Cal.ns[CAL_NAMESPACE]('ui', {
     hideEventTypeDetails: false,
     layout: 'month_view',
+  })
+  Cal.ns[CAL_NAMESPACE]('on', {
+    action: 'bookingSuccessfulV2',
+    callback: () => {
+      if (calWindow.location.pathname !== CAL_BOOKING_COMPLETE_PATH) {
+        calWindow.location.assign(CAL_BOOKING_COMPLETE_PATH)
+      }
+    },
   })
 
   calWindow.__vieworaCalInitialised = true

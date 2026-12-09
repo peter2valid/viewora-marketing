@@ -2,6 +2,8 @@
   <a
     v-bind="$attrs"
     :href="CAL_DIRECT_URL"
+    target="_blank"
+    rel="noopener noreferrer"
     :data-cal-link="CAL_LINK"
     :data-cal-namespace="CAL_NAMESPACE"
     :data-cal-config="CAL_ELEMENT_CONFIG"
