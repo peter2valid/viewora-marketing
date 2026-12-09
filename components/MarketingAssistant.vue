@@ -246,7 +246,7 @@ onBeforeUnmount(() => {
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
   cursor: pointer;
   pointer-events: auto;
-  transition: transform 150ms ease, background 150ms ease;
+  transition: transform 150ms ease, background 150ms ease, opacity 150ms ease;
 }
 
 .marketing-assistant__launcher::before {
@@ -584,6 +584,12 @@ onBeforeUnmount(() => {
     bottom: calc(82px + env(safe-area-inset-bottom, 0px));
     width: 54px;
     height: 54px;
+  }
+
+  :global(body.quote-selector-visible .marketing-assistant__launcher) {
+    opacity: 0;
+    transform: translateY(8px) scale(0.96);
+    pointer-events: none;
   }
 
   .marketing-assistant__launcher::before { display: none; }

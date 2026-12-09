@@ -1,5 +1,5 @@
 <template>
-  <section class="qs" aria-labelledby="qs-title">
+  <section ref="sectionEl" class="qs" aria-labelledby="qs-title">
     <div class="container">
       <div class="qs__head">
         <h2 id="qs-title" class="qs__title">What do you want shot?</h2>
@@ -38,6 +38,25 @@ const tiles = [
   { label: 'Something else', industry: '', icon: 'shapes' },
 ]
 
+const sectionEl = ref<HTMLElement | null>(null)
+const selectorVisibleClass = 'quote-selector-visible'
+let visibilityObserver: IntersectionObserver | undefined
+
+onMounted(() => {
+  if (!sectionEl.value || !('IntersectionObserver' in window)) return
+
+  visibilityObserver = new IntersectionObserver(([entry]) => {
+    document.body.classList.toggle(selectorVisibleClass, entry.isIntersecting)
+  }, { threshold: 0.15 })
+
+  visibilityObserver.observe(sectionEl.value)
+})
+
+onBeforeUnmount(() => {
+  visibilityObserver?.disconnect()
+  document.body.classList.remove(selectorVisibleClass)
+})
+
 const hrefFor = (industry: string) => {
   const q = new URLSearchParams({ src: 'site-home-tiles' })
   if (industry) q.set('industry', industry)
@@ -55,7 +74,7 @@ function track(industry: string) {
 .qs__head { display: grid; gap: 0.45rem; margin-bottom: 1.75rem; max-width: 42rem; }
 .qs__title { font-family: var(--font-display); font-size: clamp(1.75rem, 3vw, 2.25rem); font-weight: 800; letter-spacing: -0.04em; line-height: 1.08; color: var(--ink); }
 .qs__lead { max-width: 38rem; font-size: 0.95rem; line-height: 1.55; color: var(--slate); }
-.qs__grid { display: grid; grid-template-columns: 1fr; gap: 0.625rem; list-style: none; padding: 0; margin: 0; }
+.qs__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.625rem; list-style: none; padding: 0; margin: 0; }
 .qs__tile {
   display: grid;
   grid-template-columns: 44px minmax(0, 1fr) 28px;
@@ -98,6 +117,28 @@ function track(industry: string) {
 .qs__tile:active { background: var(--paper-dim); }
 .qs__tile:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 .qs__tile:focus-visible .qs__icon { border-color: var(--accent); background: var(--accent); }
+
+@media (max-width: 619px) {
+  .qs { padding: 2.5rem 0 3rem; }
+  .qs__head { gap: 0.4rem; margin-bottom: 1.25rem; }
+  .qs__title { font-size: 1.65rem; }
+  .qs__lead { font-size: 0.875rem; line-height: 1.5; }
+  .qs__grid { gap: 0.5rem; }
+  .qs__tile {
+    grid-template-columns: 36px minmax(0, 1fr);
+    gap: 0.55rem;
+    min-height: 66px;
+    padding: 0.5rem;
+    border-radius: 0.65rem;
+  }
+  .qs__icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 0.55rem 0.55rem 0.2rem 0.55rem;
+  }
+  .qs__label { font-size: 0.8rem; line-height: 1.2; }
+  .qs__go { display: none; }
+}
 
 @media (min-width: 620px) {
   .qs__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
