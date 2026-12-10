@@ -25,7 +25,11 @@
               <strong>{{ step.title }}</strong>
               <small>{{ step.short }}</small>
             </span>
-            <span v-if="activeIndex === index && inView" class="workflow__progress" aria-hidden="true" />
+            <span
+              v-if="activeIndex === index && inView && !autoplayStopped"
+              class="workflow__progress"
+              aria-hidden="true"
+            />
           </button>
         </div>
 
@@ -67,6 +71,8 @@ const motionDirection = ref(1)
 const sectionRef = ref<HTMLElement | null>(null)
 const inView = ref(false)
 const reducedMotion = ref(false)
+const autoplayStopped = ref(false)
+const rotationDuration = 1000
 let rotationTimer: ReturnType<typeof setTimeout> | undefined
 let sectionObserver: IntersectionObserver | undefined
 
@@ -115,16 +121,20 @@ function clearRotation() {
 
 function scheduleRotation() {
   clearRotation()
-  if (!inView.value || reducedMotion.value) return
+  if (!inView.value || reducedMotion.value || autoplayStopped.value) return
   rotationTimer = setTimeout(() => {
     selectStep((activeIndex.value + 1) % steps.length)
     scheduleRotation()
-  }, 4600)
+  }, rotationDuration)
 }
 
 function selectStep(index: number, fromUser = false) {
+  if (fromUser) {
+    autoplayStopped.value = true
+    clearRotation()
+  }
+
   if (index === activeIndex.value) {
-    if (fromUser) scheduleRotation()
     return
   }
 
@@ -132,7 +142,6 @@ function selectStep(index: number, fromUser = false) {
     ? 1
     : index > activeIndex.value ? 1 : -1
   activeIndex.value = index
-  if (fromUser) scheduleRotation()
 }
 
 onMounted(() => {
@@ -258,7 +267,7 @@ onBeforeUnmount(() => {
   height: 100%;
   background: #00a866;
   transform-origin: left;
-  animation: workflow-progress 4.6s linear both;
+  animation: workflow-progress 1s linear both;
 }
 
 .workflow__step strong,
