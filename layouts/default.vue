@@ -90,6 +90,7 @@ if (!isHome && !isBlogPost) {
     items.push({ '@type': 'ListItem', position: 3, name: slugToName(segments[1]), item: `${baseUrl}${route.path}` })
   }
   headScripts.push({
+    key: 'ld-breadcrumb',
     type: 'application/ld+json',
     children: JSON.stringify({
       '@context': 'https://schema.org',

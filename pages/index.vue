@@ -72,7 +72,7 @@
 <script setup lang="ts">
 import { ref, onActivated, onBeforeUnmount, onMounted } from 'vue'
 useSeoMeta({
-  title: '360° Virtual Tour Software & Photography Kenya | Viewora',
+  title: '360° Virtual Tour Software & Photography Kenya',
   description: 'Create and share interactive 360° virtual tours with Viewora, or book professional capture in Kenya for property, hotels, schools, hospitals, and showrooms.',
   ogTitle: 'Viewora — 360° Virtual Tours and Professional Capture',
   ogDescription: 'Build a guided virtual tour yourself or have Viewora capture and publish your space in Kenya.',

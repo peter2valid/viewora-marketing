@@ -199,7 +199,7 @@ const track = (event: string, props?: Record<string, unknown>) => $posthog?.capt
 onMounted(() => track('selfhost_page_viewed'))
 
 useSeoMeta({
-  title: 'Self-Hosted 360° Virtual Tours on Your Own Servers | Viewora Kenya',
+  title: 'Self-Hosted 360° Virtual Tours on Your Servers',
   description: 'Host Viewora 360° virtual tours on your own website, intranet or cloud, under your own domain. Perpetual license, no call home, optional white-label and sync.',
   ogTitle: 'Viewora self-hosting: your tours, on your own servers',
   ogDescription: 'We shoot and edit the tour. You host a copy that keeps working on your own servers, even without Viewora.',

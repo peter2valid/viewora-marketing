@@ -24,6 +24,7 @@ const props = defineProps<{
 useHead({
   script: [
     {
+      key: 'ld-breadcrumb',
       type: 'application/ld+json',
       children: JSON.stringify({
         '@context': 'https://schema.org',

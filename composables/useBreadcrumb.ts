@@ -43,6 +43,7 @@ export function useBreadcrumb(
   useHead({
     script: [
       {
+        key: 'ld-breadcrumb',
         type: 'application/ld+json',
         innerHTML: JSON.stringify({
           '@context': 'https://schema.org',

@@ -262,7 +262,7 @@ async function submit() {
 
 const PAGE_URL = 'https://viewora.software/partners'
 useSeoMeta({
-  title: 'Virtual Tour API for Property & Car Platforms in Kenya | Viewora Partners',
+  title: 'Virtual Tour API for Property & Car Platforms',
   description: 'Add 360° property tours and car spins to your listing site or app with the Viewora Partner API. Show tours on your website, in your mobile app and in listing cards. Pricing per agent seat.',
   ogTitle: 'Viewora Partner API: 360° tours inside your own product',
   ogDescription: 'Property portals, car marketplaces and agencies can create Viewora tours through an API and show them on their own sites and apps.',

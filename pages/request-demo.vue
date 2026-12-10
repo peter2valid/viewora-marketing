@@ -44,7 +44,7 @@ onMounted(() => {
 })
 
 useSeoMeta({
-  title: 'Book a Demo — Viewora 360° Virtual Tours',
+  title: 'Book a Demo of 360° Virtual Tours',
   description: 'Book a 30-minute Viewora walkthrough and see how interactive 360° tours can work for your property or business.',
 })
 
