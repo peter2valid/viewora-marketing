@@ -80,7 +80,7 @@ useHead({
   }],
 })
 const faqs = [
-  { q: 'Will a virtual tour actually improve my Airbnb bookings?', a: 'Many hosts see a meaningful lift in bookings after adding virtual tours and professional photography. Guests can explore the full space before booking, which tends to increase conversion and reduce last-minute cancellations.' },
+  { q: 'How can a virtual tour support my Airbnb bookings?', a: 'A virtual tour helps guests understand the layout, room relationships, and amenities before booking. That added context can build confidence and reduce questions or surprises, especially for larger or higher-value stays.' },
   { q: 'How do I add a virtual tour to my Airbnb listing?', a: 'After your shoot, you\'ll receive a Viewora tour link. Paste this link into your Airbnb listing description under "About this space." Guests can click it to explore the full 360° tour.' },
   { q: 'How long does an Airbnb photography shoot take?', a: 'A 1BR apartment typically takes 1 hour. A 3BR villa may take 2–3 hours. We work efficiently to minimize disruption to your guests or tenants.' },
   { q: 'Do you offer bulk pricing for multiple Airbnb units?', a: 'Yes. If you manage 3 or more units, contact us for a bulk package starting from KES 20,000 for the full set. Airbnb management companies can arrange monthly packages.' },

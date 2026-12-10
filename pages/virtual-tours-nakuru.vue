@@ -57,7 +57,7 @@
         Nakuru has a unique buyer profile compared to Nairobi or Mombasa. A significant portion of Nakuru property decisions are made by buyers who are physically absent: Nairobi residents considering investment properties, Kenyan diaspora purchasing retirement homes, and upcountry families investing in rental units they will never personally manage. For these buyers, a site visit is not practical — and static photos are not convincing enough to justify a multi-million shilling commitment.
       </p>
       <p>
-        A <span class="highlight">360° virtual tour of a Nakuru property</span> gives these remote buyers the confidence to proceed. They can inspect the ceiling finish in the master bedroom, check the kitchen layout, look out the window at the view, and assess the compound — all before picking up the phone to negotiate. Agents who use Viewora consistently report that virtual-tour enquiries convert into actual viewings at far higher rates than enquiries driven by photos alone.
+        A <span class="highlight">360° virtual tour of a Nakuru property</span> gives remote buyers more context before they enquire. They can inspect the ceiling finish in the master bedroom, check the kitchen layout, look out the window at the view, and assess the compound before deciding whether to arrange a viewing.
       </p>
 
       <h2>Nakuru's Property Market: What the Numbers Say</h2>

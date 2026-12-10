@@ -8,7 +8,7 @@
         </p>
         
         <div style="background: var(--paper-dim); padding: 1.5rem; border-radius: 0.75rem; border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; width: 100%;">
-          <NuxtImg src="/images/home/dollhouse-commercial.png" width="492" height="277" format="webp" loading="lazy" alt="Viewora 3D Virtual Tour" style="max-width: 100%; object-fit: contain; border-radius: 0.375rem; filter: drop-shadow(0 8px 16px rgba(0,0,0,0.08));" />
+          <NuxtImg src="/images/home/dollhouse-commercial.png" width="492" height="277" format="webp" loading="lazy" alt="Interactive Viewora 3D virtual tour of a commercial interior" style="max-width: 100%; object-fit: contain; border-radius: 0.375rem; filter: drop-shadow(0 8px 16px rgba(0,0,0,0.08));" />
         </div>
       </div>
     </section>

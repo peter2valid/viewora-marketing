@@ -45,4 +45,8 @@ useSeoMeta({
   ogUrl: 'https://viewora.software/legal/refund',
   twitterCard: 'summary_large_image',
 })
+
+useHead({
+  link: [{ rel: 'canonical', href: 'https://viewora.software/legal/refund' }],
+})
 </script>

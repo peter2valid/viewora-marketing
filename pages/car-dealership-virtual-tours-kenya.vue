@@ -77,9 +77,15 @@ useSeoMeta({
   description: 'Boost car sales at your Kenyan dealership with 360° virtual showroom tours. Let buyers inspect every vehicle online and arrive ready to buy.',
   ogTitle: 'Car Dealership Virtual Tours Kenya | 24/7 Online Showroom',
   ogDescription: 'The virtual tour solution built for car dealerships in Kenya. Immersive 360° tours that convert online browsers into serious buyers.',
-  ogImage: 'https://viewora.software/og-image.jpg',
+  ogImage: 'https://viewora.software/images/tours/akira-showroom.jpg',
+  ogImageAlt: 'Interactive 360° virtual tour inside Akira car showroom in Kenya',
+  ogImageWidth: 1200,
+  ogImageHeight: 630,
   ogUrl: 'https://viewora.software/car-dealership-virtual-tours-kenya',
   twitterCard: 'summary_large_image',
+  twitterImage: 'https://viewora.software/images/tours/akira-showroom.jpg',
+  twitterImageAlt: 'Interactive 360° virtual tour inside Akira car showroom in Kenya',
+  robots: 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1',
 })
 
 useBreadcrumb('Car Dealership Virtual Tours Kenya', '/car-dealership-virtual-tours-kenya')
@@ -91,16 +97,55 @@ useHead({
       type: 'application/ld+json',
       children: JSON.stringify({
         "@context": "https://schema.org",
-        "@type": "SoftwareApplication",
-        "name": "Viewora Automotive",
-        "applicationCategory": "AutomotiveMarketingApplication",
-        "operatingSystem": "Web",
-        "description": "360° virtual tour software for car dealerships and showrooms in Kenya.",
-        "offers": {
-          "@type": "Offer",
-          "price": "0.00",
-          "priceCurrency": "KES"
-        }
+        "@graph": [
+          {
+            "@type": "ImageObject",
+            "@id": "https://viewora.software/car-dealership-virtual-tours-kenya#primaryimage",
+            "contentUrl": "https://viewora.software/images/tours/akira-showroom.jpg",
+            "width": 1200,
+            "height": 630,
+            "caption": "Akira car showroom in an interactive 360° Viewora virtual tour",
+            "creator": { "@id": "https://viewora.software/#organization" },
+            "copyrightHolder": { "@id": "https://viewora.software/#organization" }
+          },
+          {
+            "@type": "WebPage",
+            "@id": "https://viewora.software/car-dealership-virtual-tours-kenya#webpage",
+            "url": "https://viewora.software/car-dealership-virtual-tours-kenya",
+            "name": "Car Dealership Virtual Tours Kenya",
+            "description": "Interactive 360° virtual showroom and vehicle tours for car dealerships in Kenya.",
+            "isPartOf": { "@id": "https://viewora.software/#website" },
+            "primaryImageOfPage": { "@id": "https://viewora.software/car-dealership-virtual-tours-kenya#primaryimage" },
+            "mainEntity": { "@id": "https://viewora.software/car-dealership-virtual-tours-kenya#service" }
+          },
+          {
+            "@type": "Service",
+            "@id": "https://viewora.software/car-dealership-virtual-tours-kenya#service",
+            "name": "360° virtual tours for car dealerships",
+            "serviceType": "Automotive showroom and vehicle virtual tour creation",
+            "url": "https://viewora.software/car-dealership-virtual-tours-kenya",
+            "provider": { "@id": "https://viewora.software/#organization" },
+            "areaServed": { "@type": "Country", "name": "Kenya" }
+          },
+          {
+            "@type": "SoftwareApplication",
+            "@id": "https://viewora.software/car-dealership-virtual-tours-kenya#software",
+            "name": "Viewora Automotive",
+            "applicationCategory": "BusinessApplication",
+            "applicationSubCategory": "Automotive virtual tour software",
+            "operatingSystem": "Web",
+            "url": "https://viewora.software/car-dealership-virtual-tours-kenya",
+            "description": "360° virtual tour software for car dealerships and showrooms in Kenya.",
+            "image": { "@id": "https://viewora.software/car-dealership-virtual-tours-kenya#primaryimage" },
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "KES",
+              "availability": "https://schema.org/InStock",
+              "url": "https://viewora.software/pricing"
+            }
+          }
+        ]
       })
     }
   ]

@@ -74,9 +74,14 @@ useSeoMeta({
   description: 'Give patients confidence with immersive 360° virtual tours of your Kenyan hospital or clinic. Build trust, reduce anxiety, and attract medical tourism.',
   ogTitle: 'Hospital Virtual Tours Kenya | Healthcare Marketing',
   ogDescription: 'The trusted virtual tour platform for hospitals and clinics in Kenya. Transparent, immersive, patient-focused.',
-  ogImage: 'https://viewora.software/og-image.jpg',
+  ogImage: 'https://viewora.software/images/tours/halcyon-hospital.jpg',
+  ogImageAlt: 'Interactive 360 degree tour of Halcyon Health Care Centre in Kenya',
+  ogImageWidth: 1200,
+  ogImageHeight: 630,
   ogUrl: 'https://viewora.software/hospital-virtual-tours-kenya',
   twitterCard: 'summary_large_image',
+  twitterImage: 'https://viewora.software/images/tours/halcyon-hospital.jpg',
+  twitterImageAlt: 'Interactive 360 degree tour of Halcyon Health Care Centre in Kenya',
 })
 
 useBreadcrumb('Hospital Virtual Tours Kenya', '/hospital-virtual-tours-kenya')

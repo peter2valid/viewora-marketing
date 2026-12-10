@@ -48,6 +48,15 @@ import { defineField, defineType } from 'sanity'
         title: 'Cover Image',
         type: 'image',
         options: { hotspot: true },
+        fields: [
+          defineField({
+            name: 'alt',
+            title: 'Alternative text',
+            type: 'string',
+            description: 'Describe what is visible in the image. Keep it specific and avoid keyword stuffing.',
+            validation: Rule => Rule.required().min(10).max(125),
+          }),
+        ],
       }),
       defineField({
         name: 'body',
@@ -55,7 +64,25 @@ import { defineField, defineType } from 'sanity'
         type: 'array',
         of: [
           { type: 'block' },
-          { type: 'image', options: { hotspot: true } },
+          {
+            type: 'image',
+            options: { hotspot: true },
+            fields: [
+              defineField({
+                name: 'alt',
+                title: 'Alternative text',
+                type: 'string',
+                description: 'Describe what is visible. Keep it specific and avoid keyword stuffing.',
+                validation: Rule => Rule.required().min(10).max(125),
+              }),
+              defineField({
+                name: 'caption',
+                title: 'Caption or credit',
+                type: 'string',
+                validation: Rule => Rule.max(180),
+              }),
+            ],
+          },
         ],
       }),
     ],

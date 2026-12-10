@@ -77,9 +77,14 @@ useSeoMeta({
   description: 'Grow your gym membership in Kenya with 360° virtual fitness studio tours. Showcase your equipment and convert online browsers into paying members.',
   ogTitle: 'Gym Virtual Tours Kenya | Immersive Fitness Marketing',
   ogDescription: 'The virtual tour platform for gyms and fitness studios in Kenya. Build trust, attract members, grow your business.',
-  ogImage: 'https://viewora.software/og-image.jpg',
+  ogImage: 'https://viewora.software/images/tours/zelha-spin-and-fitness.jpg',
+  ogImageAlt: 'Interactive 360 degree tour of Zelha Spin and Fitness gym',
+  ogImageWidth: 1200,
+  ogImageHeight: 630,
   ogUrl: 'https://viewora.software/gym-virtual-tours-kenya',
   twitterCard: 'summary_large_image',
+  twitterImage: 'https://viewora.software/images/tours/zelha-spin-and-fitness.jpg',
+  twitterImageAlt: 'Interactive 360 degree tour of Zelha Spin and Fitness gym',
 })
 
 useBreadcrumb('Gym Virtual Tours Kenya', '/gym-virtual-tours-kenya')

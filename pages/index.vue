@@ -77,11 +77,11 @@ useSeoMeta({
   ogTitle: 'Viewora — 360° Virtual Tours and Professional Capture',
   ogDescription: 'Build a guided virtual tour yourself or have Viewora capture and publish your space in Kenya.',
   ogUrl: 'https://viewora.software',
-  ogImage: 'https://viewora.software/og-image.jpg',
-  ogImageAlt: 'Viewora — Immersive 360° Virtual Tour Experience',
+  ogImage: 'https://viewora.software/images/home/showcase-onyx.webp',
+  ogImageAlt: 'Interactive Viewora 360° tour of Onyx Apartments in Kenya',
   twitterCard: 'summary_large_image',
-  twitterImage: '/og-image.jpg',
-  twitterImageAlt: 'Viewora — Immersive 360° Virtual Tour Experience',
+  twitterImage: 'https://viewora.software/images/home/showcase-onyx.webp',
+  twitterImageAlt: 'Interactive Viewora 360° tour of Onyx Apartments in Kenya',
   twitterTitle: 'Viewora | 360° Virtual Tours and Photography',
   twitterDescription: 'Create a guided 360° tour yourself or book professional capture in Kenya.',
 })
@@ -111,7 +111,7 @@ useHead({
         '@id': 'https://viewora.software/#organization',
         name: 'Viewora',
         url: 'https://viewora.software',
-        logo: 'https://viewora.software/logo.png',
+        logo: 'https://viewora.software/icon-512.png',
         foundingDate: '2024',
         foundingLocation: {
           '@type': 'Place',
@@ -127,11 +127,9 @@ useHead({
           availableLanguage: 'English'
         },
         sameAs: [
-          'https://twitter.com/viewora',
-          'https://www.facebook.com/viewora',
-          'https://www.linkedin.com/company/viewora',
-          'https://www.instagram.com/viewora',
-          'https://clutch.co/profile/viewora'
+          'https://web.facebook.com/profile.php?id=61590019696257',
+          'https://www.instagram.com/vieworasoftware/',
+          'https://www.tiktok.com/@viewora.software'
         ]
       })
     },
@@ -166,11 +164,26 @@ useHead({
       type: 'application/ld+json',
       children: JSON.stringify({
         '@context': 'https://schema.org',
+        '@type': 'ImageObject',
+        '@id': 'https://viewora.software/#primaryimage',
+        contentUrl: 'https://viewora.software/images/home/showcase-onyx.webp',
+        width: 1365,
+        height: 611,
+        caption: 'Interactive 360° virtual tour of Onyx Apartments, published with Viewora',
+        creator: { '@id': 'https://viewora.software/#organization' },
+        copyrightHolder: { '@id': 'https://viewora.software/#organization' }
+      })
+    },
+    {
+      type: 'application/ld+json',
+      children: JSON.stringify({
+        '@context': 'https://schema.org',
         '@type': 'WebPage',
         '@id': 'https://viewora.software/#webpage',
         url: 'https://viewora.software',
         name: '360° Virtual Tour Software and Photography Kenya',
         isPartOf: { '@id': 'https://viewora.software/#website' },
+        primaryImageOfPage: { '@id': 'https://viewora.software/#primaryimage' },
         about: [
           { '@id': 'https://viewora.software/#software' },
           { '@id': 'https://viewora.software/#capture-service' }
@@ -184,7 +197,6 @@ const demoSrc = ref('')
 const demoKey = ref(0)
 const demoReady = ref(false)
 const heroFrame = ref<HTMLIFrameElement | null>(null)
-let tourTimer: ReturnType<typeof setTimeout> | undefined
 let demoReadyTimer: ReturnType<typeof setTimeout> | undefined
 
 function startDemoFallback() {
@@ -200,14 +212,11 @@ function onDemoMessage(event: MessageEvent) {
 }
 
 function queueTour() {
-  if (tourTimer) clearTimeout(tourTimer)
   demoSrc.value = ''
   demoReady.value = false
   if (demoReadyTimer) clearTimeout(demoReadyTimer)
   demoKey.value += 1
-  tourTimer = setTimeout(() => {
-    demoSrc.value = 'https://app.viewora.software/embed/onyx-apartmentshouse-and-homes'
-  }, 350)
+  demoSrc.value = 'https://app.viewora.software/embed/onyx-apartmentshouse-and-homes'
 }
 
 onMounted(() => {
@@ -218,7 +227,6 @@ onActivated(() => {
   if (!demoSrc.value) queueTour()
 })
 onBeforeUnmount(() => {
-  if (tourTimer) clearTimeout(tourTimer)
   if (demoReadyTimer) clearTimeout(demoReadyTimer)
   window.removeEventListener('message', onDemoMessage)
   demoSrc.value = ''
@@ -328,7 +336,7 @@ onBeforeUnmount(() => {
 
 .home-tour-embed { background: #090909; pointer-events: auto; }
 
-.tour-loader-fade-leave-active { transition: opacity 260ms ease; }
+.tour-loader-fade-leave-active { transition: opacity 90ms ease; }
 .tour-loader-fade-leave-to { opacity: 0; }
 
 .hero-proof {

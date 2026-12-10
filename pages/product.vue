@@ -24,7 +24,7 @@
           </div>
           <div class="product-img-col">
             <div class="product-img-wrap">
-              <NuxtImg src="/images/home/hardware-setup.png" width="322" height="276" format="webp" loading="lazy" alt="Upload Panoramas" style="max-width: 100%; max-height: 250px; object-fit: contain; border-radius: 0.25rem; filter: drop-shadow(0 8px 16px rgba(0,0,0,0.08));" />
+              <NuxtImg src="/images/home/hardware-setup.png" width="322" height="276" format="webp" loading="lazy" alt="360° camera, phone, and laptop used to capture and upload panoramic tours" style="max-width: 100%; max-height: 250px; object-fit: contain; border-radius: 0.25rem; filter: drop-shadow(0 8px 16px rgba(0,0,0,0.08));" />
             </div>
           </div>
         </div>
@@ -33,7 +33,7 @@
         <div class="product-step grid-2 mb-12">
           <div class="product-img-col">
             <div class="product-img-wrap">
-              <NuxtImg src="/images/home/white-label-editor.png" width="519" height="277" format="webp" loading="lazy" alt="Visual Editor" style="max-width: 100%; max-height: 250px; object-fit: contain; border-radius: 0.25rem; filter: drop-shadow(0 8px 16px rgba(0,0,0,0.08));" />
+              <NuxtImg src="/images/home/white-label-editor.png" width="519" height="277" format="webp" loading="lazy" alt="Viewora visual editor for connecting rooms in a 360° virtual tour" style="max-width: 100%; max-height: 250px; object-fit: contain; border-radius: 0.25rem; filter: drop-shadow(0 8px 16px rgba(0,0,0,0.08));" />
             </div>
           </div>
           <div class="product-text-col">
@@ -56,7 +56,7 @@
           </div>
           <div class="product-img-col">
             <div class="product-img-wrap">
-              <NuxtImg src="/images/home/tiny-planet-vr.png" width="480" height="270" format="webp" loading="lazy" alt="Publish Virtual Tour" style="max-width: 100%; max-height: 250px; object-fit: contain; border-radius: 0.25rem; filter: drop-shadow(0 8px 16px rgba(0,0,0,0.08));" />
+              <NuxtImg src="/images/home/tiny-planet-vr.webp" width="480" height="270" loading="lazy" alt="Published 360° virtual tour displayed as an interactive tiny planet" style="max-width: 100%; max-height: 250px; object-fit: contain; border-radius: 0.25rem; filter: drop-shadow(0 8px 16px rgba(0,0,0,0.08));" />
             </div>
           </div>
         </div>
@@ -65,7 +65,7 @@
         <div class="product-step grid-2">
           <div class="product-img-col">
             <div class="product-img-wrap">
-              <NuxtImg src="/images/home/cross-platform-hero2.png" width="458" height="277" format="webp" loading="lazy" alt="Share on any device" style="max-width: 100%; max-height: 250px; object-fit: contain; border-radius: 0.25rem; filter: drop-shadow(0 8px 16px rgba(0,0,0,0.08));" />
+              <NuxtImg src="/images/home/cross-platform-hero2.png" width="458" height="277" format="webp" loading="lazy" alt="Viewora virtual tour shared across desktop, tablet, and mobile devices" style="max-width: 100%; max-height: 250px; object-fit: contain; border-radius: 0.25rem; filter: drop-shadow(0 8px 16px rgba(0,0,0,0.08));" />
             </div>
           </div>
           <div class="product-text-col">

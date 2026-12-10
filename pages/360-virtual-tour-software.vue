@@ -78,14 +78,14 @@
             <tr>
               <td>Works with any 360° camera</td>
               <td class="highlight-col">✅ Yes</td>
-              <td>❌ Proprietary hardware</td>
+              <td>Supported capture devices vary</td>
               <td>✅ Yes</td>
               <td>✅ Yes</td>
             </tr>
             <tr>
               <td>Free tier available</td>
               <td class="highlight-col">✅ Yes</td>
-              <td>❌ No</td>
+              <td>Plan availability varies</td>
               <td>✅ Yes (limited)</td>
               <td>✅ Yes (limited)</td>
             </tr>
@@ -106,23 +106,23 @@
             <tr>
               <td>Built-in lead capture</td>
               <td class="highlight-col">✅ Yes</td>
-              <td>❌ No</td>
-              <td>❌ No</td>
-              <td>❌ No</td>
+              <td>Plan or integration dependent</td>
+              <td>Plan dependent</td>
+              <td>Plan dependent</td>
             </tr>
             <tr>
               <td>Optimised for slow connections</td>
               <td class="highlight-col">✅ Yes</td>
-              <td>❌ No</td>
-              <td>❌ No</td>
-              <td>❌ No</td>
+              <td>Delivery varies by model and tour</td>
+              <td>Delivery varies by tour</td>
+              <td>Delivery varies by tour</td>
             </tr>
             <tr>
               <td>Starting price</td>
               <td class="highlight-col">Free</td>
-              <td>$65/month</td>
-              <td>$16/month</td>
-              <td>$8/month</td>
+              <td>See current pricing</td>
+              <td>See current pricing</td>
+              <td>See current pricing</td>
             </tr>
           </tbody>
         </table>
@@ -185,7 +185,7 @@ const faqs = [
   },
   {
     q: 'How is Viewora different from Matterport?',
-    a: 'Matterport requires its own expensive 3D scanner (starting at $4,000) and charges $65/month or more for a subscription. Viewora works with any 360° camera you already own or can rent affordably. Viewora is also significantly faster to learn and is priced for African markets where Matterport is not cost-effective for most professionals.',
+    a: 'Matterport focuses on spatial digital twins and supports several capture workflows, while Viewora focuses on photo-based 360° marketing tours built from compatible equirectangular images. Compare current plans and choose Matterport when measurements or 3D models are essential, or Viewora when you need a focused browser-based walkthrough.',
   },
   {
     q: 'Can viewers see virtual tours on their phone without downloading an app?',

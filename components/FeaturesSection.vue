@@ -51,8 +51,8 @@
               <img
                 :src="project.image"
                 :alt="project.alt"
-                width="1365"
-                height="631"
+                :width="project.width"
+                :height="project.height"
                 loading="lazy"
                 decoding="async"
               />
@@ -99,6 +99,8 @@ type Project = {
   type: string
   image: string
   alt: string
+  width: number
+  height: number
   embedHref: string
 }
 
@@ -115,6 +117,8 @@ const projects: Project[] = [
     type: '360° tour',
     image: '/images/home/showcase-halcyon.webp',
     alt: 'Halcyon Health Care Center reception inside its Viewora guided tour',
+    width: 1365,
+    height: 631,
     embedHref: 'https://app.viewora.software/embed/halcyon-health-care-center',
   },
   {
@@ -129,6 +133,8 @@ const projects: Project[] = [
     type: 'Vehicle spin',
     image: '/images/tours/audi.jpg',
     alt: 'Audi vehicle captured for an interactive Viewora spin',
+    width: 1200,
+    height: 630,
     embedHref: 'https://app.viewora.software/embed/audi',
   },
   {
@@ -143,6 +149,8 @@ const projects: Project[] = [
     type: 'Property tour',
     image: '/images/home/showcase-onyx.webp',
     alt: 'Onyx Apartment exterior and scene navigation in its Viewora tour',
+    width: 1365,
+    height: 611,
     embedHref: 'https://app.viewora.software/embed/onyx-apartmentshouse-and-homes',
   },
   {
@@ -157,6 +165,8 @@ const projects: Project[] = [
     type: '360° + photos',
     image: '/images/home/showcase-zelha.webp',
     alt: 'Zelha gym equipment and scene strip inside its Viewora tour',
+    width: 1365,
+    height: 608,
     embedHref: 'https://app.viewora.software/embed/tour-18aca03c',
   },
 ]

@@ -23,156 +23,162 @@ export default defineNuxtConfig({
 
   sitemap: {
     trailingSlash: false,
-    exclude: ['/login', '/register', '/reset-password', '/viewer/gallery'],
+    exclude: ['/login', '/register', '/reset-password', '/viewer/gallery', '/booking-confirmed'],
     discoverImages: true,
     urls: [
       {
         loc: '/',
-        images: [{ loc: 'https://viewora.software/images/home/cross-platform-hero.png', title: 'Viewora — 360° Virtual Tour Software for Real Estate and Hospitality' }],
+        images: [
+          { loc: 'https://viewora.software/images/home/showcase-onyx.webp' },
+          { loc: 'https://viewora.software/images/home/showcase-halcyon.webp' },
+          { loc: 'https://viewora.software/images/home/showcase-zelha.webp' },
+          { loc: 'https://viewora.software/images/tours/audi.jpg' },
+        ],
       },
       {
         loc: '/product',
-        images: [{ loc: 'https://viewora.software/images/home/white-label-editor.png', title: 'How to Create a 360° Virtual Tour with Viewora' }],
+        images: [{ loc: 'https://viewora.software/images/home/white-label-editor.png' }],
       },
       {
         loc: '/pricing',
-        images: [{ loc: 'https://viewora.software/images/home/tiny-planet-vr.png', title: 'Viewora Pricing Plans — Free, Creator, Professional, Business' }],
+        images: [{ loc: 'https://viewora.software/images/home/tiny-planet-vr.webp' }],
       },
       {
         loc: '/photo-gallery-software',
-        images: [{ loc: 'https://viewora.software/images/gallery/luxury-living-room.png', title: 'Photo Gallery Hosting for Property and Business Listings' }],
+        images: [{ loc: 'https://viewora.software/images/gallery/luxury-living-room.png' }],
       },
       {
         loc: '/demo',
         priority: 0.9,
-        images: [{ loc: 'https://viewora.software/images/home/cross-platform-hero.png', title: 'Live Demo — Real Viewora Tours' }],
+        images: [{ loc: 'https://viewora.software/images/home/cross-platform-hero.png' }],
       },
       {
         loc: '/virtual-tours-kenya',
-        images: [{ loc: 'https://viewora.software/images/home/dollhouse-commercial.png', title: 'Virtual Tours Kenya — 360° Property and Business Marketing' }],
+        images: [{ loc: 'https://viewora.software/images/home/dollhouse-commercial.png' }],
       },
       {
         loc: '/real-estate-virtual-tours-kenya',
-        images: [{ loc: 'https://viewora.software/images/home/plain%20land.png', title: 'Real Estate Virtual Tours Kenya — Property Marketing' }],
+        images: [{ loc: 'https://viewora.software/images/home/plain%20land.png' }],
       },
       {
         loc: '/hotel-virtual-tours-kenya',
-        images: [{ loc: 'https://viewora.software/images/home/cross-platform-hero2.png', title: 'Hotel Virtual Tours Kenya — Hospitality Marketing' }],
+        images: [{ loc: 'https://viewora.software/images/home/cross-platform-hero2.png' }],
       },
       {
         loc: '/airbnb-virtual-tours-kenya',
-        images: [{ loc: 'https://viewora.software/images/home/white-label-editor.png', title: 'Airbnb Virtual Tours Kenya — Short-Term Rental Marketing' }],
+        images: [{ loc: 'https://viewora.software/images/home/white-label-editor.png' }],
       },
       {
         loc: '/car-dealership-virtual-tours-kenya',
-        images: [{ loc: 'https://viewora.software/images/home/car%20dealership.png', title: 'Car Dealership Virtual Tours Kenya — Automotive Marketing' }],
+        images: [
+          { loc: 'https://viewora.software/images/tours/akira-showroom.jpg' },
+          { loc: 'https://viewora.software/images/tours/audi.jpg' },
+          { loc: 'https://viewora.software/images/tours/toyota.jpg' },
+          { loc: 'https://viewora.software/images/tours/lexus.jpg' },
+        ],
       },
       {
         loc: '/school-virtual-tours-kenya',
-        images: [{ loc: 'https://viewora.software/images/home/floorplan-hotspots.png', title: 'School Virtual Tours Kenya — Education Institution Marketing' }],
+        images: [{ loc: 'https://viewora.software/images/home/floorplan-hotspots.png' }],
       },
       {
         loc: '/gym-virtual-tours-kenya',
-        images: [{ loc: 'https://viewora.software/images/home/dollhouse-commercial.png', title: 'Gym Virtual Tours Kenya — Fitness Centre Marketing' }],
+        images: [{ loc: 'https://viewora.software/images/home/dollhouse-commercial.png' }],
       },
       {
         loc: '/hospital-virtual-tours-kenya',
-        images: [{ loc: 'https://viewora.software/images/home/floorplan-hotspots.png', title: 'Hospital Virtual Tours Kenya — Healthcare Facility Marketing' }],
+        images: [{ loc: 'https://viewora.software/images/home/floorplan-hotspots.png' }],
       },
       {
         loc: '/tourism-virtual-tours-kenya',
-        images: [{ loc: 'https://viewora.software/images/home/tiny-planet-vr.png', title: 'Tourism Virtual Tours Kenya — Travel and Safari Marketing' }],
+        images: [{ loc: 'https://viewora.software/images/home/tiny-planet-vr.webp' }],
       },
       {
         loc: '/virtual-tours-nairobi',
-        images: [{ loc: 'https://viewora.software/images/home/plain%20land.png', title: 'Virtual Tours Nairobi — 360° Property Marketing in Nairobi' }],
+        images: [{ loc: 'https://viewora.software/images/home/plain%20land.png' }],
       },
       {
         loc: '/virtual-tours-mombasa',
-        images: [{ loc: 'https://viewora.software/images/home/cross-platform-hero2.png', title: 'Virtual Tours Mombasa — 360° Property and Hospitality Marketing' }],
+        images: [{ loc: 'https://viewora.software/images/home/cross-platform-hero2.png' }],
       },
       {
         loc: '/virtual-tours-kisumu',
-        images: [{ loc: 'https://viewora.software/images/home/dollhouse-commercial.png', title: 'Virtual Tours Kisumu — 360° Property Marketing in Western Kenya' }],
+        images: [{ loc: 'https://viewora.software/images/home/dollhouse-commercial.png' }],
       },
       {
         loc: '/virtual-tours-nakuru',
-        images: [{ loc: 'https://viewora.software/images/home/plain%20land.png', title: 'Virtual Tours Nakuru — 360° Property and Tourism Marketing' }],
+        images: [{ loc: 'https://viewora.software/images/home/plain%20land.png' }],
       },
       {
         loc: '/virtual-tours-eldoret',
-        images: [{ loc: 'https://viewora.software/images/home/cross-platform-hero.png', title: 'Virtual Tours Eldoret — 360° Property Marketing in North Rift' }],
+        images: [{ loc: 'https://viewora.software/images/home/cross-platform-hero.png' }],
       },
       {
         loc: '/virtual-tours-africa',
-        images: [{ loc: 'https://viewora.software/images/home/cross-platform-hero.png', title: 'Virtual Tours Africa — 360° Property Marketing Across Africa' }],
+        images: [{ loc: 'https://viewora.software/images/home/cross-platform-hero.png' }],
       },
       {
         loc: '/virtual-tours-east-africa',
-        images: [{ loc: 'https://viewora.software/images/home/dollhouse-commercial.png', title: 'Virtual Tours East Africa — 360° Property Marketing' }],
+        images: [{ loc: 'https://viewora.software/images/home/dollhouse-commercial.png' }],
       },
       {
         loc: '/360-virtual-tour-software',
-        images: [{ loc: 'https://viewora.software/images/home/white-label-editor.png', title: '360° Virtual Tour Software — Create and Share Immersive Tours' }],
-      },
-      {
-        loc: '/360-virtual-tour-africa',
-        images: [{ loc: 'https://viewora.software/images/home/tiny-planet-vr.png', title: '360° Virtual Tours Africa — Immersive Marketing Platform' }],
+        images: [{ loc: 'https://viewora.software/images/home/white-label-editor.png' }],
       },
       {
         loc: '/about',
-        images: [{ loc: 'https://viewora.software/images/home/cross-platform-hero.png', title: 'About Viewora — Virtual Tour Platform Built in Kenya, Used Worldwide' }],
+        images: [{ loc: 'https://viewora.software/images/home/cross-platform-hero.png' }],
       },
       {
         loc: '/blog',
-        images: [{ loc: 'https://viewora.software/images/home/white-label-editor.png', title: 'Viewora Blog — Virtual Tour Tips and Guides' }],
+        images: [{ loc: 'https://viewora.software/images/home/white-label-editor.png' }],
       },
       {
         loc: '/faq',
-        images: [{ loc: 'https://viewora.software/images/home/cross-platform-hero.png', title: 'Virtual Tour FAQ — Everything You Need to Know' }],
+        images: [{ loc: 'https://viewora.software/images/home/cross-platform-hero.png' }],
       },
       {
         loc: '/what-is-a-virtual-tour',
-        images: [{ loc: 'https://viewora.software/images/home/tiny-planet-vr.png', title: 'What Is a Virtual Tour? Complete Guide' }],
+        images: [{ loc: 'https://viewora.software/images/home/tiny-planet-vr.webp' }],
       },
       {
         loc: '/benefits-of-virtual-tours',
-        images: [{ loc: 'https://viewora.software/images/home/dollhouse-commercial.png', title: 'Benefits of Virtual Tours for Your Business' }],
+        images: [{ loc: 'https://viewora.software/images/home/dollhouse-commercial.png' }],
       },
       {
         loc: '/virtual-tours-vs-photos',
-        images: [{ loc: 'https://viewora.software/images/home/plain%20land.png', title: 'Virtual Tours vs Photos — Which Sells Faster?' }],
+        images: [{ loc: 'https://viewora.software/images/home/plain%20land.png' }],
       },
       // ── Capture Service pages ──────────────────────────────────────────────
       {
         loc: '/360-photography-service-kenya',
         priority: 0.9,
-        images: [{ loc: 'https://viewora.software/images/home/hardware-setup.png', title: '360° Photography Service Kenya — Professional Virtual Tour Capture' }],
+        images: [{ loc: 'https://viewora.software/images/home/hardware-setup.png' }],
       },
       {
         loc: '/virtual-tour-photographer-kenya',
         priority: 0.9,
-        images: [{ loc: 'https://viewora.software/images/home/hardware-setup.png', title: 'Virtual Tour Photographer Kenya — Hire a 360° Pro Near You' }],
+        images: [{ loc: 'https://viewora.software/images/home/hardware-setup.png' }],
       },
       {
         loc: '/360-photography-nairobi',
         priority: 0.85,
-        images: [{ loc: 'https://viewora.software/images/home/hardware-setup.png', title: '360° Photography Nairobi — Virtual Tour Photographer' }],
+        images: [{ loc: 'https://viewora.software/images/home/hardware-setup.png' }],
       },
       {
         loc: '/360-photography-mombasa',
         priority: 0.85,
-        images: [{ loc: 'https://viewora.software/images/home/hardware-setup.png', title: '360° Photography Mombasa & Diani — Virtual Tour Photographer' }],
+        images: [{ loc: 'https://viewora.software/images/home/hardware-setup.png' }],
       },
       {
         loc: '/real-estate-photography-kenya',
         priority: 0.85,
-        images: [{ loc: 'https://viewora.software/images/home/plain%20land.png', title: 'Real Estate Photography Kenya — 360° Property Photographer' }],
+        images: [{ loc: 'https://viewora.software/images/home/plain%20land.png' }],
       },
       {
         loc: '/airbnb-photography-kenya',
         priority: 0.85,
-        images: [{ loc: 'https://viewora.software/images/home/cross-platform-hero2.png', title: 'Airbnb Photography Kenya — 360° Virtual Tour for Short-Let' }],
+        images: [{ loc: 'https://viewora.software/images/home/cross-platform-hero2.png' }],
       },
     ],
   },
@@ -212,17 +218,22 @@ export default defineNuxtConfig({
 
   nitro: {
     prerender: {
-      failOnError: false,
+      failOnError: true,
     },
     routeRules: {
       '/**': { 
         headers: { 
-          'X-Robots-Tag': 'index, follow',
+          'X-Robots-Tag': 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1',
           'X-Frame-Options': 'DENY',
           'X-Content-Type-Options': 'nosniff',
           'Referrer-Policy': 'strict-origin-when-cross-origin'
         } 
       },
+      '/login': { headers: { 'X-Robots-Tag': 'noindex, nofollow' } },
+      '/register': { headers: { 'X-Robots-Tag': 'noindex, nofollow' } },
+      '/reset-password': { headers: { 'X-Robots-Tag': 'noindex, nofollow' } },
+      '/viewer/**': { headers: { 'X-Robots-Tag': 'noindex, nofollow' } },
+      '/booking-confirmed': { headers: { 'X-Robots-Tag': 'noindex, nofollow' } },
     },
   },
 
@@ -241,6 +252,7 @@ export default defineNuxtConfig({
           name: 'description',
           content: 'Create, host, and share interactive 360° virtual tours in minutes. The professional platform for real estate, hospitality, automotive, and retail spaces.',
         },
+        { name: 'robots', content: 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1' },
         // Default Open Graph — individual pages override with useSeoMeta
         { property: 'og:type', content: 'website' },
         { property: 'og:site_name', content: 'Viewora' },
@@ -250,7 +262,6 @@ export default defineNuxtConfig({
         { property: 'og:locale', content: 'en_US' },
         // Default Twitter Card
         { name: 'twitter:card', content: 'summary_large_image' },
-        { name: 'twitter:site', content: '@viewora' },
         { name: 'twitter:image', content: 'https://viewora.software/og-image.jpg' },
       ],
       link: [

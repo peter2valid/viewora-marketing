@@ -54,10 +54,15 @@ useSeoMeta({
   title: 'Airbnb Virtual Tours Kenya | Book More Guests',
   description: 'Maximize your Airbnb bookings in Kenya with Viewora. Immersive 360° virtual tours built to build guest trust and increase occupancy in Nairobi and Diani.',
   ogTitle: 'Airbnb Virtual Tours Kenya | Boost Your Bookings',
-  ogDescription: 'The ultimate marketing tool for Kenyan Airbnb hosts. Join the top 1% today.',
-  ogImage: 'https://viewora.software/og-image.jpg',
+  ogDescription: 'Let guests explore the layout and amenities of a Kenyan short-stay property before they book.',
+  ogImage: 'https://viewora.software/images/tours/thika-green-holiday-homes.jpg',
+  ogImageAlt: 'Interactive 360 degree tour of a Kenyan holiday home',
+  ogImageWidth: 1200,
+  ogImageHeight: 630,
   ogUrl: 'https://viewora.software/airbnb-virtual-tours-kenya',
   twitterCard: 'summary_large_image',
+  twitterImage: 'https://viewora.software/images/tours/thika-green-holiday-homes.jpg',
+  twitterImageAlt: 'Interactive 360 degree tour of a Kenyan holiday home',
 })
 
 useBreadcrumb('Airbnb Virtual Tours Kenya', '/airbnb-virtual-tours-kenya')

@@ -73,9 +73,14 @@ useSeoMeta({
   description: 'Boost your real estate sales in Kenya with Viewora. Create immersive 360° virtual tours that attract international and local buyers and renters instantly.',
   ogTitle: 'Real Estate Virtual Tours Kenya | Sell Units Faster',
   ogDescription: 'The professional choice for Kenyan real estate agencies. Immersive tours that close deals.',
-  ogImage: 'https://viewora.software/og-image.jpg',
+  ogImage: 'https://viewora.software/images/tours/kings-boma-estate-7th-floor-unit.jpg',
+  ogImageAlt: 'Interactive 360 degree tour of Kings Boma Estate in Kenya',
+  ogImageWidth: 1200,
+  ogImageHeight: 630,
   ogUrl: 'https://viewora.software/real-estate-virtual-tours-kenya',
   twitterCard: 'summary_large_image',
+  twitterImage: 'https://viewora.software/images/tours/kings-boma-estate-7th-floor-unit.jpg',
+  twitterImageAlt: 'Interactive 360 degree tour of Kings Boma Estate in Kenya',
 })
 
 useBreadcrumb('Real Estate Virtual Tours Kenya', '/real-estate-virtual-tours-kenya')

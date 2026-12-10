@@ -15,6 +15,8 @@
               :width="client.width"
               height="120"
               :style="{ '--logo-height': `${client.h}px` }"
+              loading="lazy"
+              fetchpriority="low"
               decoding="async"
             />
           </li>
@@ -27,6 +29,8 @@
               :width="client.width"
               height="120"
               :style="{ '--logo-height': `${client.h}px` }"
+              loading="lazy"
+              fetchpriority="low"
               decoding="async"
             />
           </li>

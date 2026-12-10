@@ -24,7 +24,7 @@
         >{{ c.name }}</button>
       </div>
 
-      <div
+      <figure
         v-for="(c, i) in cars"
         v-show="i === active"
         :id="`car-panel-${c.slug}`"
@@ -47,11 +47,11 @@
             <img
               v-if="c.image && !failed.has(c.slug)"
               :src="c.image"
-              :alt="`${c.name}, front view`"
+              :alt="`${c.name} vehicle in an interactive 360° virtual tour for a Kenya car dealership`"
               width="1200"
               height="630"
-              :loading="i === 0 ? 'eager' : 'lazy'"
-              :fetchpriority="i === 0 ? 'high' : 'auto'"
+              loading="lazy"
+              fetchpriority="auto"
               decoding="async"
               referrerpolicy="no-referrer"
               @error="failed.add(c.slug)"
@@ -65,7 +65,7 @@
           </button>
         </div>
 
-        <div class="cars__info">
+        <figcaption class="cars__info">
           <div>
             <h3 class="cars__name">{{ c.name }}</h3>
             <p class="cars__facts">{{ c.facts }}</p>
@@ -75,8 +75,8 @@
             Open full screen
             <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg>
           </a>
-        </div>
-      </div>
+        </figcaption>
+      </figure>
     </div>
   </section>
 </template>
@@ -85,6 +85,7 @@
 import { computed, reactive, ref } from 'vue'
 
 const APP = 'https://app.viewora.software'
+const PAGE = 'https://viewora.software/car-dealership-virtual-tours-kenya'
 
 /** The cars shown, in order. Names, pictures and descriptions come from the live listing at build time. */
 const SLUGS: Array<{ slug: string; name: string; local?: string }> = [
@@ -126,6 +127,7 @@ const { data } = await useAsyncData('car-showcase', () => Promise.all(SLUGS.map(
 })))
 
 const cars = computed<Car[]>(() => data.value ?? SLUGS.map(s => ({ ...s, image: null, hasSpin: true, facts: '360° tour', description: null })))
+const absoluteImageUrl = (image: string) => image.startsWith('http') ? image : `https://viewora.software${image}`
 
 const active = ref(0)
 /** Pictures that failed to load are hidden rather than shown broken. */
@@ -151,12 +153,22 @@ useHead(() => ({
       itemListElement: cars.value.map((c, i) => ({
         '@type': 'ListItem',
         position: i + 1,
-        url: `${APP}/spin/${c.slug}`,
+        url: `${PAGE}#car-panel-${c.slug}`,
         item: {
           '@type': 'Car',
+          '@id': `${PAGE}#vehicle-${c.slug}`,
           name: c.name,
-          url: `${APP}/spin/${c.slug}`,
-          ...(c.image ? { image: c.image } : {}),
+          url: `${PAGE}#car-panel-${c.slug}`,
+          mainEntityOfPage: `${PAGE}#car-panel-${c.slug}`,
+          ...(c.image ? {
+            image: {
+              '@type': 'ImageObject',
+              contentUrl: absoluteImageUrl(c.image),
+              caption: `${c.name} vehicle shown in an interactive 360° Viewora tour`,
+              creator: { '@id': 'https://viewora.software/#organization' },
+              copyrightHolder: { '@id': 'https://viewora.software/#organization' },
+            },
+          } : {}),
           ...(c.description ? { description: c.description } : {}),
         },
       })),
@@ -186,7 +198,7 @@ useHead(() => ({
 .cars__tab:focus-visible { outline: 2px solid #101010; outline-offset: 2px; }
 
 /* Wide enough to look at the car properly, short enough to keep the page moving. */
-.cars__panel { max-width: 100%; }
+.cars__panel { max-width: 100%; margin: 0; }
 .cars { scroll-margin-top: 150px; }
 .cars__stage {
   position: relative; width: 100%; aspect-ratio: 2.1 / 1; border-radius: 22px; overflow: hidden;

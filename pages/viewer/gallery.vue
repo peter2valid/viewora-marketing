@@ -68,6 +68,7 @@ const shareGallery = () => {
 }
 
 useSeoMeta({
+  robots: 'noindex, nofollow',
   title: 'Gallery Viewer | Immersive 2D Showcase',
   description: 'Experience property photography in a stunning, interactive 3D circular gallery.',
   ogTitle: 'Viewora Gallery — Immersive 2D Experience',

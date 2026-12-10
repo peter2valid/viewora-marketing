@@ -19,6 +19,10 @@
             :aria-selected="activeIndex === index"
             :aria-controls="`workflow-panel-${index}`"
             @click="selectStep(index, true)"
+            @pointerdown="beginHold"
+            @pointerup="endHold"
+            @pointercancel="endHold"
+            @pointerleave="endHold"
           >
             <span class="workflow__number">{{ index + 1 }}</span>
             <span>
@@ -26,7 +30,7 @@
               <small>{{ step.short }}</small>
             </span>
             <span
-              v-if="activeIndex === index && inView && !autoplayStopped"
+              v-if="activeIndex === index && inView && !interactionPaused"
               class="workflow__progress"
               aria-hidden="true"
             />
@@ -49,6 +53,7 @@
                   :height="activeStep.height"
                   format="webp"
                   loading="lazy"
+                  decoding="async"
                 />
               </div>
               <div class="workflow__panel-copy" aria-live="polite">
@@ -71,9 +76,12 @@ const motionDirection = ref(1)
 const sectionRef = ref<HTMLElement | null>(null)
 const inView = ref(false)
 const reducedMotion = ref(false)
-const autoplayStopped = ref(false)
-const rotationDuration = 1000
+const interactionPaused = ref(false)
+const rotationDuration = 2000
+const resumeDelay = 3000
+let holding = false
 let rotationTimer: ReturnType<typeof setTimeout> | undefined
+let resumeTimer: ReturnType<typeof setTimeout> | undefined
 let sectionObserver: IntersectionObserver | undefined
 
 const steps = [
@@ -119,9 +127,14 @@ function clearRotation() {
   rotationTimer = undefined
 }
 
+function clearResume() {
+  if (resumeTimer) clearTimeout(resumeTimer)
+  resumeTimer = undefined
+}
+
 function scheduleRotation() {
   clearRotation()
-  if (!inView.value || reducedMotion.value || autoplayStopped.value) return
+  if (!inView.value || reducedMotion.value || interactionPaused.value) return
   rotationTimer = setTimeout(() => {
     selectStep((activeIndex.value + 1) % steps.length)
     scheduleRotation()
@@ -129,10 +142,7 @@ function scheduleRotation() {
 }
 
 function selectStep(index: number, fromUser = false) {
-  if (fromUser) {
-    autoplayStopped.value = true
-    clearRotation()
-  }
+  if (fromUser) pauseForInteraction()
 
   if (index === activeIndex.value) {
     return
@@ -142,6 +152,29 @@ function selectStep(index: number, fromUser = false) {
     ? 1
     : index > activeIndex.value ? 1 : -1
   activeIndex.value = index
+}
+
+function beginHold() {
+  holding = true
+  interactionPaused.value = true
+  clearRotation()
+  clearResume()
+}
+
+function endHold() {
+  if (!holding) return
+  holding = false
+  pauseForInteraction()
+}
+
+function pauseForInteraction() {
+  interactionPaused.value = true
+  clearRotation()
+  clearResume()
+  resumeTimer = setTimeout(() => {
+    interactionPaused.value = false
+    scheduleRotation()
+  }, resumeDelay)
 }
 
 onMounted(() => {
@@ -164,6 +197,7 @@ onMounted(() => {
 
 onBeforeUnmount(() => {
   clearRotation()
+  clearResume()
   sectionObserver?.disconnect()
 })
 </script>
@@ -267,7 +301,7 @@ onBeforeUnmount(() => {
   height: 100%;
   background: #00a866;
   transform-origin: left;
-  animation: workflow-progress 1s linear both;
+  animation: workflow-progress 2s linear both;
 }
 
 .workflow__step strong,

@@ -10,16 +10,25 @@
 
             <div style="display: flex; align-items: center; justify-content: center; gap: 0.5rem; color: var(--text-muted); font-size: 0.875rem;">
               <span>Published on {{ new Date(post.date).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }) }}</span>
+              <span v-if="post._updatedAt && post._updatedAt.slice(0, 10) !== post.date">&bull; Updated {{ new Date(post._updatedAt).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }) }}</span>
               <span v-if="post.author">&bull; By {{ post.author }}</span>
             </div>
           </div>
 
           <div v-if="post.image" class="mb-12" style="border-radius: 1rem; overflow: hidden; box-shadow: var(--shadow-lg);">
-            <img :src="post.image" :alt="post.title" fetchpriority="high" style="width: 100%; height: auto; max-height: 500px; object-fit: cover; display: block;">
+            <img
+              :src="post.image"
+              :alt="post.imageAlt || post.title"
+              :width="post.imageWidth || undefined"
+              :height="post.imageHeight || undefined"
+              fetchpriority="high"
+              decoding="async"
+              style="width: 100%; height: auto; max-height: 500px; object-fit: cover; display: block;"
+            >
           </div>
 
           <div class="prose prose-slate max-w-none" style="font-size: 1.125rem; line-height: 1.8; color: var(--text-secondary);">
-            <PortableText :value="post.body" />
+            <PortableText :value="post.body" :components="portableComponents" />
           </div>
 
           <div class="mt-16 pt-8 text-center" style="border-top: 1px solid var(--border-color);">
@@ -47,6 +56,7 @@
 <script setup lang="ts">
 import { PortableText } from '@portabletext/vue'
 import { sanityClient } from '~/composables/useSanityClient'
+import PortableImage from '~/components/blog/PortableImage.vue'
 
 const route = useRoute()
 const baseUrl = 'https://viewora.software'
@@ -58,9 +68,21 @@ const { data: post } = await useAsyncData(`blog-${route.params.slug}`, () =>
       "slug": slug.current,
       description,
       date,
+      _updatedAt,
       author,
       "image": image.asset->url,
-      body
+      "imageAlt": image.alt,
+      "imageWidth": image.asset->metadata.dimensions.width,
+      "imageHeight": image.asset->metadata.dimensions.height,
+      body[]{
+        ...,
+        _type == "image" => {
+          ...,
+          "url": asset->url,
+          "width": asset->metadata.dimensions.width,
+          "height": asset->metadata.dimensions.height
+        }
+      }
     }
   `, { slug: route.params.slug as string })
 )
@@ -74,12 +96,15 @@ if (post.value) {
     ogTitle: post.value.title,
     ogDescription: post.value.description,
     ogImage: post.value.image || 'https://viewora.software/og-image.jpg',
-    ogImageAlt: post.value.title,
+    ogImageAlt: post.value.imageAlt || post.value.title,
     ogUrl: postUrl,
     ogType: 'article',
+    articlePublishedTime: post.value.date,
+    articleModifiedTime: post.value._updatedAt || post.value.date,
     twitterCard: 'summary_large_image',
     twitterImage: post.value.image || 'https://viewora.software/og-image.jpg',
-    twitterImageAlt: post.value.title,
+    twitterImageAlt: post.value.imageAlt || post.value.title,
+    robots: 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1',
   })
 
   useHead({
@@ -92,19 +117,28 @@ if (post.value) {
           '@type': 'BlogPosting',
           headline: post.value.title,
           description: post.value.description,
-          image: post.value.image,
+          image: post.value.image ? {
+            '@type': 'ImageObject',
+            contentUrl: post.value.image,
+            caption: post.value.imageAlt || post.value.title,
+            ...(post.value.imageWidth ? { width: post.value.imageWidth } : {}),
+            ...(post.value.imageHeight ? { height: post.value.imageHeight } : {}),
+            creator: { '@type': 'Organization', name: 'Viewora', url: baseUrl },
+          } : undefined,
           datePublished: post.value.date,
-          dateModified: post.value.date,
+          dateModified: post.value._updatedAt || post.value.date,
           author: {
             '@type': 'Organization',
+            '@id': 'https://viewora.software/#organization',
             name: post.value.author || 'The Viewora Team',
             url: baseUrl
           },
           publisher: {
             '@type': 'Organization',
+            '@id': 'https://viewora.software/#organization',
             name: 'Viewora',
             url: baseUrl,
-            logo: { '@type': 'ImageObject', url: `${baseUrl}/logo.png` }
+            logo: { '@type': 'ImageObject', url: `${baseUrl}/icon-512.png`, width: 512, height: 512 }
           },
           url: postUrl,
           mainEntityOfPage: { '@type': 'WebPage', '@id': postUrl }
@@ -124,5 +158,11 @@ if (post.value) {
       }
     ]
   })
+}
+
+const portableComponents = {
+  types: {
+    image: PortableImage,
+  },
 }
 </script>

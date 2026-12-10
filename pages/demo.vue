@@ -148,9 +148,14 @@ useSeoMeta({
   description: `Explore ${TOURS.length} real 360° virtual tours published on Viewora: apartments, hotels, holiday homes, car showrooms, a gym and a shopping mall. No sign-up needed.`,
   ogTitle: 'Live Demo — Real Viewora Tours',
   ogDescription: 'Explore real, live 360° virtual tours published on Viewora. See exactly what your own tour would look like.',
-  ogImage: 'https://viewora.software/og-image.jpg',
+  ogImage: 'https://viewora.software/images/tours/kings-boma-estate-7th-floor-unit.jpg',
+  ogImageAlt: 'Live Viewora virtual tour of Kings Boma Estate in Kenya',
+  ogImageWidth: 1200,
+  ogImageHeight: 630,
   ogUrl: 'https://viewora.software/demo',
   twitterCard: 'summary_large_image',
+  twitterImage: 'https://viewora.software/images/tours/kings-boma-estate-7th-floor-unit.jpg',
+  twitterImageAlt: 'Live Viewora virtual tour of Kings Boma Estate in Kenya',
 })
 
 useBreadcrumb('Demo', '/demo')
