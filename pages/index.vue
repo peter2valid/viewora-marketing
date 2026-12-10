@@ -22,33 +22,15 @@
         </div>
         <div class="home-hero-demo">
           <!-- Live embedded tour — aspect-ratio keeps it well-proportioned at any screen width instead of a fixed pixel height -->
-          <div class="tour-frame--hero home-tour-frame" :class="{ 'home-tour-frame--active': tourStarted }">
-            <div v-show="!tourStarted" class="home-tour-cover">
-              <NuxtImg
-                class="home-tour-poster"
-                src="/images/tours/onyx-apartmentshouse-and-homes.jpg"
-                width="1200"
-                height="600"
-                format="webp"
-                preload
-                alt="Onyx Apartments 360-degree virtual tour preview"
-              />
-              <button type="button" :disabled="!tourReady" @click="startTour">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 7 8 5-8 5V7Z" /></svg>
-                {{ tourReady ? 'Explore the live tour' : 'Loading the live tour' }}
-              </button>
-            </div>
+          <div class="tour-frame--hero home-tour-frame">
             <iframe
               v-if="demoSrc"
               :key="demoKey"
-              ref="demoIframe"
               :src="demoSrc"
               class="home-tour-embed"
-              :class="{ 'home-tour-embed--active': tourStarted }"
               allowfullscreen
               allow="fullscreen; clipboard-write; gyroscope; accelerometer; magnetometer; xr-spatial-tracking; screen-wake-lock"
               title="Live Viewora Tour — Onyx Apartments"
-              @load="handleTourLoad"
             ></iframe>
           </div>
         </div>
@@ -190,35 +172,17 @@ useHead({
   ]
 })
 
-const demoIframe = ref<HTMLIFrameElement | null>(null)
 const demoSrc = ref('')
 const demoKey = ref(0)
-const tourReady = ref(false)
-const tourStarted = ref(false)
 let tourTimer: ReturnType<typeof setTimeout> | undefined
-let readyTimer: ReturnType<typeof setTimeout> | undefined
 
 function queueTour() {
   if (tourTimer) clearTimeout(tourTimer)
-  if (readyTimer) clearTimeout(readyTimer)
-  tourReady.value = false
-  tourStarted.value = false
   demoSrc.value = ''
   demoKey.value += 1
   tourTimer = setTimeout(() => {
     demoSrc.value = 'https://app.viewora.software/embed/onyx-apartmentshouse-and-homes'
   }, 350)
-}
-
-function handleTourLoad() {
-  if (readyTimer) clearTimeout(readyTimer)
-  readyTimer = setTimeout(() => {
-    tourReady.value = true
-  }, 1200)
-}
-
-function startTour() {
-  if (tourReady.value) tourStarted.value = true
 }
 
 onMounted(queueTour)
@@ -227,7 +191,6 @@ onActivated(() => {
 })
 onBeforeUnmount(() => {
   if (tourTimer) clearTimeout(tourTimer)
-  if (readyTimer) clearTimeout(readyTimer)
   demoSrc.value = ''
 })
 </script>
@@ -293,8 +256,6 @@ onBeforeUnmount(() => {
   box-shadow: 0 24px 70px rgba(18, 35, 27, 0.15);
 }
 
-.home-tour-cover,
-.home-tour-poster,
 .home-tour-embed {
   position: absolute;
   inset: 0;
@@ -303,50 +264,14 @@ onBeforeUnmount(() => {
   border: 0;
 }
 
-.home-tour-cover { z-index: 10; pointer-events: auto; }
-
 .home-tour-frame :deep([data-viewora-shell]) {
   position: absolute !important;
   inset: 0 !important;
   z-index: 1 !important;
-  pointer-events: none !important;
-}
-
-.home-tour-frame--active :deep([data-viewora-shell]) {
   pointer-events: auto !important;
 }
 
-.home-tour-poster {
-  display: block;
-  object-fit: cover;
-  filter: saturate(0.86) brightness(0.88);
-}
-
-.home-tour-embed { background: #e8eeeb; pointer-events: none; }
-.home-tour-embed--active { pointer-events: auto; }
-
-.home-tour-cover button {
-  position: absolute;
-  left: 50%;
-  bottom: 1.25rem;
-  z-index: 3;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.55rem;
-  padding: 0.72rem 1rem;
-  border: 1px solid rgba(255, 255, 255, 0.4);
-  border-radius: 999px;
-  background: rgba(8, 14, 11, 0.82);
-  color: #fff;
-  font: 650 0.78rem/1 var(--font-sans);
-  backdrop-filter: blur(8px);
-  transform: translateX(-50%);
-  cursor: pointer;
-}
-
-.home-tour-cover button:disabled { color: rgba(255, 255, 255, 0.7); cursor: wait; }
-.home-tour-cover button:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
-.home-tour-cover button svg { width: 1rem; fill: currentColor; }
+.home-tour-embed { background: #090909; pointer-events: auto; }
 
 .hero-proof {
   margin-top: 1rem;
