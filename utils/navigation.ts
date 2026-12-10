@@ -268,7 +268,10 @@ export const NAV_MENUS: NavMenu[] = [
   },
 ]
 
-export const NAV_DIRECT = [{ label: 'Pricing', to: '/pricing' }]
+export const NAV_DIRECT = [
+  { label: 'Pricing', to: '/pricing', summary: 'Software plans, and how shoot quotes work.' },
+  { label: 'Contact', to: '/contact', summary: 'Talk to the Viewora team about your space or project.' },
+]
 
 /** Proposed pages that are NOT linked yet. Add a link only once the page exists. */
 export const FUTURE_NAV_PAGES = [

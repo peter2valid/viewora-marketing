@@ -1,5 +1,5 @@
 <template>
-  <section class="workflow" aria-labelledby="workflow-title">
+  <section ref="sectionRef" class="workflow" aria-labelledby="workflow-title">
     <div class="container">
       <header class="workflow__header">
         <h2 id="workflow-title">From capture to a tour people can explore.</h2>
@@ -18,13 +18,14 @@
             :class="{ 'workflow__step--active': activeIndex === index }"
             :aria-selected="activeIndex === index"
             :aria-controls="`workflow-panel-${index}`"
-            @click="activeIndex = index"
+            @click="selectStep(index, true)"
           >
             <span class="workflow__number">{{ index + 1 }}</span>
             <span>
               <strong>{{ step.title }}</strong>
               <small>{{ step.short }}</small>
             </span>
+            <span v-if="activeIndex === index && inView" class="workflow__progress" aria-hidden="true" />
           </button>
         </div>
 
@@ -34,22 +35,24 @@
           role="tabpanel"
           :aria-labelledby="`workflow-tab-${activeIndex}`"
         >
-          <Transition name="workflow-media" mode="out-in">
-            <div :key="activeStep.title" class="workflow__visual">
-              <NuxtImg
-                :src="activeStep.image"
-                :alt="activeStep.alt"
-                :width="activeStep.width"
-                :height="activeStep.height"
-                format="webp"
-                loading="lazy"
-              />
+          <Transition :name="motionDirection > 0 ? 'workflow-media-next' : 'workflow-media-prev'" mode="out-in">
+            <div :key="activeStep.title" class="workflow__content">
+              <div class="workflow__visual">
+                <NuxtImg
+                  :src="activeStep.image"
+                  :alt="activeStep.alt"
+                  :width="activeStep.width"
+                  :height="activeStep.height"
+                  format="webp"
+                  loading="lazy"
+                />
+              </div>
+              <div class="workflow__panel-copy" aria-live="polite">
+                <p>{{ activeStep.description }}</p>
+                <NuxtLink :to="activeStep.to">{{ activeStep.link }}</NuxtLink>
+              </div>
             </div>
           </Transition>
-          <div class="workflow__panel-copy" aria-live="polite">
-            <p>{{ activeStep.description }}</p>
-            <NuxtLink :to="activeStep.to">{{ activeStep.link }}</NuxtLink>
-          </div>
         </div>
       </div>
     </div>
@@ -57,9 +60,15 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 
 const activeIndex = ref(0)
+const motionDirection = ref(1)
+const sectionRef = ref<HTMLElement | null>(null)
+const inView = ref(false)
+const reducedMotion = ref(false)
+let rotationTimer: ReturnType<typeof setTimeout> | undefined
+let sectionObserver: IntersectionObserver | undefined
 
 const steps = [
   {
@@ -98,6 +107,56 @@ const steps = [
 ]
 
 const activeStep = computed(() => steps[activeIndex.value])
+
+function clearRotation() {
+  if (rotationTimer) clearTimeout(rotationTimer)
+  rotationTimer = undefined
+}
+
+function scheduleRotation() {
+  clearRotation()
+  if (!inView.value || reducedMotion.value) return
+  rotationTimer = setTimeout(() => {
+    selectStep((activeIndex.value + 1) % steps.length)
+    scheduleRotation()
+  }, 4600)
+}
+
+function selectStep(index: number, fromUser = false) {
+  if (index === activeIndex.value) {
+    if (fromUser) scheduleRotation()
+    return
+  }
+
+  motionDirection.value = index === 0 && activeIndex.value === steps.length - 1
+    ? 1
+    : index > activeIndex.value ? 1 : -1
+  activeIndex.value = index
+  if (fromUser) scheduleRotation()
+}
+
+onMounted(() => {
+  reducedMotion.value = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+  if (!('IntersectionObserver' in window)) {
+    inView.value = true
+    scheduleRotation()
+    return
+  }
+
+  sectionObserver = new IntersectionObserver(([entry]) => {
+    inView.value = !!entry?.isIntersecting
+    if (inView.value) scheduleRotation()
+    else clearRotation()
+  }, { threshold: 0.35 })
+
+  if (sectionRef.value) sectionObserver.observe(sectionRef.value)
+})
+
+onBeforeUnmount(() => {
+  clearRotation()
+  sectionObserver?.disconnect()
+})
 </script>
 
 <style scoped>
@@ -144,6 +203,7 @@ const activeStep = computed(() => steps[activeIndex.value])
 }
 
 .workflow__step {
+  position: relative;
   width: 100%;
   display: grid;
   grid-template-columns: 2rem minmax(0, 1fr);
@@ -157,6 +217,7 @@ const activeStep = computed(() => steps[activeIndex.value])
   text-align: left;
   cursor: pointer;
   transition: color 180ms ease, padding-left 180ms ease;
+  overflow: hidden;
 }
 
 .workflow__step:last-child { border-bottom: 0; }
@@ -180,6 +241,26 @@ const activeStep = computed(() => steps[activeIndex.value])
   background: var(--accent);
 }
 
+.workflow__progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  overflow: hidden;
+  background: rgba(0, 185, 111, 0.13);
+}
+
+.workflow__progress::after {
+  content: '';
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: #00a866;
+  transform-origin: left;
+  animation: workflow-progress 4.6s linear both;
+}
+
 .workflow__step strong,
 .workflow__step small { display: block; }
 .workflow__step strong {
@@ -190,9 +271,14 @@ const activeStep = computed(() => steps[activeIndex.value])
 .workflow__step small { font-size: 0.82rem; line-height: 1.45; }
 
 .workflow__panel {
+  min-width: 0;
+  overflow: hidden;
+}
+
+.workflow__content {
+  min-height: 100%;
   display: grid;
   grid-template-rows: minmax(0, 1fr) auto;
-  min-width: 0;
 }
 
 .workflow__visual {
@@ -237,10 +323,21 @@ const activeStep = computed(() => steps[activeIndex.value])
   text-underline-offset: 0.25rem;
 }
 
-.workflow-media-enter-active,
-.workflow-media-leave-active { transition: opacity 160ms ease; }
-.workflow-media-enter-from,
-.workflow-media-leave-to { opacity: 0; }
+.workflow-media-next-enter-active,
+.workflow-media-next-leave-active,
+.workflow-media-prev-enter-active,
+.workflow-media-prev-leave-active {
+  transition: opacity 240ms ease, transform 440ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.workflow-media-next-enter-from { opacity: 0; transform: translateX(3rem); }
+.workflow-media-next-leave-to { opacity: 0; transform: translateX(-1.5rem); }
+.workflow-media-prev-enter-from { opacity: 0; transform: translateX(-3rem); }
+.workflow-media-prev-leave-to { opacity: 0; transform: translateX(1.5rem); }
+
+@keyframes workflow-progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
 
 @media (max-width: 780px) {
   .workflow__header { grid-template-columns: 1fr; gap: 1.25rem; }
@@ -275,7 +372,10 @@ const activeStep = computed(() => steps[activeIndex.value])
 
 @media (prefers-reduced-motion: reduce) {
   .workflow__step,
-  .workflow-media-enter-active,
-  .workflow-media-leave-active { transition: none; }
+  .workflow-media-next-enter-active,
+  .workflow-media-next-leave-active,
+  .workflow-media-prev-enter-active,
+  .workflow-media-prev-leave-active { transition: none; }
+  .workflow__progress::after { animation: none; transform: scaleX(1); }
 }
 </style>

@@ -32,7 +32,7 @@
             <NuxtLink :to="d.to" class="mn-root__item" @click="$emit('navigate')">
               <span class="mn-root__text">
                 <span class="mn-root__label">{{ d.label }}</span>
-                <span class="mn-root__summary">Software plans, and how shoot quotes work.</span>
+                <span class="mn-root__summary">{{ d.summary }}</span>
               </span>
             </NuxtLink>
           </li>
@@ -117,7 +117,7 @@ import type { NavMenu } from '~/utils/navigation'
 
 const props = defineProps<{
   menus: NavMenu[]
-  direct: { label: string; to: string }[]
+  direct: { label: string; to: string; summary: string }[]
   quoteUrl: string
   registerUrl: string
   loginUrl: string

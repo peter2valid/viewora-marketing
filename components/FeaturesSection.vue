@@ -41,14 +41,13 @@
             </NuxtLink>
           </div>
 
-          <a
+          <button
+            type="button"
             class="project-card"
-            :href="project.href"
-            target="_blank"
-            rel="noopener"
             :aria-label="`Open the ${project.title} live experience`"
+            @click="activeProject = project"
           >
-            <div class="project-card__media">
+            <span class="project-card__media">
               <img
                 :src="project.image"
                 :alt="project.alt"
@@ -58,23 +57,30 @@
                 decoding="async"
               />
               <span class="project-card__type">{{ project.type }}</span>
-            </div>
+            </span>
 
-            <footer>
-              <div>
+            <span class="project-card__footer">
+              <span class="project-card__meta">
                 <strong>{{ project.title }}</strong>
                 <span>{{ project.detail }}</span>
-              </div>
+              </span>
               <span class="project-card__action">
                 Open live
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg>
               </span>
-            </footer>
-          </a>
+            </span>
+          </button>
         </article>
       </div>
     </div>
   </section>
+
+  <TourModal
+    v-if="activeProject"
+    :title="activeProject.title"
+    :src="activeProject.embedHref"
+    @close="activeProject = null"
+  />
 </template>
 
 <script setup lang="ts">
@@ -93,7 +99,7 @@ type Project = {
   type: string
   image: string
   alt: string
-  href: string
+  embedHref: string
 }
 
 const projects: Project[] = [
@@ -109,7 +115,7 @@ const projects: Project[] = [
     type: '360° tour',
     image: '/images/home/showcase-halcyon.webp',
     alt: 'Halcyon Health Care Center reception inside its Viewora guided tour',
-    href: 'https://app.viewora.software/p/halcyon-health-care-center',
+    embedHref: 'https://app.viewora.software/embed/halcyon-health-care-center',
   },
   {
     context: 'Automotive',
@@ -123,7 +129,7 @@ const projects: Project[] = [
     type: 'Vehicle spin',
     image: '/images/tours/audi.jpg',
     alt: 'Audi vehicle captured for an interactive Viewora spin',
-    href: 'https://app.viewora.software/spin/audi',
+    embedHref: 'https://app.viewora.software/embed/audi',
   },
   {
     context: 'Property',
@@ -137,7 +143,7 @@ const projects: Project[] = [
     type: 'Property tour',
     image: '/images/home/showcase-onyx.webp',
     alt: 'Onyx Apartment exterior and scene navigation in its Viewora tour',
-    href: 'https://app.viewora.software/p/onyx-apartment',
+    embedHref: 'https://app.viewora.software/embed/onyx-apartmentshouse-and-homes',
   },
   {
     context: 'Fitness',
@@ -151,12 +157,13 @@ const projects: Project[] = [
     type: '360° + photos',
     image: '/images/home/showcase-zelha.webp',
     alt: 'Zelha gym equipment and scene strip inside its Viewora tour',
-    href: 'https://app.viewora.software/p/tour-18aca03c',
+    embedHref: 'https://app.viewora.software/embed/tour-18aca03c',
   },
 ]
 
 const projectRefs = ref<HTMLElement[]>([])
 const visibleProjects = ref(new Set<number>())
+const activeProject = ref<Project | null>(null)
 let observer: IntersectionObserver | undefined
 
 function setProjectRef(element: Element | ComponentPublicInstance | null, index: number) {
@@ -186,8 +193,8 @@ onMounted(() => {
 
       visibleProjects.value = next
     }, {
-      rootMargin: '0px 0px -14%',
-      threshold: 0.18,
+      rootMargin: '0px 0px -8%',
+      threshold: 0.32,
     })
 
     projectRefs.value.forEach((project) => observer?.observe(project))
@@ -327,15 +334,22 @@ onBeforeUnmount(() => observer?.disconnect())
 
 .project-card {
   min-width: 0;
+  display: block;
+  width: 100%;
+  padding: 0;
   overflow: hidden;
   border: 1px solid #cad3ce;
   border-radius: 1.25rem 1.25rem 5.5rem 1.25rem;
   background: #0d1511;
   color: #fff;
+  font: inherit;
+  text-align: left;
   box-shadow: 0 30px 85px rgba(21, 43, 31, 0.15);
   opacity: 0;
-  transform: translate3d(var(--reveal-x), 0, 0);
+  transform: translate3d(var(--reveal-x), 2.25rem, 0);
   text-decoration: none;
+  cursor: pointer;
+  will-change: transform, opacity;
 }
 
 .project-row--reverse .project-card {
@@ -385,7 +399,7 @@ onBeforeUnmount(() => observer?.disconnect())
   backdrop-filter: blur(10px);
 }
 
-.project-card footer {
+.project-card__footer {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -394,17 +408,17 @@ onBeforeUnmount(() => observer?.disconnect())
   padding: 1.15rem 1.35rem 1.25rem 1.55rem;
 }
 
-.project-card footer div { min-width: 0; }
-.project-card footer strong,
-.project-card footer div > span { display: block; }
-.project-card footer strong {
+.project-card__meta { min-width: 0; }
+.project-card__meta strong,
+.project-card__meta > span { display: block; }
+.project-card__meta strong {
   overflow: hidden;
   margin-bottom: 0.25rem;
   font: 650 1rem/1.2 'Outfit', var(--font-display);
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.project-card footer div > span { color: rgba(255, 255, 255, 0.58); font-size: 0.73rem; }
+.project-card__meta > span { color: rgba(255, 255, 255, 0.58); font-size: 0.73rem; }
 
 .project-card__action {
   flex-shrink: 0;
@@ -428,7 +442,7 @@ onBeforeUnmount(() => observer?.disconnect())
   .project-card {
     transition:
       opacity 420ms ease,
-      transform 780ms cubic-bezier(0.16, 1, 0.3, 1),
+      transform 880ms cubic-bezier(0.16, 1, 0.3, 1),
       box-shadow 300ms ease;
   }
 
@@ -479,13 +493,13 @@ onBeforeUnmount(() => observer?.disconnect())
 
   .project-card__media { aspect-ratio: 4 / 2.65; }
   .project-card__type { top: 0.7rem; left: 0.7rem; }
-  .project-card footer {
+  .project-card__footer {
     min-height: 0;
     gap: 0.8rem;
     padding: 0.95rem 0.85rem 1.05rem 1rem;
   }
-  .project-card footer strong { max-width: 12rem; font-size: 0.9rem; }
-  .project-card footer div > span { font-size: 0.68rem; }
+  .project-card__meta strong { max-width: 12rem; font-size: 0.9rem; }
+  .project-card__meta > span { font-size: 0.68rem; }
   .project-card__action { padding: 0.58rem; }
   .project-card__action { font-size: 0; gap: 0; }
   .project-card__action svg { width: 1rem; }

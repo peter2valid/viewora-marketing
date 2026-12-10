@@ -37,8 +37,8 @@
                 <NavSpatialIcon name="chevron-down" :size="14" :stroke="1.9" class="sh-trigger__chev" />
               </button>
             </li>
-            <li v-for="d in direct" :key="d.to">
-              <NuxtLink :ref="(el: any) => (pricingRef = el?.$el ?? el)" :to="d.to" class="sh-trigger sh-trigger--link" :class="{ 'is-active': route.path === d.to }" @pointerenter="scheduleClose(120)">
+            <li v-for="(d, index) in direct" :key="d.to">
+              <NuxtLink :ref="(el: any) => { if (index === 0) directRef = el?.$el ?? el }" :to="d.to" class="sh-trigger sh-trigger--link" :class="{ 'is-active': route.path === d.to }" @pointerenter="scheduleClose(120)">
                 {{ d.label }}
               </NuxtLink>
             </li>
@@ -118,7 +118,7 @@ const headerRef = ref<HTMLElement | null>(null)
 const panelRef = ref<HTMLElement | null>(null)
 const menuBtnRef = ref<HTMLButtonElement | null>(null)
 const mobileNavRef = ref<any>(null)
-let pricingRef: HTMLElement | null = null
+let directRef: HTMLElement | null = null
 const triggerRefs: Record<string, HTMLElement | null> = {}
 const setTriggerRef = (id: string, el: any) => { triggerRefs[id] = el as HTMLElement | null }
 
@@ -212,7 +212,7 @@ function onPanelKeydown(e: KeyboardEvent) {
     const order = menus.map(m => m.id)
     const next = order[order.indexOf(id) + 1]
     setOpen(null)
-    ;(next ? triggerRefs[next] : pricingRef)?.focus()
+    ;(next ? triggerRefs[next] : directRef)?.focus()
   } else if (e.shiftKey && i === 0) {
     e.preventDefault()
     triggerRefs[id]?.focus()

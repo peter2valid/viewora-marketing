@@ -12,7 +12,10 @@
           </p>
           <div class="hero-actions">
             <NuxtLink to="https://app.viewora.software/register" class="btn btn-primary btn-lg">Start free</NuxtLink>
-            <CalBookingButton source="home_hero" class="btn btn-outline btn-lg">Book a walkthrough</CalBookingButton>
+            <CalBookingButton source="home_hero" class="btn btn-secondary btn-lg hero-walkthrough-btn">
+              Book a walkthrough
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+            </CalBookingButton>
           </div>
           <p class="hero-proof">Free forever <span aria-hidden="true">/</span> No card <span aria-hidden="true">/</span> Publish in five minutes</p>
           <p class="hero-capture-link">
@@ -25,13 +28,18 @@
           <div class="tour-frame--hero home-tour-frame">
             <iframe
               v-if="demoSrc"
+              ref="heroFrame"
               :key="demoKey"
               :src="demoSrc"
               class="home-tour-embed"
               allowfullscreen
               allow="fullscreen; clipboard-write; gyroscope; accelerometer; magnetometer; xr-spatial-tracking; screen-wake-lock"
               title="Live Viewora Tour — Onyx Apartments"
+              @load="startDemoFallback"
             ></iframe>
+            <Transition name="tour-loader-fade">
+              <TourSpiral v-if="!demoReady" />
+            </Transition>
           </div>
         </div>
       </div>
@@ -174,23 +182,45 @@ useHead({
 
 const demoSrc = ref('')
 const demoKey = ref(0)
+const demoReady = ref(false)
+const heroFrame = ref<HTMLIFrameElement | null>(null)
 let tourTimer: ReturnType<typeof setTimeout> | undefined
+let demoReadyTimer: ReturnType<typeof setTimeout> | undefined
+
+function startDemoFallback() {
+  if (demoReadyTimer) clearTimeout(demoReadyTimer)
+  demoReadyTimer = setTimeout(() => { demoReady.value = true }, 12000)
+}
+
+function onDemoMessage(event: MessageEvent) {
+  if (event.source !== heroFrame.value?.contentWindow) return
+  if (event.data?.source !== 'viewora' || event.data?.type !== 'first-frame') return
+  if (demoReadyTimer) clearTimeout(demoReadyTimer)
+  demoReady.value = true
+}
 
 function queueTour() {
   if (tourTimer) clearTimeout(tourTimer)
   demoSrc.value = ''
+  demoReady.value = false
+  if (demoReadyTimer) clearTimeout(demoReadyTimer)
   demoKey.value += 1
   tourTimer = setTimeout(() => {
     demoSrc.value = 'https://app.viewora.software/embed/onyx-apartmentshouse-and-homes'
   }, 350)
 }
 
-onMounted(queueTour)
+onMounted(() => {
+  window.addEventListener('message', onDemoMessage)
+  queueTour()
+})
 onActivated(() => {
   if (!demoSrc.value) queueTour()
 })
 onBeforeUnmount(() => {
   if (tourTimer) clearTimeout(tourTimer)
+  if (demoReadyTimer) clearTimeout(demoReadyTimer)
+  window.removeEventListener('message', onDemoMessage)
   demoSrc.value = ''
 })
 </script>
@@ -230,6 +260,31 @@ onBeforeUnmount(() => {
 
 .home-page :deep(.hero-actions) { animation: none; }
 
+.home-page :deep(.hero-walkthrough-btn) {
+  gap: 0.7rem;
+  border-color: #c7ceca;
+  background: #fff;
+  box-shadow: 0 6px 18px rgba(20, 35, 27, 0.08);
+  font-weight: 650;
+}
+
+.home-page :deep(.hero-walkthrough-btn:hover) {
+  border-color: #9da8a2;
+  background: #fff;
+  box-shadow: 0 9px 24px rgba(20, 35, 27, 0.12);
+  transform: translateY(-2px);
+}
+
+.home-page :deep(.hero-walkthrough-btn svg) {
+  width: 1rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  transition: transform 180ms ease;
+}
+
+.home-page :deep(.hero-walkthrough-btn:hover svg) { transform: translateX(0.18rem); }
+
 .home-hero-demo {
   position: relative;
   display: flex;
@@ -252,7 +307,7 @@ onBeforeUnmount(() => {
   overflow: hidden;
   border: 1px solid #d8dedb;
   border-radius: 1rem 1rem 2.75rem 1rem;
-  background: #eef1ef;
+  background: #050706;
   box-shadow: 0 24px 70px rgba(18, 35, 27, 0.15);
 }
 
@@ -272,6 +327,9 @@ onBeforeUnmount(() => {
 }
 
 .home-tour-embed { background: #090909; pointer-events: auto; }
+
+.tour-loader-fade-leave-active { transition: opacity 260ms ease; }
+.tour-loader-fade-leave-to { opacity: 0; }
 
 .hero-proof {
   margin-top: 1rem;
@@ -359,5 +417,11 @@ onBeforeUnmount(() => {
   .home-cta__actions { align-items: stretch; flex-direction: column; }
   .home-cta .btn { width: 100%; }
   .home-cta__actions > a:not(.btn) { text-align: center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-page :deep(.hero-walkthrough-btn),
+  .home-page :deep(.hero-walkthrough-btn svg),
+  .tour-loader-fade-leave-active { transition: none; }
 }
 </style>
