@@ -123,7 +123,16 @@ export default defineNuxtConfig({
       },
       {
         loc: '/360-virtual-tour-software',
-        images: [{ loc: 'https://viewora.software/images/home/white-label-editor.png' }],
+        priority: 0.95,
+        images: [{ loc: 'https://viewora.software/images/tours/onyx-apartmentshouse-and-homes.jpg' }],
+      },
+      {
+        loc: '/virtual-showroom-software',
+        priority: 0.9,
+        images: [
+          { loc: 'https://viewora.software/images/tours/akira-showroom.jpg' },
+          { loc: 'https://viewora.software/images/tours/audi.jpg' },
+        ],
       },
       {
         loc: '/about',

@@ -102,7 +102,7 @@ function trackPricingCta(plan: string) {
 }
 
 useSeoMeta({
-  title: 'Pricing — Plans from KES 0/month',
+  title: 'Virtual Tour Software Pricing: Free & Paid Plans',
   description: 'Plans from KES 0/month, scaling to KES 4,999/month, plus custom Enterprise pricing. Transparent pricing for agents, hosts, and businesses. Cancel anytime.',
   ogTitle: 'Viewora Pricing — Plans from KES 0/mo',
   ogDescription: 'Start free, scale as you grow. Free, Creator, Professional and Business plans for solo agents, active sellers and agencies, plus custom Enterprise pricing.',

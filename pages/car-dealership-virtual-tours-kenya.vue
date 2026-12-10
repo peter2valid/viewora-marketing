@@ -22,7 +22,7 @@
       <h3>Buyers start on their phones</h3>
       <p>
         Buyers in Nairobi, Mombasa and Eldoret research their next car on their phone long before they visit a yard.
-        A <NuxtLink to="/virtual-tours-kenya">360° virtual tour</NuxtLink> turns that research into a visit to your showroom:
+        <NuxtLink to="/virtual-showroom-software">Virtual showroom software</NuxtLink> turns that research into a visit to your showroom:
         they can look over each car from every side, step inside and see the rest of your stock.
       </p>
       <h3>New, used, hire and import</h3>

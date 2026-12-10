@@ -41,6 +41,8 @@
 const platformLinks = [
   { label: 'How it works', to: '/product' },
   { label: 'Pricing', to: '/pricing' },
+  { label: 'Virtual tour software', to: '/360-virtual-tour-software' },
+  { label: 'Virtual showrooms', to: '/virtual-showroom-software' },
   { label: 'Photo galleries', to: '/photo-gallery-software' },
   { label: 'Partner API', to: '/partners' },
   { label: 'Self-hosting', to: '/self-hosting' },

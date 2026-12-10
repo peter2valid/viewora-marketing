@@ -106,6 +106,7 @@ export const NAV_MENUS: NavMenu[] = [
         style: 'rich',
         links: [
           { label: 'Embed and partner API', to: '/partners', icon: 'api', description: 'Put tours on your website or listings platform.' },
+          { label: 'Virtual showroom software', to: '/virtual-showroom-software', icon: 'car', description: 'Publish interactive showrooms and vehicle experiences.' },
           { label: 'Matterport alternative', to: '/matterport-alternative', icon: 'compare', description: 'Works with the 360° camera you already have.' },
           { label: 'Built in Kenya', to: '/virtual-tour-software-kenya', icon: 'pin', description: 'Local support, priced for the Kenyan market.' },
         ],

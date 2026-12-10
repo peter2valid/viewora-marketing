@@ -1,13 +1,13 @@
 <template>
   <div>
     <SeoHero
-      title="The Affordable Matterport Alternative"
-      subtitle="Viewora creates browser-based 360° tours from standard equirectangular images and starts free. Compare that workflow with Matterport's spatial-capture platform and choose the tool that fits your project."
+      title="A Matterport alternative for photo-based 360° tours"
+      subtitle="Choose Viewora when you need a shareable browser walkthrough built from equirectangular panoramas rather than a measured 3D digital twin."
       badge="Matterport Alternative"
     />
 
     <SeoContent>
-      <h2>Why Professionals Are Switching from Matterport to Viewora</h2>
+      <h2>Viewora or Matterport? Start with the output</h2>
       <p>
         Matterport pioneered spatial digital twins and remains a strong choice when 3D meshes, measurements, and floor-plan workflows are central to a project. Viewora focuses on lightweight, photo-based 360° tours that can be created from standard equirectangular images.
       </p>
@@ -168,11 +168,11 @@ const faqs = [
 ]
 
 useSeoMeta({
-  title: 'Matterport Alternative — Photo-Based 360° Tours',
-  description: 'Compare Viewora and Matterport workflows. Create browser-based 360° tours from compatible equirectangular images, add hotspots, and start free.',
-  ogTitle: 'Matterport Alternative | Viewora Virtual Tours',
-  ogDescription: 'Compare a photo-based 360° tour workflow with Matterport spatial digital twins. Upload compatible panoramas and start free.',
-  ogImage: 'https://viewora.software/og-image.jpg',
+  title: 'Matterport Alternative for 360° Tours',
+  description: 'Compare Viewora with Matterport. Create photo-based 360° tours from compatible panoramas when you need a shareable walkthrough, not a measured 3D twin.',
+  ogTitle: 'Matterport Alternative for Photo-Based 360° Tours',
+  ogDescription: 'An honest workflow comparison: photo-based Viewora tours versus Matterport spatial digital twins.',
+  ogImage: 'https://viewora.software/images/tours/onyx-apartmentshouse-and-homes.jpg',
   ogUrl: 'https://viewora.software/matterport-alternative',
   twitterCard: 'summary_large_image',
 })
