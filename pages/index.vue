@@ -1,6 +1,5 @@
 <template>
   <div class="home-page">
-    <GridWarp />
     <!-- Hero Section -->
     <section class="hero section-bg">
       <div class="container grid-2 home-hero-grid">
@@ -9,7 +8,7 @@
             Let people explore the space before they arrive.
           </h1>
           <p class="hero-subtitle">
-            Build a guided 360° walkthrough from your panoramas, publish it in minutes, and share it anywhere. No specialist software required.
+            Create a guided 360° walkthrough, publish it in minutes, and share it anywhere. Use your own panoramas or book professional capture in Kenya.
           </p>
           <div class="hero-actions">
             <NuxtLink to="https://app.viewora.software/register" class="btn btn-primary btn-lg">Start free</NuxtLink>
@@ -23,22 +22,38 @@
         </div>
         <div class="home-hero-demo">
           <!-- Live embedded tour — aspect-ratio keeps it well-proportioned at any screen width instead of a fixed pixel height -->
-          <div class="tour-frame--hero home-tour-frame">
-            <!-- src injected after page load to protect LCP -->
+          <div class="tour-frame--hero home-tour-frame" :class="{ 'home-tour-frame--active': tourStarted }">
+            <div v-show="!tourStarted" class="home-tour-cover">
+              <NuxtImg
+                class="home-tour-poster"
+                src="/images/tours/onyx-apartmentshouse-and-homes.jpg"
+                width="1200"
+                height="600"
+                format="webp"
+                preload
+                alt="Onyx Apartments 360-degree virtual tour preview"
+              />
+              <button type="button" :disabled="!tourReady" @click="startTour">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 7 8 5-8 5V7Z" /></svg>
+                {{ tourReady ? 'Explore the live tour' : 'Loading the live tour' }}
+              </button>
+            </div>
             <iframe
+              v-if="demoSrc"
+              :key="demoKey"
               ref="demoIframe"
-              style="width: 100%; height: 100%; border: none; display: block;"
+              :src="demoSrc"
+              class="home-tour-embed"
+              :class="{ 'home-tour-embed--active': tourStarted }"
               allowfullscreen
               allow="fullscreen; clipboard-write; gyroscope; accelerometer; magnetometer; xr-spatial-tracking; screen-wake-lock"
               title="Live Viewora Tour — Onyx Apartments"
+              @load="handleTourLoad"
             ></iframe>
           </div>
         </div>
       </div>
     </section>
-
-    <!-- What do you want shot? Each tile opens the quote form at that industry -->
-    <QuoteStarter />
 
     <!-- Client proof -->
     <ClientMarquee />
@@ -48,38 +63,37 @@
     <!-- Industry Use Cases (FeaturesSection) -->
     <FeaturesSection />
 
-    <HomeCapabilities />
-
     <!-- Final CTA -->
     <section class="home-cta">
       <div class="container home-cta__inner">
         <div>
-          <h2>Give every space a better first viewing.</h2>
-          <p>Create your first interactive tour today. No card, no installation, and no technical setup.</p>
+          <h2>Start with one space.</h2>
+          <p>Create a tour yourself, or ask Viewora to capture and publish it for you.</p>
         </div>
-        <NuxtLink to="https://app.viewora.software/register" class="btn btn-dark btn-lg">
-          Start free
-        </NuxtLink>
+        <div class="home-cta__actions">
+          <NuxtLink to="https://app.viewora.software/register" class="btn btn-dark btn-lg">Start free</NuxtLink>
+          <a href="https://app.viewora.software/quote?src=site-home-bottom">Get a capture quote</a>
+        </div>
       </div>
     </section>
   </div>
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted } from 'vue';
+import { ref, onActivated, onBeforeUnmount, onMounted } from 'vue'
 useSeoMeta({
-  title: '360° Virtual Tour Software — Free to Start',
-  description: 'Create immersive 360° virtual tours and photo galleries for real estate, hotels, Airbnb, car dealerships, and tour photographers — worldwide.',
-  ogTitle: 'Viewora — Immersive 360° Space Showcase Platform',
-  ogDescription: 'Upload panoramas, connect rooms and publish stunning virtual tours in minutes. Free to start. No credit card required.',
+  title: '360° Virtual Tour Software & Photography Kenya | Viewora',
+  description: 'Create and share interactive 360° virtual tours with Viewora, or book professional capture in Kenya for property, hotels, schools, hospitals, and showrooms.',
+  ogTitle: 'Viewora — 360° Virtual Tours and Professional Capture',
+  ogDescription: 'Build a guided virtual tour yourself or have Viewora capture and publish your space in Kenya.',
   ogUrl: 'https://viewora.software',
   ogImage: 'https://viewora.software/og-image.jpg',
   ogImageAlt: 'Viewora — Immersive 360° Virtual Tour Experience',
   twitterCard: 'summary_large_image',
   twitterImage: '/og-image.jpg',
   twitterImageAlt: 'Viewora — Immersive 360° Virtual Tour Experience',
-  twitterTitle: 'Viewora | 360° Virtual Tours Made Easy',
-  twitterDescription: 'Upload, connect rooms and go live in 5 minutes. The fastest virtual tour platform for real estate & hospitality.',
+  twitterTitle: 'Viewora | 360° Virtual Tours and Photography',
+  twitterDescription: 'Create a guided 360° tour yourself or book professional capture in Kenya.',
 })
 
 // Lets the embedded tour go full screen / VR on iPhone (see app.viewora.software/embed.js)
@@ -90,26 +104,21 @@ useHead({
   script: [
     {
       type: 'application/ld+json',
-      innerHTML: JSON.stringify({
+      children: JSON.stringify({
         '@context': 'https://schema.org',
         '@type': 'WebSite',
+        '@id': 'https://viewora.software/#website',
         name: 'Viewora',
         url: 'https://viewora.software',
-        potentialAction: {
-          '@type': 'SearchAction',
-          target: {
-            '@type': 'EntryPoint',
-            urlTemplate: 'https://viewora.software/?q={search_term_string}',
-          },
-          'query-input': 'required name=search_term_string',
-        },
+        publisher: { '@id': 'https://viewora.software/#organization' },
       })
     },
     {
       type: 'application/ld+json',
-      innerHTML: JSON.stringify({
+      children: JSON.stringify({
         '@context': 'https://schema.org',
         '@type': 'Organization',
+        '@id': 'https://viewora.software/#organization',
         name: 'Viewora',
         url: 'https://viewora.software',
         logo: 'https://viewora.software/logo.png',
@@ -138,9 +147,10 @@ useHead({
     },
     {
       type: 'application/ld+json',
-      innerHTML: JSON.stringify({
+      children: JSON.stringify({
         '@context': 'https://schema.org',
         '@type': 'SoftwareApplication',
+        '@id': 'https://viewora.software/#software',
         name: 'Viewora',
         applicationCategory: 'BusinessApplication',
         operatingSystem: 'Web, iOS, Android',
@@ -151,39 +161,79 @@ useHead({
     },
     {
       type: 'application/ld+json',
-      innerHTML: JSON.stringify({
+      children: JSON.stringify({
         '@context': 'https://schema.org',
-        '@type': 'WebSite',
-        name: 'Viewora',
+        '@type': 'Service',
+        '@id': 'https://viewora.software/#capture-service',
+        name: 'Professional 360° virtual tour photography in Kenya',
+        serviceType: '360° virtual tour photography and publishing',
+        url: 'https://viewora.software/360-photography-service-kenya',
+        provider: { '@id': 'https://viewora.software/#organization' },
+        areaServed: { '@type': 'Country', name: 'Kenya' }
+      })
+    },
+    {
+      type: 'application/ld+json',
+      children: JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'WebPage',
+        '@id': 'https://viewora.software/#webpage',
         url: 'https://viewora.software',
-        potentialAction: {
-          '@type': 'SearchAction',
-          target: 'https://viewora.software/blog?q={search_term_string}',
-          'query-input': 'required name=search_term_string'
-        }
+        name: '360° Virtual Tour Software and Photography Kenya',
+        isPartOf: { '@id': 'https://viewora.software/#website' },
+        about: [
+          { '@id': 'https://viewora.software/#software' },
+          { '@id': 'https://viewora.software/#capture-service' }
+        ]
       })
     }
   ]
 })
 
 const demoIframe = ref<HTMLIFrameElement | null>(null)
+const demoSrc = ref('')
+const demoKey = ref(0)
+const tourReady = ref(false)
+const tourStarted = ref(false)
+let tourTimer: ReturnType<typeof setTimeout> | undefined
+let readyTimer: ReturnType<typeof setTimeout> | undefined
 
-onMounted(() => {
-  const load = () => {
-    if (demoIframe.value) {
-      demoIframe.value.src = 'https://app.viewora.software/embed/onyx-apartmentshouse-and-homes'
-    }
-  }
-  if ('requestIdleCallback' in window) {
-    requestIdleCallback(load, { timeout: 3000 })
-  } else {
-    setTimeout(load, 2000)
-  }
+function queueTour() {
+  if (tourTimer) clearTimeout(tourTimer)
+  if (readyTimer) clearTimeout(readyTimer)
+  tourReady.value = false
+  tourStarted.value = false
+  demoSrc.value = ''
+  demoKey.value += 1
+  tourTimer = setTimeout(() => {
+    demoSrc.value = 'https://app.viewora.software/embed/onyx-apartmentshouse-and-homes'
+  }, 350)
+}
+
+function handleTourLoad() {
+  if (readyTimer) clearTimeout(readyTimer)
+  readyTimer = setTimeout(() => {
+    tourReady.value = true
+  }, 1200)
+}
+
+function startTour() {
+  if (tourReady.value) tourStarted.value = true
+}
+
+onMounted(queueTour)
+onActivated(() => {
+  if (!demoSrc.value) queueTour()
+})
+onBeforeUnmount(() => {
+  if (tourTimer) clearTimeout(tourTimer)
+  if (readyTimer) clearTimeout(readyTimer)
+  demoSrc.value = ''
 })
 </script>
 
 <style scoped>
-.home-page { background: var(--paper); }
+.home-page { overflow-x: clip; background: var(--paper); }
 
 .home-hero-grid {
   grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
@@ -191,6 +241,8 @@ onMounted(() => {
   gap: clamp(3rem, 7vw, 6rem);
 }
 
+.home-hero-copy,
+.home-hero-demo { min-width: 0; }
 .home-hero-copy { padding: 1rem 0; }
 
 .home-page :deep(.hero-title) {
@@ -233,12 +285,68 @@ onMounted(() => {
 .home-tour-frame {
   position: relative;
   width: 100%;
+  aspect-ratio: 16 / 10;
   overflow: hidden;
   border: 1px solid #d8dedb;
   border-radius: 1rem 1rem 2.75rem 1rem;
   background: #eef1ef;
   box-shadow: 0 24px 70px rgba(18, 35, 27, 0.15);
 }
+
+.home-tour-cover,
+.home-tour-poster,
+.home-tour-embed {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.home-tour-cover { z-index: 10; pointer-events: auto; }
+
+.home-tour-frame :deep([data-viewora-shell]) {
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 1 !important;
+  pointer-events: none !important;
+}
+
+.home-tour-frame--active :deep([data-viewora-shell]) {
+  pointer-events: auto !important;
+}
+
+.home-tour-poster {
+  display: block;
+  object-fit: cover;
+  filter: saturate(0.86) brightness(0.88);
+}
+
+.home-tour-embed { background: #e8eeeb; pointer-events: none; }
+.home-tour-embed--active { pointer-events: auto; }
+
+.home-tour-cover button {
+  position: absolute;
+  left: 50%;
+  bottom: 1.25rem;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.72rem 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 999px;
+  background: rgba(8, 14, 11, 0.82);
+  color: #fff;
+  font: 650 0.78rem/1 var(--font-sans);
+  backdrop-filter: blur(8px);
+  transform: translateX(-50%);
+  cursor: pointer;
+}
+
+.home-tour-cover button:disabled { color: rgba(255, 255, 255, 0.7); cursor: wait; }
+.home-tour-cover button:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.home-tour-cover button svg { width: 1rem; fill: currentColor; }
 
 .hero-proof {
   margin-top: 1rem;
@@ -294,8 +402,22 @@ onMounted(() => {
 .home-cta p { max-width: 38rem; color: #4f5d56; font-size: 1rem; line-height: 1.7; }
 .home-cta .btn { flex-shrink: 0; min-width: 150px; }
 
+.home-cta__actions {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  flex-shrink: 0;
+}
+
+.home-cta__actions > a:not(.btn) {
+  font-size: 0.88rem;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.25rem;
+}
+
 @media (max-width: 900px) {
-  .home-hero-grid { grid-template-columns: 1fr; gap: 3.5rem; }
+  .home-hero-grid { grid-template-columns: minmax(0, 1fr); gap: 3.5rem; }
   .home-page :deep(.hero-title) { max-width: 12ch; }
   .home-hero-demo { max-width: 48rem; }
 }
@@ -309,6 +431,8 @@ onMounted(() => {
     border-radius: 0.9rem 0.9rem 2rem 0.9rem;
   }
   .home-cta__inner { align-items: stretch; flex-direction: column; gap: 2rem; }
+  .home-cta__actions { align-items: stretch; flex-direction: column; }
   .home-cta .btn { width: 100%; }
+  .home-cta__actions > a:not(.btn) { text-align: center; }
 }
 </style>
