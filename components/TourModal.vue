@@ -8,18 +8,19 @@
         :aria-label="`${title} live tour`"
         @click.self="emit('close')"
       >
-        <div class="tour-modal__window">
-          <header class="tour-modal__bar">
-            <div>
-              <span>Live Viewora tour</span>
-              <strong>{{ title }}</strong>
-            </div>
-            <button ref="closeButton" type="button" aria-label="Close tour" @click="emit('close')">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg>
-            </button>
-          </header>
+        <!-- Like the booking popup: the page stays visible behind frosted
+             glass, the tour floats as one clean card, the close button sits
+             in the corner on its own. -->
+        <button ref="closeButton" class="tour-modal__close" type="button" aria-label="Close tour" @click="emit('close')">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg>
+        </button>
 
-          <div class="tour-modal__viewer">
+        <div class="tour-modal__stage" @click.self="emit('close')">
+          <p class="tour-modal__caption">
+            <strong>{{ title }}</strong>
+            <span>Live Viewora tour</span>
+          </p>
+          <div class="tour-modal__window">
             <iframe
               ref="frame"
               :src="src"
@@ -91,93 +92,121 @@ onBeforeUnmount(() => {
 </script>
 
 <style scoped>
+/* Clear glass: the page shows through, softly blurred and dimmed. */
 .tour-modal {
+  --pad: clamp(1rem, 3vw, 2.5rem);
   position: fixed;
   inset: 0;
   z-index: 1000;
   display: grid;
   place-items: center;
-  padding: clamp(0.75rem, 3vw, 2.25rem);
-  background: rgba(3, 6, 4, 0.82);
-  backdrop-filter: blur(16px);
+  padding: var(--pad);
+  background: rgba(8, 11, 10, 0.5);
+  -webkit-backdrop-filter: blur(10px) saturate(1.1);
+  backdrop-filter: blur(10px) saturate(1.1);
 }
 
-.tour-modal__window {
-  width: min(96rem, 100%);
-  height: min(54rem, calc(100dvh - clamp(1.5rem, 6vw, 4.5rem)));
-  min-height: 32rem;
+/* The tour keeps a real picture shape (16:10), never a long thin strip:
+   as wide as fits, but never wider than the height allows. */
+.tour-modal__stage {
+  --w: min(74rem, calc(100vw - 2 * var(--pad)), calc((100dvh - 2 * var(--pad) - 2.6rem) * 1.6));
+  width: var(--w);
   display: grid;
-  grid-template-rows: auto minmax(0, 1fr);
-  overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  border-radius: 1.35rem;
-  background: #050706;
-  box-shadow: 0 36px 120px rgba(0, 0, 0, 0.5);
+  gap: 0.7rem;
 }
 
-.tour-modal__bar {
-  min-height: 4.4rem;
+.tour-modal__caption {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: 0.7rem 0.8rem 0.7rem 1.25rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  align-items: baseline;
+  gap: 0.6rem;
+  min-width: 0;
+  margin: 0;
+  padding: 0 0.15rem;
   color: #fff;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.35);
 }
-
-.tour-modal__bar div { min-width: 0; }
-.tour-modal__bar span,
-.tour-modal__bar strong { display: block; }
-.tour-modal__bar span { margin-bottom: 0.18rem; color: #64dfa6; font-size: 0.68rem; font-weight: 700; }
-.tour-modal__bar strong {
+.tour-modal__caption strong {
   overflow: hidden;
-  font: 650 1rem/1.2 'Outfit', var(--font-display);
+  font: 600 1.02rem/1.25 'Outfit', var(--font-display);
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-
-.tour-modal__bar button {
-  width: 2.85rem;
-  height: 2.85rem;
+.tour-modal__caption span {
   flex-shrink: 0;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.78rem;
+  font-weight: 500;
+}
+.tour-modal__caption span::before {
+  content: '';
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: 0.4rem;
+  border-radius: 50%;
+  background: #00dc82;
+  vertical-align: 0.08em;
+}
+
+.tour-modal__window {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: 1rem;
+  background: #0b0d0c;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.14), 0 24px 70px rgba(0, 0, 0, 0.35);
+}
+.tour-modal__window iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: #0b0d0c; }
+
+/* Close: alone in the corner, like the booking popup. */
+.tour-modal__close {
+  position: fixed;
+  top: max(0.9rem, env(safe-area-inset-top));
+  right: max(0.9rem, env(safe-area-inset-right));
+  z-index: 1;
+  width: 2.75rem;
+  height: 2.75rem;
   display: grid;
   place-items: center;
-  border: 1px solid rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.22);
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.12);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
   color: #fff;
   cursor: pointer;
+  transition: background-color 150ms ease;
 }
-.tour-modal__bar button:hover { background: rgba(255, 255, 255, 0.16); }
-.tour-modal__bar button:focus-visible { outline: 2px solid #5be2a3; outline-offset: 2px; }
-.tour-modal__bar svg { width: 1.1rem; fill: none; stroke: currentColor; stroke-width: 2; }
-
-.tour-modal__viewer { position: relative; min-height: 0; background: #050706; }
-.tour-modal__viewer iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: #050706; }
+.tour-modal__close:hover { background: rgba(255, 255, 255, 0.22); }
+.tour-modal__close:active { background: rgba(255, 255, 255, 0.3); }
+.tour-modal__close:focus-visible { outline: 2px solid #5be2a3; outline-offset: 2px; }
+.tour-modal__close svg { width: 1.1rem; fill: none; stroke: currentColor; stroke-width: 2; }
 
 .tour-modal-enter-active,
-.tour-modal-leave-active { transition: opacity 220ms ease; }
-.tour-modal-enter-active .tour-modal__window,
-.tour-modal-leave-active .tour-modal__window { transition: transform 320ms cubic-bezier(0.16, 1, 0.3, 1); }
+.tour-modal-leave-active { transition: opacity 200ms ease; }
+.tour-modal-enter-active .tour-modal__stage,
+.tour-modal-leave-active .tour-modal__stage { transition: transform 300ms cubic-bezier(0.16, 1, 0.3, 1); }
 .tour-modal-enter-from,
 .tour-modal-leave-to { opacity: 0; }
-.tour-modal-enter-from .tour-modal__window { transform: translateY(1.25rem) scale(0.985); }
-.tour-modal-leave-to .tour-modal__window { transform: translateY(0.5rem) scale(0.99); }
+.tour-modal-enter-from .tour-modal__stage { transform: translateY(1rem) scale(0.985); }
+.tour-modal-leave-to .tour-modal__stage { transform: translateY(0.5rem) scale(0.99); }
 .tour-loader-fade-leave-active { transition: opacity 260ms ease; }
 .tour-loader-fade-leave-to { opacity: 0; }
 
+/* Phones: a tall card that fills the screen under the caption and close button. */
 @media (max-width: 640px) {
-  .tour-modal { padding: 0; }
-  .tour-modal__window { width: 100%; height: 100dvh; min-height: 0; border: 0; border-radius: 0; }
-  .tour-modal__bar { min-height: 4.25rem; padding-left: 1rem; }
+  .tour-modal { --pad: 0.75rem; align-items: end; padding-top: 4.25rem; }
+  .tour-modal__stage { width: 100%; }
+  .tour-modal__caption { position: fixed; top: max(1.45rem, calc(env(safe-area-inset-top) + 0.6rem)); left: 1rem; right: 4.5rem; flex-direction: column; gap: 0.1rem; }
+  .tour-modal__window { aspect-ratio: auto; height: calc(100dvh - 4.25rem - var(--pad)); border-radius: 0.9rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .tour-modal-enter-active,
   .tour-modal-leave-active,
-  .tour-modal-enter-active .tour-modal__window,
-  .tour-modal-leave-active .tour-modal__window,
+  .tour-modal-enter-active .tour-modal__stage,
+  .tour-modal-leave-active .tour-modal__stage,
   .tour-loader-fade-leave-active { transition: none; }
 }
 </style>
