@@ -4,6 +4,9 @@
     type="button"
     aria-haspopup="dialog"
     data-booking-trigger="cal"
+    @pointerenter="initCalEmbed"
+    @touchstart.passive="initCalEmbed"
+    @focus="initCalEmbed"
     @click="openBooking"
   >
     <slot>{{ label }}</slot>
@@ -28,7 +31,8 @@ const props = withDefaults(defineProps<{
 const route = useRoute()
 const { $posthog } = useNuxtApp() as any
 
-onMounted(initCalEmbed)
+// The calendar (about 1.7 MB, more than the live tour beside it) loads when someone
+// reaches for the button, not on every visit. A click before it is ready still opens it.
 
 function openBooking() {
   $posthog?.capture('cal_booking_opened', {
