@@ -25,6 +25,7 @@
               ref="frame"
               :src="src"
               :title="`${title} interactive tour`"
+              data-viewora-no-poster
               allowfullscreen
               allow="fullscreen; clipboard-write; gyroscope; accelerometer; magnetometer; xr-spatial-tracking; screen-wake-lock"
               @load="startReadyFallback"
@@ -41,6 +42,9 @@
 
 <script setup lang="ts">
 import { nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+
+// Full screen fills the window without the browser's bars moving the page (app.viewora.software/embed.js)
+useHead({ script: [{ key: 'viewora-embed', src: 'https://app.viewora.software/embed.js', async: true }] })
 
 const props = defineProps<{
   title: string

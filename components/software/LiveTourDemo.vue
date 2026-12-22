@@ -14,6 +14,7 @@
         :src="src"
         :title="`${title} interactive 360 degree tour`"
         loading="eager"
+        data-viewora-no-poster
         allowfullscreen
         allow="fullscreen; clipboard-write; gyroscope; accelerometer; magnetometer; xr-spatial-tracking; screen-wake-lock"
         @load="startReadyFallback"
@@ -31,6 +32,8 @@
 </template>
 
 <script setup lang="ts">
+// Full screen fills the window without the browser's bars moving the page (app.viewora.software/embed.js)
+useHead({ script: [{ key: 'viewora-embed', src: 'https://app.viewora.software/embed.js', async: true }] })
 withDefaults(defineProps<{
   title: string
   caption: string

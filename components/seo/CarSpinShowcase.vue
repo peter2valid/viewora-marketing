@@ -39,6 +39,7 @@
             v-if="loaded.has(c.slug)"
             :src="`${APP}/embed/${c.slug}`"
             class="cars__frame"
+            data-viewora-no-poster
             allowfullscreen
             allow="fullscreen; clipboard-write; gyroscope; accelerometer; magnetometer; xr-spatial-tracking; screen-wake-lock"
             :title="`${c.name}: 360° spin on Viewora`"
@@ -83,6 +84,9 @@
 
 <script setup lang="ts">
 import { computed, reactive, ref } from 'vue'
+
+// Full screen fills the window without the browser's bars moving the page (app.viewora.software/embed.js)
+useHead({ script: [{ key: 'viewora-embed', src: 'https://app.viewora.software/embed.js', async: true }] })
 
 const APP = 'https://app.viewora.software'
 const PAGE = 'https://viewora.software/car-dealership-virtual-tours-kenya'

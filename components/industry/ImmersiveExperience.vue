@@ -8,6 +8,7 @@
           v-if="playing"
           :src="tourEmbedUrl(tour)"
           class="ie__frame"
+          data-viewora-no-poster
           allowfullscreen
           allow="fullscreen; clipboard-write; gyroscope; accelerometer; magnetometer; xr-spatial-tracking; screen-wake-lock"
           :title="`Viewora tour: ${tour.name}`"
@@ -57,6 +58,9 @@
 
 <script setup lang="ts">
 import { tourEmbedUrl, tourImage, tourUrl, type Tour } from '~/utils/tours'
+
+// Full screen fills the window without the browser's bars moving the page (app.viewora.software/embed.js)
+useHead({ script: [{ key: 'viewora-embed', src: 'https://app.viewora.software/embed.js', async: true }] })
 
 const props = withDefaults(defineProps<{
   tour: Tour
