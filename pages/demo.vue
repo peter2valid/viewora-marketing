@@ -280,6 +280,10 @@ useHead({
   .demo-grid { grid-template-columns: 1fr; }
   .demo-cta__actions .demo-btn { flex: 1 1 100%; }
 }
+/* Phones: as tall as the homepage's tour (.home-tour-frame). */
+@media (max-width: 640px) {
+  .demo-player { aspect-ratio: auto; height: min(64svh, 520px); min-height: 420px; }
+}
 @media (prefers-reduced-motion: reduce) {
   .demo-card__img, .demo-chip, .demo-player__play { transition: none; }
   .demo-card__pick:hover .demo-card__img { transform: none; }
